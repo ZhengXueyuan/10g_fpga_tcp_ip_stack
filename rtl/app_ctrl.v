@@ -607,8 +607,41 @@ module app_ctrl #(
     wire       init_pop   = init_valid &&
                             (EXT_QUOTA ? (i_ev_up_done && init_slot_match)
                                        : 1'b1);
+`ifdef P11_INIT_LIVE
+    // =====================================================================
+    // P11 INIT-LIVE (2026-11-28): init 等待活性修复（残余零字节停顿）
+    // ---------------------------------------------------------------------
+    // 【已证·板级】8 路同时建连时约 0.15%/连接出现"建连成功但 2 s 零字节"：
+    //   该槽 app 实例全程 frm_wait（W63 以 157M/s 累加）而同一时刻另开的探测
+    //   连接以 8.45 Gbps 正常发流 —— 但 app_ctrl 的 estab_cnt（c_state 组合计数）
+    //   恒 0 ⇒ **轮扫被 `!init_valid` 冻结**（陈旧影子：停滞槽旧值 0 ⇒ tx_ready=0；
+    //   探测槽旧值 ESTAB ⇒ 照常工作）。init_ovf 全程 0 ⇒ 不是队列满。
+    //   根因 = 某条 grant done 丢失 ⇒ 队头永远等不到匹配 done ⇒ init_valid 恒 1
+    //   ⇒ 轮扫永久停摆（`rc_id = init_valid ? init_head : scan_id` 使扫描读不到
+    //   任何槽）。丢失的确切来源未定位；本修复使设计对"done 丢失"免疫：
+    //   ① **解耦**：rc_id / winq 读口只在"本拍确实弹出"(init_pop_e) 指向 init_head，
+    //      其余拍照常扫描 ⇒ 单条 init 卡住不再冻结全部 16 槽的影子。
+    //   ② **活性超时**：等待超过 INIT_TO 拍 ⇒ 强制弹出并完成 init（用当拍可读的
+    //      winq；若授予真丢了则 winq=0 ⇒ 该连接上行窗=0，安全退化；若授予只是晚到，
+    //      后续扫描的单调 redge 更新会自愈）。
+    // 宏默认未定义 ⇒ 旧行为逐位不变（0x40 及以前构建不受影响）。
+    // =====================================================================
+    localparam [11:0] INIT_TO = 12'hFFF;      // ≈26 µs @156.25MHz
+    reg  [11:0] init_wait;
+    wire       init_to    = init_valid && !init_pop && (init_wait == INIT_TO);
+    wire       init_pop_e = init_pop || init_to;
+`else
+    wire       init_pop_e = init_pop;
+`endif
+    // 扫描运行门 (scan_tick 在文件上方已声明): INIT-LIVE 下只在"本拍弹出"让位一拍,
+    // 旧式 = init 等待期间整体暂停。所有原 `scan_tick && !init_valid` 的判据统一走它。
+`ifdef P11_INIT_LIVE
+    wire       scan_run   = scan_tick && !init_pop_e;
+`else
+    wire       scan_run   = scan_tick && !init_valid;
+`endif
     // 同时 push+pop 时计 pop 腾出的位置 (先声明 init_pop 再用, 避免隐式 1 位网)
-    wire       init_push  = ev_up && ((init_cnt - {2'b0, init_pop}) < 3'd4);
+    wire       init_push  = ev_up && ((init_cnt - {2'b0, init_pop_e}) < 3'd4);
     wire       init_done_mismatch = init_valid && EXT_QUOTA &&
                                     i_ev_up_done && !init_slot_match;
     // 兼容旧 TB 的只读层次引用 (仿真门用 u_dut.init_pend/init_slot 作观察点)。
@@ -650,7 +683,13 @@ module app_ctrl #(
     // C3/C10: init 拍 rc_id 旁路到 init_head — 该拍读的是刚 cfg 完的新槽
     // (rcv_nxt 等七字段已落地), 用来初始化 redge/wu_mark/rcv_wnd 纠偏。
     // 0x2F: EXT_QUOTA=1 时 init 等 manager done (见 init_q 注释)。
+`ifdef P11_INIT_LIVE
+    // INIT-LIVE: 只有"本拍确实弹出"(done/超时) 才把读口指向 init_head; 其余拍照常扫描
+    //   —— 单条 init 卡住不再冻结轮扫（旧式 init_valid 会把 rc_id 钉在 init_head）。
+    assign      rc_id = init_pop_e ? init_head : scan_id;
+`else
     assign      rc_id = init_valid ? init_head : scan_id;
+`endif
     reg  [3:0]  c_state   [0:15];
     reg  [31:0] c_snd_nxt [0:15];
     reg  [31:0] c_snd_una [0:15];
@@ -692,7 +731,11 @@ module app_ctrl #(
     // P11 P3: 外部共享配额读口 (EXT_QUOTA=0 ⇒ 下面所有 winq_q_* 退化为内部
     // 阵列读, 逻辑与改动前逐位等价; EXT_QUOTA=1 ⇒ 只读 manager 的配额)。
     //=========================================================================
+`ifdef P11_INIT_LIVE
+    assign o_winq_rd_id    = init_pop_e ? init_head : scan_id;   // 扫描/init 口 (INIT-LIVE)
+`else
     assign o_winq_rd_id    = init_valid ? init_head : scan_id;   // 扫描/init 口
+`endif
     assign o_winq_rd_id_ev = ev_down_i ? ev_slot_i : ev_slot;   // 事件口
     wire [15:0] winq_q_scan = EXT_QUOTA ? i_winq_rd    : winq[scan_id];
     wire [15:0] winq_q_init = EXT_QUOTA ? i_winq_rd    : winq[init_head];
@@ -1021,7 +1064,7 @@ module app_ctrl #(
     //   win_closed= 在飞非空且 >= cap_eff (带 <2^31 回绕守卫, 有意超集)
     //   work      = 有未决数据 || 本槽重传会话进行中 (F5: retx 只是**必要见证**)
     //=========================================================================
-    wire        orph_scan_gate = scan_tick && !init_valid &&
+    wire        orph_scan_gate = scan_run &&
                                  !(ev_blk && (ev_slot_i == scan_id));
     wire [31:0] orph_inflight  = rc_snd_nxt - rc_snd_una;
     wire [15:0] orph_cap_eff   = (rc_snd_wnd < WIN_CAP) ? rc_snd_wnd : WIN_CAP;
@@ -1095,7 +1138,7 @@ module app_ctrl #(
     //   到达), 旧计数可能已达阈值 ⇒ 会在一轮"有数据"的同拍误触发。带上 !act_now
     //   ⇒ 该轮改为清零重新计时 (与块内计数清零同拍、同判据, 无窗口错位)。
     //   触发拍之后对端再活跃也不改变已触发事实 (to_fired 保鲜), 见文件头 ③。
-    wire        to_fire = scan_tick && !init_valid && !ev_blk && !act_now &&
+    wire        to_fire = scan_run && !ev_blk && !act_now &&
                           fin_sent[scan_id] && (rc_state == ST_ESTAB) &&
                           (fin_to[scan_id] >= FIN_TO_LIM) && !to_fired[scan_id];
     // st_req_now: 本拍要挂出 state=0 写请求 (两来源, 都只发一次):
@@ -1105,7 +1148,7 @@ module app_ctrl #(
     wire        st_grace  = to_fired[scan_id] && (fin_to[scan_id] >= fin_to_max);
     // !ev_blk (而不是"同槽事件") 的理由同 to_fire: 本块也要写 pool ⇒ 必须与
     // ev_up 的 C18 记账结构性互斥 (事件拍顺延 1 拍到下一次扫描打点, 零代价)。
-    wire        st_req_now = scan_tick && !init_valid && !ev_blk &&
+    wire        st_req_now = scan_run && !ev_blk &&
                              (rc_state == ST_ESTAB) && !st_done[scan_id] &&
                              (rst_sent[scan_id] || st_grace);
     // ---- P11 P3: 统一释放 (EXT_QUOTA=1) ----
@@ -1148,6 +1191,9 @@ module app_ctrl #(
             wq_cap_r <= WIN_Q_MAX;            // P5d D4: 复位默认 = 旧参数值 (零回归)
             fc_rr <= 4'd0;
             init_wr <= 2'd0; init_rd <= 2'd0; init_cnt <= 3'd0;
+`ifdef P11_INIT_LIVE
+            init_wait <= 12'd0;
+`endif
             stat_init_ovf <= 32'd0; stat_init_mismatch <= 32'd0;
             fc_v <= 1'b0; fc_id_r <= 4'd0; fc_val_r <= 32'd0;
             fc_sel_r <= 3'd3;                 // P5c-T3: 复位默认 = rcv_wnd 纠偏写
@@ -1200,7 +1246,7 @@ module app_ctrl #(
             // 压进 init_q; 本块仍处理队列头 —— 顺序由 FIFO 保证, 不能反。
             // 0x2F: EXT_QUOTA=1 时 init_pop 只在 manager 的 grant done 且槽号
             //       匹配时成立 (winq_q_init 才是刚授予的新配额, 见端口注释)。
-            if (init_pop) begin
+            if (init_pop_e) begin
                 // C14-②: init 拍的 redge 初始化**必须用 occ 修正** (与扫描同一
                 // 公式) —— 不得只写 rcv_nxt + winq: 零拷贝占用在 ev_down 时不释放
                 // (连接拆了 app 没读走的数据照样占槽), 同槽 DEL→ADD 时遗留占用
@@ -1238,9 +1284,14 @@ module app_ctrl #(
                 init_q[init_wr] <= ev_slot;
                 init_wr <= init_wr + 2'd1;
             end
-            if (init_pop) init_rd <= init_rd + 2'd1;
+            if (init_pop_e) init_rd <= init_rd + 2'd1;
             init_cnt <= init_cnt + (init_push ? 3'd1 : 3'd0)
-                                  - (init_pop  ? 3'd1 : 3'd0);
+                                  - (init_pop_e ? 3'd1 : 3'd0);
+`ifdef P11_INIT_LIVE
+            // INIT-LIVE: init 等待活性计数 (弹出或队列空 ⇒ 清零; 到顶 ⇒ 强制弹出)
+            if (init_pop_e || !init_valid) init_wait <= 12'd0;
+            else if (init_wait != INIT_TO) init_wait <= init_wait + 12'd1;
+`endif
             if (ev_up && !init_push)
                 stat_init_ovf <= stat_init_ovf + 32'd1;
             if (init_done_mismatch)
@@ -1364,7 +1415,7 @@ module app_ctrl #(
             // 会覆盖事件块的清理/授权 (旧版: winq 走增量补授而非 C14-① 的授予预留,
             // wu_zero 被清 0 覆盖等)。ev_down 本可依赖 `state != ESTAB` 天然为假,
             // 但 redge 更新/位图清理并不看 state, 故一并让位 (跳过一拍采样无害)。
-            if (scan_tick && !init_valid &&
+            if (scan_run &&
                 (!PER_CONN_OCC || (i_occ_rd_id == scan_id)) &&
                 !(ev_blk && (ev_slot_i == scan_id))) begin
                 scan_id <= scan_id + 4'd1;

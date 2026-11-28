@@ -21,6 +21,16 @@
 #include "layer_tcp.cpp"
 #include "layer_stats.cpp"
 
+// R3-1b (2026-11-28): pending 服务前移 + 同 pass 互斥门（设计 = R1_R3_DESIGN_STUDY_v2.md §4）。
+//   默认 0 = 旧行为（源码级 inert，构建/具体 csim 臂用 -DP11_R3_1B=1 打开）。
+//   动因：旧序 = 新帧 B 完成拍先作废旧 pending A（frame_buf 将被 B 覆盖），
+//   A 只能等下一个空闲拍补做 ⇒ "忙窗恰在 B 完成前结束"时 A 被丢弃。前移后 A
+//   先于 B 入 stage 被服务；为避免同 pass 双 tcp_send 覆写共享 TX 区（xr13 H-3），
+//   B 的 TCP 分支追加门 `served_pending && tx_req.request`（A 已置请求 ⇒ B 进 pending）。
+#ifndef P11_R3_1B
+#define P11_R3_1B 0
+#endif
+
 // Per-frame staging buffer (global; layers read it at 0-based offsets). See
 // eth_types.h. The frame FIFO feeding it is a static inside udp_echo below.
 uint32_t frame_buf[FRAME_BUF_WORDS];
@@ -160,6 +170,21 @@ void udp_echo(
     mac_rx_process(reset_n, rx_stream, frame_fifo, mac_rx);
     mac_tx_process(reset_n, tx_req, buffer, tx_stream, mac_tx_busy);
 
+    // ---- R3-1b: 补做前移到"新帧入 stage"之前 ----
+    //   此刻 frame_buf 仍持有 A 的帧（上一帧完成时 stage 进来的），补做解析的是
+    //   正确数据；旧序把它排在本 pass 末尾 ⇒ 下一个完成帧 B 会先作废它。
+    //   互斥：A 的 tcp_send 会置 tx_req.request，本 pass 的 B 必须让位（见下）。
+    //   P11_R3_1B=0 时本块不存在 ⇒ 与旧网表逐位一致。
+    bool served_pending = false;
+#if P11_R3_1B
+    if (tcp_proc_pending && !mac_tx_busy && !tx_req.request) {
+        tcp_rx_process(reset_n, tcp_proc_ip, buffer, tx_req, mac_tx_busy,
+                       cfg_stream, tcp_proc_smac);
+        tcp_proc_pending = false;
+        served_pending = true;
+    }
+#endif
+
     ip_rx.valid = false;
     udp_rx.valid = false;
 
@@ -198,7 +223,11 @@ void udp_echo(
                 } else if (ip_rx.protocol == IP_PROTO_IGMP) {
                     igmp_rx_process(reset_n, ip_rx, buffer, tx_req);
                 } else if (ip_rx.protocol == IP_PROTO_TCP) {
-                    if (mac_tx_busy) {
+                    // R3-1b: 互斥门 —— 本 pass 刚补做完 A 且 A 已置 tx_req.request 时，
+                    //   本帧 B 不得再调 tcp_rx_process（同 pass 两次 tcp_send 会覆写共享
+                    //   TX 区、丢掉 A 的应答；xr13 H-3）。mac_tx_busy 此刻尚未立起
+                    //   （mac_tx_process 已在本 pass 开头跑完，busy 下拍才高）。
+                    if (mac_tx_busy || (served_pending && tx_req.request)) {
                         // MAC 在飞 — 延迟到空闲拍再处理 (见 tcp_proc_pending 注释)
                         tcp_proc_pending = true;
                         tcp_proc_ip      = ip_rx;
@@ -273,11 +302,14 @@ void udp_echo(
 
     // TCP 控制帧延迟处理: 帧完成拍 MAC 在飞时挂起的 TCP 处理 (SYN/FIN/RST)
     // 在 MAC 空闲拍补做 — tcp_send 写共享 TX 区, 必须等 MAC 不读该区。
+    // R3-1b: 前移后本块只在旧行为 (P11_R3_1B=0) 下存在；=1 时已在本 pass 开头服务。
+#if !P11_R3_1B
     if (tcp_proc_pending && !mac_tx_busy && !tx_req.request) {
         tcp_rx_process(reset_n, tcp_proc_ip, buffer, tx_req, mac_tx_busy,
                        cfg_stream, tcp_proc_smac);
         tcp_proc_pending = false;
     }
+#endif
 
 #if ACTIVE_CONNECT
     // P1-2 (TL 复核): 空闲拍推进 TCP 定时器。现网表只在 TCP 帧到达时调用

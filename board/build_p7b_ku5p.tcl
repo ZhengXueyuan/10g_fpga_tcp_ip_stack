@@ -139,6 +139,14 @@ if {[info exists ::env(P11_DIAG_TX)] && ($::env(P11_DIAG_TX) eq "1")} { set P11_
 if {$P11_DIAG_TX_ON} { lappend P11_DEFS P11_DIAG_TX=1 }
 puts "P11_DIAG_TX = $P11_DIAG_TX_ON"
 
+# ---- P11 INIT-LIVE (2026-11-28, 残余零字节修复): app_ctrl init 等待活性 ----
+#   宏默认未定义 ⇒ 旧行为逐位不变；=1 时：轮扫与 init 等待解耦 + init 等待超时。
+#   设计/证据 = _proj_10g/notes/p11_synfix_20261105/ZEROBYTE_HUNT_20261128.md
+set P11_INIT_LIVE_ON 0
+if {[info exists ::env(P11_INIT_LIVE)] && ($::env(P11_INIT_LIVE) eq "1")} { set P11_INIT_LIVE_ON 1 }
+if {$P11_INIT_LIVE_ON} { lappend P11_DEFS P11_INIT_LIVE=1 }
+puts "P11_INIT_LIVE = $P11_INIT_LIVE_ON"
+
 # ⭐ 2026-10-27 E1a 0x33: implementation strategy is a build input (default = the
 #    0x31/0x32 Performance_Explore). A retry with a different strategy is a NEW INPUT,
 #    not "rerun until pass"; used only if the first build's timing gate fails.
