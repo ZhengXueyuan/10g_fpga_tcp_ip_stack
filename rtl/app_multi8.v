@@ -70,7 +70,12 @@ module app_multi8 #(
     output wire [31:0] stat_rx_orphan_bytes,
     output wire [3:0]  stat_close_pend_max,
     // 每实例 mismatch（调试/TB；板级可不接）
-    output wire [N*32-1:0] dbg_inst_mismatch
+    output wire [N*32-1:0] dbg_inst_mismatch,
+    // ---- P11_DIAG_INST (2026-11-28): 每实例 active/frm_wait/closing/act_id ----
+    output wire [N-1:0]    dbg_inst_active,
+    output wire [N-1:0]    dbg_inst_fw,
+    output wire [N-1:0]    dbg_inst_closing,
+    output wire [N*4-1:0]  dbg_inst_act_id
 );
     // ---------------- 每实例 TX / RX 打包 ----------------
     wire [N*77-1:0] s_data;
@@ -86,6 +91,8 @@ module app_multi8 #(
     wire [N*32-1:0] s_tx_bytes, s_tx_frames, s_rx_bytes, s_mismatch;
     wire [N*32-1:0] s_frmwait, s_bp, s_upev, s_swreq, s_swapply, s_uppend;
     wire [N-1:0]    s_active, s_done, s_led;
+    wire [N-1:0]    s_fw, s_closing;
+    wire [N*4-1:0]  s_act_id;
     wire [N*32-1:0] s_lfsr;
 
     // ---------------- 8 × app_pattern ----------------
@@ -141,7 +148,7 @@ module app_multi8 #(
                 .stat_rx_bytes  (s_rx_bytes[gi*32 +: 32]),
                 .stat_mismatch  (s_mismatch[gi*32 +: 32]),
                 .active         (s_active[gi]),
-                .act_id         (),
+                .act_id         (s_act_id[gi*4 +: 4]),
                 .done           (s_done[gi]),
                 .dbg_lfsr       (s_lfsr[gi*32 +: 32]),
                 .led            (led_i),
@@ -150,7 +157,9 @@ module app_multi8 #(
                 .stat_up_ev      (s_upev[gi*32 +: 32]),
                 .stat_sw_req     (s_swreq[gi*32 +: 32]),
                 .stat_sw_apply   (s_swapply[gi*32 +: 32]),
-                .stat_up_pend    (s_uppend[gi*32 +: 32])
+                .stat_up_pend    (s_uppend[gi*32 +: 32]),
+                .dbg_frm_wait    (s_fw[gi]),
+                .dbg_closing     (s_closing[gi])
             );
 
             assign s_led[gi] = led_i[0];   // 聚合 LED 只看每位实例的 bit0（原行为）
@@ -226,4 +235,11 @@ module app_multi8 #(
     assign act_id  = 4'd0;
     assign dbg_lfsr= s_lfsr[31:0];
     assign led     = {3'd0, |s_led};
+
+    // ---- P11_DIAG_INST: 聚合 (纯观测) ----
+    assign dbg_inst_active   = s_active;
+    assign dbg_inst_fw       = s_fw;
+    assign dbg_inst_closing  = s_closing;
+    assign dbg_inst_act_id   = s_act_id;
+
 endmodule

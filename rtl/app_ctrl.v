@@ -474,6 +474,17 @@ module app_ctrl #(
     output wire [15:0] dbg_c0_snd_wnd,
     output wire [15:0] dbg_estab_cnt,
     output wire [15:0] dbg_ev_cnt,
+    // ---- P11_DIAG_SLOT (2026-11-28): 残余零字节停顿诊断束 ----------------
+    // 逐槽掩码 + 扫描/init 心跳。默认构建 (宏未定义) 全部输出恒 0 ⇒ 零回归。
+    output wire [15:0] dbg_estab_mask,      // c_state[i]==ESTAB
+    output wire [15:0] dbg_wnd_zero_mask,   // c_snd_wnd[i]==0 (TX 窗闭)
+    output wire [15:0] dbg_fin_sent_mask,
+    output wire [15:0] dbg_rst_sent_mask,
+    output wire [15:0] dbg_fin_req_mask,
+    output wire [15:0] dbg_rst_req_mask,
+    output wire [3:0]  dbg_scan_id,
+    output wire [15:0] dbg_init_state,      // {init_valid, init_cnt[2:0], init_wait[11:0]}
+    output wire [31:0] dbg_scan_round,
     // P5b 流控观测 (状态行 C9 / 寄存器读)
     output wire [31:0] dbg_redge0,
     output wire [15:0] dbg_winq0,
@@ -790,6 +801,38 @@ module app_ctrl #(
         for (ci = 0; ci < 16; ci = ci + 1)
             if (c_state[ci] == ST_ESTAB) estab_cnt = estab_cnt + 16'd1;
     end
+
+    // ---- P11_DIAG_SLOT: 逐槽掩码 + 心跳 (宏关 ⇒ 常数 0, 零回归) ----
+`ifdef P11_DIAG_SLOT
+    genvar dgi;
+    generate
+        for (dgi = 0; dgi < 16; dgi = dgi + 1) begin : g_dbgmask
+            assign dbg_estab_mask[dgi]    = (c_state[dgi] == ST_ESTAB);
+            assign dbg_wnd_zero_mask[dgi] = (c_snd_wnd[dgi] == 16'd0);
+            assign dbg_fin_sent_mask[dgi] = fin_sent[dgi];
+            assign dbg_rst_sent_mask[dgi] = rst_sent[dgi];
+            assign dbg_fin_req_mask[dgi]  = fin_req[dgi];
+            assign dbg_rst_req_mask[dgi]  = rst_req[dgi];
+        end
+    endgenerate
+    assign dbg_scan_id    = scan_id;
+    assign dbg_scan_round = scan_round;
+`ifdef P11_INIT_LIVE
+    assign dbg_init_state = {init_valid, init_cnt, init_wait};
+`else
+    assign dbg_init_state = {init_valid, init_cnt, 12'd0};
+`endif
+`else
+    assign dbg_estab_mask    = 16'd0;
+    assign dbg_wnd_zero_mask = 16'd0;
+    assign dbg_fin_sent_mask = 16'd0;
+    assign dbg_rst_sent_mask = 16'd0;
+    assign dbg_fin_req_mask  = 16'd0;
+    assign dbg_rst_req_mask  = 16'd0;
+    assign dbg_scan_id       = 4'd0;
+    assign dbg_init_state    = 16'd0;
+    assign dbg_scan_round    = 32'd0;
+`endif
 
     // conn0 采集快照 (纯线束; 板上状态行/调试用 — 免跨模块层次引用)
     assign dbg_c0_state   = c_state[0];

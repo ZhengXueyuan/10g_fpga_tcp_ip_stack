@@ -147,6 +147,14 @@ if {[info exists ::env(P11_INIT_LIVE)] && ($::env(P11_INIT_LIVE) eq "1")} { set 
 if {$P11_INIT_LIVE_ON} { lappend P11_DEFS P11_INIT_LIVE=1 }
 puts "P11_INIT_LIVE = $P11_INIT_LIVE_ON"
 
+# ---- P11 DIAG_SLOT (2026-11-28, 0x42 零字节停顿诊断): 逐槽诊断束 ----
+#   复用 W54..W60/W72：{estab,wnd0} {fin,rst sent} {fin,rst req} TCB state[7:0]/[15:8]
+#   {st0_aft1,st0_fc} {st1_seen,init_state} 扫描心跳；宏默认未定义 ⇒ 零回归。
+set P11_DIAG_SLOT_ON 0
+if {[info exists ::env(P11_DIAG_SLOT)] && ($::env(P11_DIAG_SLOT) eq "1")} { set P11_DIAG_SLOT_ON 1 }
+if {$P11_DIAG_SLOT_ON} { lappend P11_DEFS P11_DIAG_SLOT=1 }
+puts "P11_DIAG_SLOT = $P11_DIAG_SLOT_ON"
+
 # ⭐ 2026-10-27 E1a 0x33: implementation strategy is a build input (default = the
 #    0x31/0x32 Performance_Explore). A retry with a different strategy is a NEW INPUT,
 #    not "rerun until pass"; used only if the first build's timing gate fails.

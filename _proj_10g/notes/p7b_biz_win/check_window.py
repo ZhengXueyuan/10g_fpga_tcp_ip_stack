@@ -24,7 +24,8 @@ check_window.py -- P7B-BIZ 快照窗口的**静态结构核对** (不需要 IP, 
   5  * 新增项落在**最上面**(MSB), 且槽号 <-> 字号的映射与 `p7bdp_din` / `ch0snap_din` 的
      显式 assign 一致 (0x2D backstop-2: 顶端 2 项 = p7bdp 槽 40..39 = W84/W83; 其下 4 项是
      ch0 束槽 3..0, 再下才是 p7bdp 槽 38..26)
-  6  `p7bdp_din` 的驱动项数 = SNAP_P7BDP_NW (generate 12 项 + 显式 assign 6 项)
+  6  `p7bdp_din` 的去重槽号覆盖 = SNAP_P7BDP_NW (generate 12 槽 + 显式去重槽;
+     2026-11-29 起按**去重槽号**判, 不再按文本行数 —— 见判据 6 处注释)
   7  * 装配里出现的**每个标识符都已声明且声明在使用之前** (xvlog 对隐式网沉默)
   8  译码位宽 vs 回绕红线: `ar_word` 装得下 `(0x20+4*NW)>>2`; `snap_base` 装得下 `(NW-1)<<5`
   9/10 跨文件一致性 (W56 / 两个 slow_*_adp 的 stat_fifo_ovf)
@@ -473,10 +474,19 @@ def main():
     gen = re.search(r"for\s*\(\s*gi\s*=\s*0\s*;\s*gi\s*<\s*(\d+)\s*;", src0)
     ck(gen is not None, "6a p7bdp generate 存在")
     gen_n = int(gen.group(1))
+    # 2026-11-29: 判据 6 从"文本行数"改为"**去重槽号覆盖**"。
+    #   0x42+ 的 DIAG_SLOT 映射把 W54..W75 的槽写成 `ifdef P11_DIAG_SLOT / else`
+    #   两支 (每支驱动同一槽, 互斥编译)。旧判据数文本行 ⇒ 两支都计入
+    #   (generate 12 + 显式 54 = 66 ≠ 54) ⇒ biz_win 门在 0x42 起恒红。
+    #   判据本意 = "每个槽都有驱动" ⇒ 去重后必须覆盖 [gen_n, pdp) 的全部槽号。
+    #   缺槽 (--mutate drop 删最后一项) 仍红; 跨支重复 (互斥编译) 合法。
+    #   ⚠️ 同一支内的多驱动属 xvlog/综合的多驱动检查面, 不在本判据里装作能看见。
     _slots = [int(x) for x in re.findall(r"assign\s+p7bdp_din\[(\d+)\*32\s*\+\:\s*32\]\s*=", src0)]
-    nassign = len([x for x in _slots if x < pdp])   # CDC off: 槽 53 的 assign 属另一几何
-    ck(gen_n + nassign == pdp, "6 p7bdp_din 驱动项数 == SNAP_P7BDP_NW",
-       "(generate %d + 显式 %d = %d, NW=%d)" % (gen_n, nassign, gen_n + nassign, pdp))
+    _uniq = sorted(set(x for x in _slots if 0 <= x < pdp))   # CDC off: 槽 53 的 assign 属另一几何
+    _missing = [s for s in range(gen_n, pdp) if s not in _uniq]
+    ck(len(_missing) == 0, "6 p7bdp_din 槽覆盖 == SNAP_P7BDP_NW",
+       "(generate %d 槽 + 显式去重 %d 槽 = %d; 缺 %s; NW=%d)" %
+       (gen_n, len(_uniq), gen_n + len(_uniq), _missing, pdp))
 
     # ---------- 判据 7: 装配里的每个标识符都已声明且声明在使用之前 ----------
     #   ⚠️ 为什么这一条不能靠 xvlog: 未声明的名字会被当**合法隐式 1 位网**

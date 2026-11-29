@@ -1675,6 +1675,32 @@ module wrapper_p4 #(
     wire [31:0] app_c0_snd_nxt, app_c0_snd_una, app_c0_rcv_nxt;
     wire [15:0] app_c0_rcv_wnd, app_estab_cnt, app_ev_cnt;
     wire [31:0] app_ev_drop;
+    // ---- P11_DIAG_SLOT (2026-11-28): 零字节停顿诊断线束 (port0 专用) ----
+    wire [15:0] dg_estab_mask, dg_wnd_zero_mask;
+    wire [15:0] dg_fin_sent_mask, dg_rst_sent_mask;
+    wire [15:0] dg_fin_req_mask, dg_rst_req_mask;
+    wire [3:0]  dg_scan_id;
+    wire [15:0] dg_init_state;
+    wire [31:0] dg_scan_round;
+    wire [63:0] dg_tcb_state;        // u_tcb 全槽 state 原始阵列 (port0)
+    wire [63:0] dg_tcb2_state;       // u_tcb2 全槽 state 原始阵列 (port1)
+`ifndef P11_DUAL
+    assign dg_tcb2_state = 64'd0;
+`endif
+    // 状态写来源粘滞位: {30,31} 语义见下方 stickies 块
+    wire [15:0] dg_st1_seen, dg_st0_aft1, dg_st0_fc;
+    // P11_DIAG_INST: app 域每实例状态 {act_id[31:0], closing[7:0], fw[7:0], active[7:0]}
+    wire [63:0] dg_inst_a;
+    reg  [63:0] dg_inst_s0, dg_inst_s1;
+    // 每槽"连续 ADD 数" (2 bit 饱和; 2 = 两次 ADD 之间无 DEL ⇒ 槽复用/碰撞)
+    wire [31:0] dg_add_run;
+`ifndef APP_MODE
+    // 非 APP_MODE 构建没有 u_app_ctrl ⇒ 常量占位 (这些线只在 P11_DIAG_SLOT 下被消费)
+    assign dg_estab_mask = 16'd0;  assign dg_wnd_zero_mask = 16'd0;
+    assign dg_fin_sent_mask = 16'd0; assign dg_rst_sent_mask = 16'd0;
+    assign dg_fin_req_mask = 16'd0;  assign dg_rst_req_mask = 16'd0;
+    assign dg_scan_id = 4'd0; assign dg_init_state = 16'd0; assign dg_scan_round = 32'd0;
+`endif
 
     // =====================================================================
     // P5d H-fix: 接受裕度 ACC_MARGIN 按 ESTAB 连接数**动态缩**
@@ -1830,7 +1856,8 @@ module wrapper_p4 #(
         .stat_up_pend    (app_up_pend),
         .stat_close_pend_max (),
         .led             (app_led),
-        .cdc_status      (app_cdc_status)
+        .cdc_status      (app_cdc_status),
+        .dbg_inst_a      (dg_inst_a)        // P11_DIAG_INST (app 域)
     );
 `else
     // P11 APP8 (2026-10-27): 8 连接 app —— 8x app_pattern + 帧级 mux/demux/close 仲裁。
@@ -2037,6 +2064,16 @@ module wrapper_p4 #(
         .dbg_c0_snd_wnd (),
         .dbg_estab_cnt  (app_estab_cnt),
         .dbg_ev_cnt     (app_ev_cnt),
+        // P11_DIAG_SLOT (2026-11-28): 逐槽掩码 / 扫描心跳 / init 状态
+        .dbg_estab_mask    (dg_estab_mask),
+        .dbg_wnd_zero_mask (dg_wnd_zero_mask),
+        .dbg_fin_sent_mask (dg_fin_sent_mask),
+        .dbg_rst_sent_mask (dg_rst_sent_mask),
+        .dbg_fin_req_mask  (dg_fin_req_mask),
+        .dbg_rst_req_mask  (dg_rst_req_mask),
+        .dbg_scan_id       (dg_scan_id),
+        .dbg_init_state    (dg_init_state),
+        .dbg_scan_round    (dg_scan_round),
         // P5b: 流控观测 (状态行 C9)
         .dbg_redge0     (),
         .dbg_winq0      (app_winq0),
@@ -2811,6 +2848,7 @@ module wrapper_p4 #(
         .win_open       (win_open),
         .win_inflight   (win_inflight),
         .win_wnd_eff    (win_wnd_eff),
+        .dbg_state_all  (dg_tcb_state),   // P11_DIAG_SLOT: 全槽 state 阵列
         .dbg_snd_nxt0   (dbg_snd_nxt0),
         .dbg_snd_una0   (dbg_snd_una0),
         .dbg_rcv_nxt0   (dbg_rcv_nxt0),
@@ -2845,11 +2883,65 @@ module wrapper_p4 #(
     assign tcb_val = sel_tx ? tx_upd_val : (sel_rx ? rx_upd_val :
                      (scfg_upd_wr ? scfg_upd_val : fc_upd_val));
     assign fc_gnt  = sel_fc;
+`ifdef P11_DIAG_SLOT
+    // =====================================================================
+    // P11_DIAG_SLOT (2026-11-28): TCB state 写历史 (逐槽粘滞位)
+    //   st1_seen  : 该槽收到过 state=1 写 (slow_cfg_adp ADD)
+    //   st0_aft1  : 最近一次 state 写为 0, 且发生在某次 state=1 之后
+    //   st0_fc    : 那次 state=0 写来自 fc 级 (1) 还是 cfg 级 DEL (0)
+    //   判读 (停滞槽 S):
+    //     live_state[S]=0 & st0_aft1[S]=1 & st0_fc[S]=1 ⇒ fc 写 0 (无事件路径)
+    //     live_state[S]=0 & st0_aft1[S]=1 & st0_fc[S]=0 ⇒ DEL 写 0 (应有 ev_down)
+    //     live_state[S]=0 & st0_aft1[S]=0            ⇒ state=1 从未落地
+    // =====================================================================
+    wire dg_st_wr   = tcb_wr && (tcb_sel == 3'd5);
+    wire dg_st_scfg = dg_st_wr && scfg_upd_wr && !sel_tx && !sel_rx;
+    wire dg_st_fc   = dg_st_wr && sel_fc;
+    reg [15:0] dg_st1_seen_r, dg_st0_aft1_r, dg_st0_fc_r;
+    // P11_DIAG_INST: 连续 ADD 数 (2 bit/槽, 饱和 3; DEL 清 0)
+    //   = 2 表示同一槽在一条 DEL 之前收到过两次 state=1 写 ⇒ 槽被复用/碰撞
+    reg [31:0] dg_add_run_r;
+    always @(posedge dp_clk or negedge dp_rst_n) begin
+        if (!dp_rst_n) begin
+            dg_st1_seen_r <= 16'd0; dg_st0_aft1_r <= 16'd0; dg_st0_fc_r <= 16'd0;
+            dg_add_run_r  <= 32'd0;
+        end else begin
+            if (dg_st_scfg && tcb_val[0]) begin
+                dg_st1_seen_r[tcb_id] <= 1'b1;
+                dg_st0_aft1_r[tcb_id] <= 1'b0;
+                if (dg_add_run_r[2*tcb_id +: 2] != 2'd3)
+                    dg_add_run_r[2*tcb_id +: 2] <= dg_add_run_r[2*tcb_id +: 2] + 2'd1;
+            end
+            if ((dg_st_scfg && !tcb_val[0]) || dg_st_fc) begin
+                dg_st0_aft1_r[tcb_id] <= 1'b1;
+                dg_st0_fc_r[tcb_id]   <= dg_st_fc;
+                dg_add_run_r[2*tcb_id +: 2] <= 2'd0;
+            end
+        end
+    end
+    assign dg_st1_seen = dg_st1_seen_r;
+    assign dg_st0_aft1 = dg_st0_aft1_r;
+    assign dg_st0_fc   = dg_st0_fc_r;
+    assign dg_add_run  = dg_add_run_r;
+    // P11_DIAG_INST: app 域状态 2FF 同步 (准静态; 诊断用, 不做握手)
+    always @(posedge dp_clk or negedge dp_rst_n) begin
+        if (!dp_rst_n) begin dg_inst_s0 <= 64'd0; dg_inst_s1 <= 64'd0; end
+        else begin dg_inst_s0 <= dg_inst_a; dg_inst_s1 <= dg_inst_s0; end
+    end
+`else
+    assign dg_st1_seen = 16'd0;
+    assign dg_st0_aft1 = 16'd0;
+    assign dg_st0_fc   = 16'd0;
+`endif
 `else
     assign tcb_wr  = sel_tx || sel_rx || (scfg_upd_wr && scfg_gnt);
     assign tcb_sel = sel_tx ? tx_upd_sel : (sel_rx ? rx_upd_sel : scfg_upd_sel);
     assign tcb_id  = sel_tx ? tx_upd_id  : (sel_rx ? rx_upd_id  : scfg_upd_id);
     assign tcb_val = sel_tx ? tx_upd_val : (sel_rx ? rx_upd_val : scfg_upd_val);
+    // P11_DIAG_SLOT 线束在非 APP_MODE 构建无消费者/无驱动源 ⇒ 常量占位
+    assign dg_st1_seen = 16'd0;
+    assign dg_st0_aft1 = 16'd0;
+    assign dg_st0_fc   = 16'd0;
 `endif
 
     // ---- SYN 应答器已拆除 (P4b 慢路径 HLS 正式握手) — slow_cfg_adp ----
@@ -2882,6 +2974,14 @@ module wrapper_p4 #(
     );
     assign hls_cfg_tready = cfg_demux_tready;
 `else
+    // 2026-11-29 gate fix: cfg_add_hit/cfg_add_slot 原先只在 `ifdef P11_DUAL 分支里
+    //   声明, 而本分支照样给它们赋值 ⇒ 非 C4 构建里它们成了**隐式 1 位网**
+    //   (slot_dead 块的 cfg_add_slot[3] 索引在 xvlog 报 10-3186), 自 R1 老化
+    //   提交 (8ffeae34) 起默认构建 (p5_wrapper / p7b_chain / g6_p11_dual /
+    //   p11_negctl_cfg) 全部编译失败。声明移进本分支 = 纯编译面修复,
+    //   P11_DUAL 分支网表逐位不变。
+    wire        cfg_add_hit;
+    wire [3:0]  cfg_add_slot;
     assign cfg0_tdata  = hls_cfg_tdata;
     assign cfg0_tvalid = hls_cfg_tvalid;
     assign hls_cfg_tready = cfg0_tready;
@@ -3333,6 +3433,7 @@ module wrapper_p4 #(
         .rb_snd_wnd(rb2_snd_wnd), .rb_state(rb2_state),
         .win_id(rb2_id), .win_open(win2_open),
         .win_inflight(win2_inflight), .win_wnd_eff(win2_wnd_eff),
+        .dbg_state_all  (dg_tcb2_state),
         .dbg_snd_nxt0(), .dbg_snd_una0(), .dbg_rcv_nxt0(), .dbg_snd_wnd0(),
         .dbg_wscale0(), .dbg_state0(),
         .upd_wr(tcb2_wr), .upd_id(tcb2_id), .upd_sel(tcb2_sel), .upd_val(tcb2_val)
@@ -4060,13 +4161,21 @@ module wrapper_p4 #(
         if (!dp_rst_n) slot_dead <= 8'd0;
         else begin
             if (ho_fire_p0 && !ho_slot_p0[3]) slot_dead[ho_slot_p0[2:0]] <= 1'b1;
+`ifdef P11_DUAL
+            // 2026-11-29 gate fix: ho_*_p1 / scfg2_ev_* 只在 `ifdef P11_DUAL 的
+            //   port1 段里声明 (ho_*_p1 @3499 / scfg2_ev_* @3444)。本块原先裸引用
+            //   ⇒ 非 C4 构建 xvlog 10-2989 未声明, 默认构建整门编译失败
+            //   (自 8ffeae34 起)。加守卫 = P11_DUAL 构建网表逐位不变。
             if (ho_fire_p1 && !ho_slot_p1[3]) slot_dead[ho_slot_p1[2:0]] <= 1'b1;
+`endif
             // ---- 清优先 ----
             if (cfg_add_hit   && !cfg_add_slot[3])   slot_dead[cfg_add_slot[2:0]]   <= 1'b0;
             if (scfg_ev_up    && !scfg_ev_slot[3])   slot_dead[scfg_ev_slot[2:0]]   <= 1'b0;
             if (scfg_ev_down  && !scfg_ev_slot[3])   slot_dead[scfg_ev_slot[2:0]]   <= 1'b0;
+`ifdef P11_DUAL
             if (scfg2_ev_up   && !scfg2_ev_slot[3])  slot_dead[scfg2_ev_slot[2:0]]  <= 1'b0;
             if (scfg2_ev_down && !scfg2_ev_slot[3])  slot_dead[scfg2_ev_slot[2:0]]  <= 1'b0;
+`endif
         end
     end
 
@@ -6122,6 +6231,33 @@ module wrapper_p4 #(
     assign p7bdp_din[12*32 +: 32] = {16'd0, app_tx_ready};      // 槽 12 → W51 DIAG3B
     assign p7bdp_din[13*32 +: 32] = {app_ev_cnt, app_estab_cnt}; // 槽 13 → W52 DIAG3B
     assign p7bdp_din[14*32 +: 32] = app_init_ovf;                // 槽 14 → W53 DIAG3B
+`ifdef P11_DIAG_SLOT
+    // ---- P11_DIAG_SLOT (2026-11-28; 0x45 LEAN 2026-11-29): 零字节停顿诊断束 ----
+    //   ⛔ 0x44 的 DIAG_PORT 全量映射 (u_tcb2 状态阵列 + adp1 计数 + demux 计数)
+    //      **两次构建 TIMING_FAIL** (Auto_1 WNS −0.478 / Explore −1.031; 两次最差族
+    //      都是 DP 域 `u_tcp_tx2/u_{fifo_b,ackq}/… → u_tcb2/wscale_r */CE`)。
+    //      而 u_tcb (port0) 状态阵列在 0x42/0x43 就存在、当时 WNS +0.045 ⇒
+    //      收紧为 **port0-only 最小集**; 仍需 u_tcb2/demux 读数时另立构建。
+    //   W54 = {estab_mask, wnd_zero_mask}      c_state==ESTAB / c_snd_wnd==0
+    //   W55 = {fin_sent_mask, rst_sent_mask}   tcp_tx_frame 已发标志
+    //   W56 = {adp0 add[15:0], adp0 del[15:0]} ← 0x45 新增: cfg ADD/DEL 记录计数
+    //   W57 = u_tcb state[7:0]   (每槽 4 bit)  **活 TCB 原始阵列** (真相源)
+    //   W58 = u_tcb state[15:8]
+    //   W59 = {st0_aft1, st0_fc}               state 写历史 (见 stickies 块)
+    //   W60 = {active, fw, closing}            app 每实例状态 (2FF 同步)
+    //   W72 = {scan_id, 4'b0, scan_round[23:0]} 扫描心跳 (冻结判别)
+    //   W73 = act_id[31:0]                     per-instance 槽号静态映射
+    //   W74 = {16'b0, init_state}              init 队列状态
+    //   W75 = {st1_seen[15:0], 16'b0}          state=1 粘滞
+    assign p7bdp_din[15*32 +: 32] = {dg_estab_mask, dg_wnd_zero_mask};   // W54 {estab,wnd0}
+    assign p7bdp_din[16*32 +: 32] = {dg_fin_sent_mask, dg_rst_sent_mask}; // W55 fin/rst sent
+    assign p7bdp_din[17*32 +: 32] = {scfg_stat_add[15:0], scfg_stat_del[15:0]}; // W56 adp0 add/del
+    assign p7bdp_din[18*32 +: 32] = dg_tcb_state[31:0];                  // W57 u_tcb state[7:0]
+    assign p7bdp_din[19*32 +: 32] = dg_tcb_state[63:32];                 // W58 u_tcb state[15:8]
+    assign p7bdp_din[20*32 +: 32] = {dg_st0_aft1, dg_st0_fc};            // W59 stickies
+    assign p7bdp_din[21*32 +: 32] = {dg_inst_s1[15:8], dg_inst_s1[23:16],
+                                     dg_inst_s1[31:24], 8'b0};           // W60 inst {a,fw,cl}
+`else
     assign p7bdp_din[15*32 +: 32] = biz_w54;   // 槽 15 → W54 app_pattern.stat_mismatch
     assign p7bdp_din[16*32 +: 32] = biz_w55;   // 槽 16 → W55 tcp_tx_frame.stat_retx
     assign p7bdp_din[17*32 +: 32] = biz_w56;   // 槽 17 → W56 app_udp_pattern.stat_tx_ovf
@@ -6129,6 +6265,7 @@ module wrapper_p4 #(
     assign p7bdp_din[19*32 +: 32] = biz_w58;   // 槽 19 → W58 tcp_tx_frame.o_retx_active
     assign p7bdp_din[20*32 +: 32] = biz_w59;   // 槽 20 → W59 slow_tx_adp.stat_fifo_ovf
     assign p7bdp_din[21*32 +: 32] = biz_w60;   // 槽 21 → W60 slow_rx_adp.stat_fifo_ovf
+`endif
     assign p7bdp_din[22*32 +: 32] = biz_w61;   // 槽 22 → W61 app_ctrl.stat_wu (P7B-WU)
     assign p7bdp_din[23*32 +: 32] = biz_w62;   // 槽 23 → W62 app_ctrl.rx_occ_bytes (P7B-WU)
     assign p7bdp_din[24*32 +: 32] = biz_w63;   // 槽 24 → W63 app_pattern.stat_frmwait_cyc (P7B-GAP9-TX)
@@ -6139,10 +6276,20 @@ module wrapper_p4 #(
     assign p7bdp_din[29*32 +: 32] = biz_w69;   // 槽 29 → W69 tcp_tx_frame.o_win_at_winstall (构建 F)
     assign p7bdp_din[30*32 +: 32] = biz_w70;   // 槽 30 → W70 app_rx_mirror.drop_bytes (M1; dp 域寄存器输出)
     assign p7bdp_din[31*32 +: 32] = biz_w71;   // 槽 31 → W71 app_pattern.stat_up_ev (P9 E12; dp 域寄存器输出)
+`ifdef P11_DIAG_SLOT
+    assign p7bdp_din[32*32 +: 32] = {dg_scan_id, 4'b0, dg_scan_round[23:0]}; // 槽 32 → W72 扫描心跳
+`else
     assign p7bdp_din[32*32 +: 32] = biz_w72;   // 槽 32 → W72 app_pattern.stat_sw_req (P9 E12)
+`endif
+`ifdef P11_DIAG_SLOT
+    assign p7bdp_din[33*32 +: 32] = dg_inst_s1[63:32];                       // W73 act_id[31:0]
+    assign p7bdp_din[34*32 +: 32] = {16'd0, dg_init_state};                  // W74 init_state
+    assign p7bdp_din[35*32 +: 32] = {dg_st1_seen, 16'd0};                    // W75 st1_seen
+`else
     assign p7bdp_din[33*32 +: 32] = biz_w73;   // 槽 33 → W73 app_pattern.stat_sw_apply (P9 E12)
     assign p7bdp_din[34*32 +: 32] = biz_w74;   // 槽 34 → W74 app_pattern.stat_up_pend (P9 E12)
     assign p7bdp_din[35*32 +: 32] = biz_w75;   // 槽 35 → W75 app_ctrl.stat_orphan (p9 orphan fix; dp 域寄存器输出)
+`endif
     // ---- P1: ch0 PCS status / events / LOS (dp 域寄存器输出; 槽 36..38 = W76..W78) ----
     assign p7bdp_din[36*32 +: 32] = ch0_pcs_status;  // 槽 36 → W76
     assign p7bdp_din[37*32 +: 32] = ch0_pcs_evt;     // 槽 37 → W77
@@ -6600,7 +6747,7 @@ module wrapper_p4 #(
 
     axi_regs #(
         .MAGIC_V    (32'h50360001),
-        .BUILD_ID_V (32'h00000041),   // 0x41 = 0x40 + P11_INIT_LIVE（app_ctrl init 等待活性：轮扫解耦 + 超时 ⇒ 残余零字节停顿修复）// ⚠️ 每次改动自增
+        .BUILD_ID_V (32'h00000046),   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`

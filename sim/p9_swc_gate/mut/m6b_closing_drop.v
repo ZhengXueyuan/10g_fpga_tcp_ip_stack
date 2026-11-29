@@ -102,7 +102,10 @@ module app_pattern #(
     output reg  [31:0] stat_up_ev,       // app **实收** ev_up 脉冲数 (与 app_ctrl.stat_ev_up 0x90 互核)
     output reg  [31:0] stat_sw_req,      // 收尾请求数 (同槽存活事件 = E7 新行的条件)
     output reg  [31:0] stat_sw_apply,    // 换流应用数 (sw_apply 拍数)
-    output reg  [31:0] stat_up_pend      // A3 登记数 (SWC 面 ev_other_act ⇒ up_pend_r 置位)
+    output reg  [31:0] stat_up_pend,     // A3 登记数 (SWC 面 ev_other_act ⇒ up_pend_r 置位)
+    // ---- P11_DIAG_INST (2026-11-28): 单实例状态观测 (未连接时零行为) ----
+    output wire        dbg_frm_wait,     // = frm_wait
+    output wire        dbg_closing       // = closing
 );
     // ---------------- LFSR (xorshift64) ----------------
     function [63:0] xs_next;
@@ -754,6 +757,8 @@ module app_pattern #(
     assign m_tvalid = op_beat || pw_valid || close_send;
     assign m_tlast  = op_beat ? 1'b0 : (close_send || pw_last || closing);
     assign m_tid    = act_id;
+    assign dbg_frm_wait = frm_wait;
+    assign dbg_closing  = closing;
 
     integer ii;
     always @(posedge clk or negedge rst_n) begin

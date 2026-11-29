@@ -61,6 +61,10 @@ module tcb #(
     output wire [15:0] rc_rcv_wnd,
     output wire [15:0] rc_snd_wnd,
     output wire [3:0]  rc_state,
+    // ---- P11_DIAG_SLOT (2026-11-28): 全 16 槽 state 原始阵列读出 ----
+    //   纯观测 (组合读 state_r), 宏关时由 wrapper 不用即可; 端口恒在,
+    //   未连接时为悬空输出 (不影响行为)。
+    output wire [63:0] dbg_state_all,   // slot i -> [4*i +: 4]
     // ---- P6 冻结诊断: conn0 阵列快照 (纯 assign 组合读 entry[0], 无时序影响) ----
     output wire [31:0] dbg_snd_nxt0,
     output wire [31:0] dbg_snd_una0,
@@ -128,6 +132,12 @@ module tcb #(
     assign rc_state   = state_r[rc_id];
 
     // ---- P6 冻结诊断: conn0 快照 (恒等 array[0], 与 ra/rb mux 无关) ----
+    genvar dsi;
+    generate
+        for (dsi = 0; dsi < N; dsi = dsi + 1) begin : g_dbg_state
+            assign dbg_state_all[dsi*4 +: 4] = state_r[dsi];
+        end
+    endgenerate
     assign dbg_snd_nxt0 = snd_nxt_r[0];
     assign dbg_snd_una0 = snd_una_r[0];
     assign dbg_rcv_nxt0 = rcv_nxt_r[0];

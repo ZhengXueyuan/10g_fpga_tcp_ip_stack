@@ -165,6 +165,12 @@ module slow_cfg_adp #(
                     end
                     state   <= S_TCB;
                     tcb_idx <= 3'd0;
+                    // P11 FIELD-HOLD (2026-11-28): 预置首字段呈现 (ADD=字段0/w6;
+                    //   DEL 在下拍由 S_TCB 的 DEL 支覆盖为 sel=5/0)。没有这条，
+                    //   若进入 S_TCB 后第一拍就遇到 cfg_gnt=0，呈现寄存器会保持
+                    //   上一条记录的 sel=6 ⇒ 授权回来时写错字段。
+                    upd_sel <= 3'd0;
+                    upd_val <= w6;
                 end
                 S_TCB: begin
                     cam_cfg_wr <= 1'b0;
@@ -183,8 +189,16 @@ module slow_cfg_adp #(
                     end else begin
                         upd_wr  <= 1'b1;
                         upd_id  <= slot;
-                        upd_sel <= tcb_idx;
-                        upd_val <= tcb_val_c;
+                        // P11 FIELD-HOLD (2026-11-28): 呈现寄存器只在授权落地拍推进。
+                        //   旧式每拍无条推进：若 tcb_idx==6（呈现 state, sel=5）那拍
+                        //   cfg_gnt=0（TCB 写口被 tx/rx 占用），下一拍呈现值滑到
+                        //   sel=6，FSM 直接进 S_TCB_LAST 再写一次 wscale ⇒ **state=1
+                        //   被静默跳过**（ev_up 照发）⇒ 该连接快路径无 ESTAB ⇒
+                        //   残余零字节停顿。门 = 单元 tb_cfg_field_hold。
+                        if (cfg_gnt) begin
+                            upd_sel <= tcb_idx;
+                            upd_val <= tcb_val_c;
+                        end
                         if (cfg_gnt) begin
                             if (tcb_idx == 3'd6) begin
                                 // upd_sel/upd_val 寄存器比 tcb_idx 晚一拍:

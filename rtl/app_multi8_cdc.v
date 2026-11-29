@@ -80,7 +80,10 @@ module app_multi8_cdc #(
     output wire [3:0]  stat_close_pend_max,
     output wire [3:0]  led,
     // CDC 健康字 -> W97
-    output wire [31:0] cdc_status
+    output wire [31:0] cdc_status,
+    // ---- P11_DIAG_INST (2026-11-28): 每实例状态 (app 域; wrapper 做 2FF 同步) ----
+    //   {act_id[31:0], closing[7:0], fw[7:0], active[7:0], 8'b0} = 64 bit
+    output wire [63:0] dbg_inst_a
 );
 
     // ---------------------------------------------------------------- core
@@ -107,6 +110,8 @@ module app_multi8_cdc #(
     wire [3:0]  core_close_pend_max;
     wire [3:0]  core_led;
     wire [N*32-1:0] core_dbg_inst_mismatch;
+    wire [N-1:0]    core_inst_active, core_inst_fw, core_inst_closing;
+    wire [N*4-1:0]  core_inst_act_id;
 
     app_multi8 #(
         .N            (N),
@@ -156,8 +161,14 @@ module app_multi8_cdc #(
         .stat_rx_orphan_frames(),
         .stat_rx_orphan_bytes (),
         .stat_close_pend_max  (core_close_pend_max),
-        .dbg_inst_mismatch    (core_dbg_inst_mismatch)
+        .dbg_inst_mismatch    (core_dbg_inst_mismatch),
+        .dbg_inst_active      (core_inst_active),
+        .dbg_inst_fw          (core_inst_fw),
+        .dbg_inst_closing     (core_inst_closing),
+        .dbg_inst_act_id      (core_inst_act_id)
     );
+    assign dbg_inst_a = {core_inst_act_id, core_inst_closing, core_inst_fw,
+                         core_inst_active, 8'b0};
 
     // ---------------------------------------------------------------- FIFOs
     // 全部 CDC FIFO: 两侧复位都接板级 reset_n（P6B 硬规则）。
