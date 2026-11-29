@@ -1,4 +1,6 @@
 #!/bin/bash
+# ⛔ 2026-11-29 订正：同 occ_stallchk.sh —— 打 .4 测不到 app_rx_stall（钩子只门控 .2/port0）。
+#   正确配方见 `../p11_synfix_20261105/stall_port0_0x4A.sh`。
 set -u
 T=/home/a/xdma_test/dma_ip_drivers-patched/XDMA/linux-kernel/tools
 D=/dev/xdma0_user

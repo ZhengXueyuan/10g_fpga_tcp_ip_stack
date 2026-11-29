@@ -1,4 +1,7 @@
 #!/bin/bash
+# ⛔ 2026-11-29 订正：本脚本打的是 .4（port1 / app_pattern），不在 app_rx_stall 的路径上，
+#   也不进 W62 ⇒ 它测不到钩子（§0-81 已收口为"用例打错端口"）。正确配方 = 打 .2（nsa）
+#   见 `../p11_synfix_20261105/stall_port0_0x4A.sh` + `S081_STALL_HOOK_PORT0_20261129.md`。
 set -u
 T=/home/a/xdma_test/dma_ip_drivers-patched/XDMA/linux-kernel/tools
 D=/dev/xdma0_user
