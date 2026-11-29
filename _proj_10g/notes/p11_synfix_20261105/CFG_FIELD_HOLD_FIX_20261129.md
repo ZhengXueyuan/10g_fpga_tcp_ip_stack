@@ -191,6 +191,11 @@ t=924000 sel=6 val=00000000 gnt=1   <- wscale 落地
   最好 −0.202），下一步主力 = **RTL 变体（L4/L5）+ 综合策略（L6）**。
 - ⚠️ **六档全红（最好 −0.202）** ⇒ 该输入（fix + lean 映射）确实比 0x43 难收敛；#L5 对照与
   #L4 生产映射两条 RTL lane 是下一步判决点。
+- **并列结论（2026-11-29 13:25）**：#L4（生产映射 + Auto_1）**PASS +0.046**（产品 0x46）；
+  #L6（lean DIAG + synth `Flow_PerfOptimized_high` + Auto_1）**PASS +0.108**（0x48，机制级取证）；
+  #L5 对照（修复回退 + lean 映射 + Auto_1）仍在跑（跨 ~1h50m 才到 route iter 3，机器三路争用所致）；
+  **#L7（synth `Flow_AlternateRoutability`）已备未启动** —— 0x48 已证明综合策略杠杆有效，L7 价值降为"第二样本"。
+  ⇒ **两个 PASS 分属两条不同维度（RTL 映射 / 综合策略），互证修复可收敛**。
 - 烧板：`burn_0x44_board.sh`（QSPI 零写入；1 MHz；sha/BID/身份门/NFF=0/两 carrier）。
 - 零字节统计（`sx_multi_loop3.sh 600 8`，每轮 8 连 × 16 MB）：**回填** `rounds_with_events`。
   判据：`stall=0 ∧ zero=0`；副判据：每轮 `dAdd0=8 ∧ dDel0=8`（ADD 记录逐条落地）。
