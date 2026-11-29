@@ -102,6 +102,23 @@ void udp_echo(
     static ip_rx_t  tcp_proc_ip;
     static uint64_t tcp_proc_smac   = 0;
 
+#if P11_R3_1B
+    // R3-1a (2026-11-29): 2 深 TCP 控制帧 pending 队列（设计 = R1_R3_DESIGN_STUDY_v2 §4）。
+    //   元素 = {ip_rx 元数据, src mac, 头 32 字快照} —— tcp_rx_process 从 frame_buf
+    //   解析 TCP 头/选项，延迟服务前必须把头区回填（旧单槽只存元数据 ⇒ 若期间有新帧
+    //   stage 进 frame_buf，补做会解析错帧：潜在错帧解析，R3-1a 一并消除）。
+    //   仅控制帧走本路径（rx_classify 只把 RST/SYN/FIN 送 HLS；TCP 载荷走 fast /
+    //   tcp_queue 私有缓冲）⇒ 32 字（128B）覆盖 IP+TCP 头与选项，无需载荷。
+    //   队满策略 = 丢最旧（与旧单槽"新帧覆盖旧挂起"同向），并计数 tcp_pend_drop。
+    static ip_rx_t   tcp_pend_ip[2];
+    static uint64_t  tcp_pend_smac[2];
+    static uint32_t  tcp_pend_hdr[2][32];
+    static uint8_t   tcp_pend_head = 0;
+    static uint8_t   tcp_pend_tail = 0;
+    static uint8_t   tcp_pend_cnt  = 0;
+    static uint32_t  tcp_pend_drop = 0;
+#endif
+
     // DHCP state (Phase 5)
     static uint8_t  dhcp_state   = DHCP_IDLE;
     static uint32_t dhcp_xid     = 0;
@@ -126,6 +143,12 @@ void udp_echo(
         slot_dead_seen = 0;
         tcp_proc_pending = false;
         tcp_proc_smac   = 0;
+#if P11_R3_1B
+        tcp_pend_head = 0;
+        tcp_pend_tail = 0;
+        tcp_pend_cnt  = 0;
+        tcp_pend_drop = 0;
+#endif
         dhcp_state     = DHCP_IDLE;
         dhcp_xid       = 0;
         dhcp_offered   = 0;
@@ -177,10 +200,19 @@ void udp_echo(
     //   P11_R3_1B=0 时本块不存在 ⇒ 与旧网表逐位一致。
     bool served_pending = false;
 #if P11_R3_1B
-    if (tcp_proc_pending && !mac_tx_busy && !tx_req.request) {
-        tcp_rx_process(reset_n, tcp_proc_ip, buffer, tx_req, mac_tx_busy,
-                       cfg_stream, tcp_proc_smac);
-        tcp_proc_pending = false;
+    // R3-1a: 每 pass **至多服务队头一项**（同 pass 两次 tcp_send 会覆写共享 TX 区，
+    //   xr13 H-3）；服务后 tx_req.request 置位，本 pass 的新帧由下方互斥门入队。
+    if (tcp_pend_cnt != 0 && !mac_tx_busy && !tx_req.request) {
+        // 头 32 字回填 —— tcp_rx_process 从 frame_buf 解析（见队列声明处注释）
+        for (int i = 0; i < 32; i++) {
+            #pragma HLS UNROLL
+            frame_buf[i] = tcp_pend_hdr[tcp_pend_head][i];
+        }
+        ip_rx_t sip = tcp_pend_ip[tcp_pend_head];
+        tcp_rx_process(reset_n, sip, buffer, tx_req, mac_tx_busy,
+                       cfg_stream, tcp_pend_smac[tcp_pend_head]);
+        tcp_pend_head = (uint8_t)((tcp_pend_head + 1) & 1);
+        tcp_pend_cnt  = (uint8_t)(tcp_pend_cnt - 1);
         served_pending = true;
     }
 #endif
@@ -229,9 +261,26 @@ void udp_echo(
                     //   （mac_tx_process 已在本 pass 开头跑完，busy 下拍才高）。
                     if (mac_tx_busy || (served_pending && tx_req.request)) {
                         // MAC 在飞 — 延迟到空闲拍再处理 (见 tcp_proc_pending 注释)
+#if P11_R3_1B
+                        // R3-1a: 2 深入队（队满丢最旧）。头 32 字快照供补做解析。
+                        if (tcp_pend_cnt >= 2) {
+                            tcp_pend_head = (uint8_t)((tcp_pend_head + 1) & 1);
+                            tcp_pend_cnt  = (uint8_t)(tcp_pend_cnt - 1);
+                            tcp_pend_drop++;
+                        }
+                        tcp_pend_ip[tcp_pend_tail]   = ip_rx;
+                        tcp_pend_smac[tcp_pend_tail] = mac_rx.src_mac.to_uint64();
+                        for (int k = 0; k < 32; k++) {
+                            #pragma HLS UNROLL
+                            tcp_pend_hdr[tcp_pend_tail][k] = frame_buf[k];
+                        }
+                        tcp_pend_tail = (uint8_t)((tcp_pend_tail + 1) & 1);
+                        tcp_pend_cnt  = (uint8_t)(tcp_pend_cnt + 1);
+#else
                         tcp_proc_pending = true;
                         tcp_proc_ip      = ip_rx;
                         tcp_proc_smac    = mac_rx.src_mac.to_uint64();
+#endif
                     } else {
                         tcp_rx_process(reset_n, ip_rx, buffer, tx_req, mac_tx_busy,
                                        cfg_stream, mac_rx.src_mac.to_uint64());

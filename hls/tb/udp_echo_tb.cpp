@@ -21,6 +21,16 @@
 #define P11_FIN_ARM_NAME "LEGACY"
 #endif
 
+// R3 (2026-11-29): arm identity for the 2-deep pending queue (R3-1a + R3-1b).
+#ifndef P11_R3_1B
+#define P11_R3_1B 0
+#endif
+#if P11_R3_1B
+#define P11_R3_ARM_NAME "R3_1"
+#else
+#define P11_R3_ARM_NAME "R3_0"
+#endif
+
 // P4c (2026-09-12): 对齐当前 udp_echo 新签名 — P4b 起第 5 参为 cfg_stream
 // (连接配置记录 -> fast path CAM/TCB)。本 TB 各测试点沿用旧 8 参调用, cfg 记录
 // 本 TB 不消费 (csim 的 hls::stream 内存无界, 只写不读安全), 故加一层兼容壳
@@ -1284,10 +1294,19 @@ static void test_p11_syn_pair_same_window(void){
     printf("P11_TB_SYNPAIR_ARM_B2 SYNACK=%d ADD=%d DEL=%d DROP=%d UDP=%d SURVIVOR_DPORT=%u (UDP echo busy=954 > 2x62 feed)\n",
            synacks,adds,dels,(int)(tcp_slot_drop_count()-drop0),udp_replies,(unsigned)g_synack_dport);
     CHECK(udp_replies==1,"arm B2: 900B UDP echo reply was sent (busy-window source present)");
+#if P11_R3_1B
+    // R3-1a (2026-11-29): 2 深 pending ⇒ 长忙窗内两个 SYN 都入队、忙窗结束后
+    //   FIFO 顺序补做 ⇒ 2/2（旧单槽 = 1/2，见 LEGACY 臂）。
+    CHECK(synacks==2&&adds==2,
+          "arm B2 (R3_1A): both SYNs survive a >124-pass TX-busy window (2-deep pending)");
+    CHECK(g_synack_dport==25021,
+          "arm B2 (R3_1A): the SECOND SYN is served last (FIFO order)");
+#else
     CHECK(synacks==1&&adds==1,
           "arm B2: only 1 of 2 SYNs survives a >124-pass TX-busy window (pending overwrite)");
     CHECK(g_synack_dport==25021,
           "arm B2: the SECOND SYN survives (later frame overwrote the pending first)");
+#endif
     { uint16_t ports[2]={25020,25021}; cd=p11_clean_ports(ports,2); }
     printf("P11_TB_SYNPAIR_ARM_B2_CLEAN DEL=%d (admits=%d)\n",cd,synacks);
     CHECK(cd==synacks,"arm B2 cleanup: one DEL per admitted connection");
@@ -1333,6 +1352,8 @@ static void test_p11_syn_pair_same_window(void){
 
     printf("P11_TB_SYNPAIR_SUMMARY A=%d/%d B=%d/%d B2=%d/%d C=%d/%d\n",
            a_syn,a_add,b_syn,b_add,b2_syn,b2_add,c_syn,c_add);
+    printf("P11_R3_ARM=%s B2_SYNACK=%d B2_ADD=%d\n",
+           P11_R3_ARM_NAME,b2_syn,b2_add);
 }
 
 //=============================================================================

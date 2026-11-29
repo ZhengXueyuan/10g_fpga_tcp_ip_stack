@@ -184,7 +184,7 @@ if {![file exists [file join $hls_dir udp_echo.v]]} {
 # R1 (2026-11-08): 新网表变体 p11fix_fin_r1 自带 i_slot_dead[7:0] 端口 ⇒ 自动加
 #   宏; 端口存在性硬门 (旧变体必须无此端口; 新变体必须有)。防止"宏开了端口不在"
 #   或"端口在宏没开"两种静默错配。
-if {$CFG_HLS_VARIANT eq "p11fix_fin_r1"} { lappend P11_DEFS P11_HLS_SLOT_DEAD=1 }
+if {$CFG_HLS_VARIANT eq "p11fix_fin_r1" || $CFG_HLS_VARIANT eq "p11fix_fin_r1_r3b"} { lappend P11_DEFS P11_HLS_SLOT_DEAD=1 }
 set P11_SD_HITS [p11_slot_dead_hits $hls_dir]
 set P11_SD_DEF  [expr {[lsearch -exact $P11_DEFS "P11_HLS_SLOT_DEAD=1"] >= 0}]
 puts "P11_HLS_SLOT_DEAD_HITS = $P11_SD_HITS (P11_HLS_SLOT_DEAD=$P11_SD_DEF)"
@@ -575,6 +575,17 @@ update_compile_order -fileset sources_1
 puts "P7B_TOP = [get_property top [current_fileset]]"
 puts "P7B_NFILES = [llength [get_files -quiet]]"
 foreach f [get_files -quiet -of [get_filesets constrs_1]] { puts "P7B_CONSTR_FILE $f" }
+
+# ---- P11 SYNTH STRATEGY (2026-11-29, parallel-lane lesson): env-driven ----
+#   0x48 证明「综合策略」是同一 RTL 的有效新输入（impl 策略全红时
+#   Flow_PerfOptimized_high 使 0x48 WNS +0.108 过门）。默认不设 ⇒ 与既有
+#   构建逐位一致（项目默认综合策略）。仅当 P11_SYNTH_STRATEGY 非空时设置。
+set P11_SYNTH_STRATEGY ""
+if {[info exists ::env(P11_SYNTH_STRATEGY)] && ($::env(P11_SYNTH_STRATEGY) ne "")} {
+    set P11_SYNTH_STRATEGY $::env(P11_SYNTH_STRATEGY)
+}
+puts "P11_SYNTH_STRATEGY = $P11_SYNTH_STRATEGY"
+if {$P11_SYNTH_STRATEGY ne ""} { set_property strategy $P11_SYNTH_STRATEGY [get_runs synth_1] }
 
 sec "P7B_SYNTH"
 reset_run synth_1

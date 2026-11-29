@@ -13,7 +13,10 @@ open_project -reset slowstack_prj
 #   构建目录 hls_archive_single_ip/ (单 IP) 与 P2 构建目录 (双 IP)。
 # P11 R2 (2026-11-06): -DP11_FIN_FIX=1 = 零数据连接的 FIN 优先（修槽泄漏）。
 #   默认 0 = 旧行为；csim 双臂由 gates/csim/run_csim_p3.bat 的 FIN 参数控制。
-add_files src/udp_echo.cpp -cflags "-DBOARD_IP_DUAL=1 -DMAX_TCP_CONN=8 -DP11_FIN_FIX=1"
+# P11 R3 (2026-11-29): -DP11_R3_1B=1 = 2 深 TCP 控制帧 pending 队列 (R3-1a)
+#   + pending 补做前移/同 pass 互斥门 (R3-1b)。csim 判据 = Arm B2 由 1/2 变 2/2
+#   (gates/csim_r3/run_csim_r3.bat，R3=0 为旧行为对照)。默认 0 = 源码级 inert。
+add_files src/udp_echo.cpp -cflags "-DBOARD_IP_DUAL=1 -DMAX_TCP_CONN=8 -DP11_FIN_FIX=1 -DP11_R3_1B=1"
 set_top udp_echo
 
 open_solution -reset solution1

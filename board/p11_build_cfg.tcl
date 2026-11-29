@@ -55,6 +55,13 @@ proc p11_hls_variant_dir {root variant} {
             # 端口存在性由 p11_slot_dead_hits + 构建脚本硬门检查。
             return [file join $root _proj_10g notes p11_synfix_20261105 hls_archive_p11fix_fin_r1]
         }
+        p11fix_fin_r1_r3b {
+            # R3 (2026-11-29): p11fix_fin_r1 + P11_R3_1B=1（2 深 TCP 控制帧 pending
+            #   队列 R3-1a + pending 补做前移/同 pass 互斥门 R3-1b）。
+            #   csim 判据（gates/csim_r3）：Arm B2 由 1/2 → 2/2，其余臂逐字不变。
+            #   同样带 i_slot_dead[7:0] 端口 ⇒ 构建脚本自动加 P11_HLS_SLOT_DEAD=1。
+            return [file join $root _proj_10g notes p11_synfix_20261105 hls_archive_p11fix_fin_r1_r3b]
+        }
         default { return "" }
     }
 }
