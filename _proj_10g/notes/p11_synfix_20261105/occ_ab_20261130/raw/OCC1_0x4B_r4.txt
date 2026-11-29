@@ -1,0 +1,54 @@
+=== OCC_AB_BEGIN tag=OCC1_0x4B_r4 expect=0x4B 1795970761.622314796 ===
+BID=0x0000004b
+W62_PRE=0 W97_PRE=0x00000023
+CONNECTED=8/8
+LPORT=42096,42108,42124,42132,42134,42140,42152,42158
+DRAIN_BASE_BYTES=584924035
+STALL_READ=0x00000004
+SENT0=89668 W62_STALL=12304 W62_MAX=12304
+W62_SETTLED=12304 W97_STALL=0x00000023
+W62_AFTER_STALL_CAP=12304
+PROBE_OUTQ_BEFORE=77380,0,0,0,0,0,0,0
+PROBE_OUTQ_A1=77380,0,0,0,0,0,0,1
+PROBE_OUTQ_A2=77380,0,0,0,0,0,0,0
+RELEASE_READ=0x00000000
+W62_RELEASE=0 W97_RELEASE=0x0000ff23
+PCAPFILE /tmp/occ_ab_p0_base.pcap size=43805576 mtime=1795970763
+PCAPERR /tmp/occ_ab_p0_base.pcap: tcpdump: WARNING: any: That device doesn't support promiscuous mode | (Promiscuous mode not supported on the "any" device) | tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 96 bytes | 391121 packets captured | 391798 packets received by filter | 0 packets dropped by kernel
+PCAPFILE /tmp/occ_ab_p0_stall.pcap size=70380936 mtime=1795970765
+PCAPERR /tmp/occ_ab_p0_stall.pcap: tcpdump: WARNING: any: That device doesn't support promiscuous mode | (Promiscuous mode not supported on the "any" device) | tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 96 bytes | 628401 packets captured | 628951 packets received by filter | 0 packets dropped by kernel
+PCAPFILE /tmp/occ_ab_p0_probe.pcap size=88698312 mtime=1795970766
+PCAPERR /tmp/occ_ab_p0_probe.pcap: tcpdump: WARNING: any: That device doesn't support promiscuous mode | (Promiscuous mode not supported on the "any" device) | tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 96 bytes | 791949 packets captured | 793242 packets received by filter | 0 packets dropped by kernel
+DONE
+CLIENT_RC=0
+--- pcap_base ---
+PCAP /tmp/occ_ab_p0_base.pcap linktype=276 packets=391121 flows=8
+FLOW sport=8080 dport=42096 all=43902 data=43902 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42108 all=114976 data=114976 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42124 all=25837 data=25837 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42132 all=79351 data=79351 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42134 all=44605 data=44605 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42140 all=41150 data=41150 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42152 all=41173 data=41173 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42158 all=127 data=127 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+--- pcap_stall ---
+PCAP /tmp/occ_ab_p0_stall.pcap linktype=276 packets=628401 flows=8
+FLOW sport=8080 dport=42096 all=61158 data=61158 ackonly=0 win_last_data=0 win_last_any=0 win_min_lastK=0 win_max_lastK=0
+FLOW sport=8080 dport=42108 all=59288 data=59288 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42124 all=59516 data=59516 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42132 all=237532 data=237532 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42134 all=58135 data=58135 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42140 all=58363 data=58363 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42152 all=55043 data=55043 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+FLOW sport=8080 dport=42158 all=39366 data=39366 ackonly=0 win_last_data=12288 win_last_any=12288 win_min_lastK=12288 win_max_lastK=12288
+--- pcap_probe ---
+PCAP /tmp/occ_ab_p0_probe.pcap linktype=276 packets=791949 flows=8
+FLOW sport=8080 dport=42096 all=106303 data=106303 ackonly=0 win_last_data=0 win_last_any=0 win_min_lastK=0 win_max_lastK=0
+FLOW sport=8080 dport=42108 all=153216 data=153216 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42124 all=107485 data=107485 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42132 all=140449 data=140449 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42134 all=107692 data=107692 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42140 all=98380 data=98380 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42152 all=78246 data=78246 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+FLOW sport=8080 dport=42158 all=178 data=178 ackonly=0 win_last_data=12280 win_last_any=12280 win_min_lastK=12280 win_max_lastK=12280
+=== OCC_AB_END tag=OCC1_0x4B_r4 1795970771.840449514 ===

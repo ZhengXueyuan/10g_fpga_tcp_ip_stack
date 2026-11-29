@@ -1,0 +1,53 @@
+=== ID_BEGIN 20261130_005726 ===
+ID_BID=0x0000004b
+ID_02=0x004b5036
+ID_W97=0x00000023
+ID_UNIMPL_1B8=0xffffffff
+ID_CARRIER=0x00000000
+ID_BID_FAIL (want 0x0000004B)
+=== ID_END ===
+=== ARM_B_BEGIN live connection, ACK history, idle 6s ===
+ARM_B first_bytes=74460
+ARM_B after_idle_bytes=65536
+ARM_B PASS
+=== ARM_B_END ===
+=== ARM_B2_BEGIN 8 concurrent live conns, synchronous idle 6s ===
+ARM_B2 conn0 first=125560 after_idle=65536
+ARM_B2 conn1 first=119720 after_idle=65536
+ARM_B2 conn2 first=78840 after_idle=65536
+ARM_B2 conn3 first=65700 after_idle=65536
+ARM_B2 conn4 first=113880 after_idle=65536
+ARM_B2 conn5 first=91980 after_idle=65536
+ARM_B2 conn6 first=83220 after_idle=65536
+ARM_B2 conn7 first=73000 after_idle=65536
+ARM_B2 ok=8/8 PASS
+=== ARM_B2_END ===
+=== ARM_A_BEGIN fill 8 half-open raw SYNs ===
+ARM_A PRE W6=42028 W7=5132 W52=2715942912
+W6_PRE=0x0000a42c W6_POST=0x0000a434
+W7_PRE=0x0000140c W7_POST=0x00001414
+W52_PRE=0xa1e20000 W52_POST=0xa1ea0008
+ARM_A fill dW6=8 dW7=8
+=== ARM_A wait 6s (aging) ===
+=== ARM_A probe 8 fresh raw SYNs ===
+W6_PRE=0x0000a434 W6_POST=0x0000a43c
+W7_PRE=0x00001414 W7_POST=0x0000141c
+W52_PRE=0xa1f20000 W52_POST=0xa1fa0008
+ARM_A probe dW6=8 dW7=8 dW52=1572872
+ARM_A W52_pre=2715942912 W52_post=2717515784 estab_pre=0 estab_post=8
+ARM_A_AGING PASS (dW7=8)
+=== ARM_A_END ===
+=== ARM_T_BEGIN aging latency / race window ===
+ARM_T first_success=1 latency_s=2.24 (design ~3.44 s = 8 x 429.4967 ms)
+SINK_CONN 0 POLL_TIMEOUT 2 x 1000 ms 无数据 (got=0) => 中止本连接
+SINK_CONN 0 STALL bytes=0 first_mismatch=-1 mism_bytes=0 conn_ms=0.141 dur_ms=2002.315 Mbps=0.000 reads=0 poll_tmo=2 CPU_FREQ_KHZ=2600000 THREADED=on q_full_push=0 q_full_pop=0 q_free_push=16 q_free_pop=0 slot_wait_spins=0 checked_bytes=0
+SINK_CONN 0 OK bytes=16841784 first_mismatch=-1 mism_bytes=0 conn_ms=0.178 dur_ms=110.815 Mbps=1215.849 reads=270 poll_tmo=0 CPU_FREQ_KHZ=3861050 THREADED=on q_full_push=270 q_full_pop=270 q_free_push=286 q_free_pop=270 slot_wait_spins=45811 checked_bytes=16841784
+ARM_T_PROBE_PASS
+=== ARM_T_END ===
+=== ARM_C_BEGIN cross-port race (probabilistic; no cid readout) ===
+ARM_C port1_only ok=12/12 (port0 had 8 half-open aging concurrently)
+ARM_C PASS
+ARM_C port0_only ok=6/6
+ARM_C_REV PASS
+=== ARM_C_END ===
+=== R1_ACCEPT_DONE 20261130_005726 dir=/home/a/p11_bench/r1_accept_20261130_005726 ===
