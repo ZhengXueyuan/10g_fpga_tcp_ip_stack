@@ -193,7 +193,10 @@ t=924000 sel=6 val=00000000 gnt=1   <- wscale 落地
   #L4 生产映射两条 RTL lane 是下一步判决点。
 - **并列结论（2026-11-29 13:25）**：#L4（生产映射 + Auto_1）**PASS +0.046**（产品 0x46）；
   #L6（lean DIAG + synth `Flow_PerfOptimized_high` + Auto_1）**PASS +0.108**（0x48，机制级取证）；
-  #L5 对照（修复回退 + lean 映射 + Auto_1）仍在跑（跨 ~1h50m 才到 route iter 3，机器三路争用所致）；
+  #L5 对照（修复回退 + lean 映射 + Auto_1）**= TIMING_FAIL −0.154**（2026-11-29 14:02；
+  已核 `rtl/slow_cfg_adp.v` 0 处 FIELD-HOLD 标记 ⇒ 修复确实不在场；失效位流 sha `653fd8ca…`）。
+  ⇒ **修复不是时序失败的充分原因**（无修复的同一 DIAG_LEAN 输入在 Auto_1 下也 −0.154），
+  修复使其再差 ~0.34 ns；**两条通过路线都是"换输入"（生产映射 / 综合策略），不是"等运气"**。
   **#L7（synth `Flow_AlternateRoutability`）已备未启动** —— 0x48 已证明综合策略杠杆有效，L7 价值降为"第二样本"。
   ⇒ **两个 PASS 分属两条不同维度（RTL 映射 / 综合策略），互证修复可收敛**。
 - 烧板：`burn_0x44_board.sh`（QSPI 零写入；1 MHz；sha/BID/身份门/NFF=0/两 carrier）。
