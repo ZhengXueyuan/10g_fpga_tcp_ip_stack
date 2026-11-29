@@ -25,34 +25,41 @@ if "%FIN%"=="" set FIN=0
 set R3=%4
 if "%R3%"=="" set R3=0
 set R3TAG=R3_%R3%
+set R32B=%5
+if "%R32B%"=="" set R32B=0
+if "%R32B%"=="1" (set RTAG2=_B1) else (set RTAG2=)
+if "%R32B%"=="1" if "%FIN%"=="1" (set RBARM=ON) else (set RBARM=OFF)
 if "%FIN%"=="1" (set ARMTAG=FIX) else (set ARMTAG=LEGACY)
 call %VCV% >nul 2>&1
-cl /nologo /EHsc /std:c++14 /O2 /utf-8 /DMAX_TCP_CONN=%MAX% /DBOARD_IP_DUAL=%DUAL% /DP11_FIN_FIX=%FIN% /DP11_R3_1B=%R3% /DTCP_STATE_PROBE ^
+cl /nologo /EHsc /std:c++14 /O2 /utf-8 /DMAX_TCP_CONN=%MAX% /DBOARD_IP_DUAL=%DUAL% /DP11_FIN_FIX=%FIN% /DP11_R3_1B=%R3% /DP11_R3_2B=%R32B% /DTCP_STATE_PROBE ^
    /I"%HLSINC%" /Ihls\src /Ihls\tb ^
-   hls\tb\udp_echo_tb.cpp hls\src\udp_echo.cpp /Fe:"%HERE%csim_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.exe" /Fo%HERE%obj\ > "%HERE%cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.log" 2>&1
+   hls\tb\udp_echo_tb.cpp hls\src\udp_echo.cpp /Fe:"%HERE%csim_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.exe" /Fo%HERE%obj\ > "%HERE%cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.log" 2>&1
 if errorlevel 1 goto csim_build_fail
-"%HERE%csim_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.exe" > "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt" 2>&1
+"%HERE%csim_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.exe" > "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt" 2>&1
 set RC=%ERRORLEVEL%
 echo [CSIM %MAX%/%DUAL%/%ARMTAG%] RC=%RC% (expected 1: 3 baseline XFAILs)
 REM Arm identity: the TB must have been compiled with the requested -D.
-findstr /C:"P11_FIN_ARM=%ARMTAG%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt" >nul
+findstr /C:"P11_FIN_ARM=%ARMTAG%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt" >nul
 if errorlevel 1 goto csim_armid_fail
-findstr /C:"P11_FIN_ARM=%ARMTAG%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
-findstr /C:"P11_R3_ARM=R3_%R3%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt" >nul
+findstr /C:"P11_FIN_ARM=%ARMTAG%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
+findstr /C:"P11_R3_ARM=R3_%R3%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt" >nul
 if errorlevel 1 goto csim_armid_fail
-findstr /C:"P11_R3_ARM=R3_%R3%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
-findstr /C:"P11_TB_ZDFIN " "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
-findstr /C:"P11_SUMMARY" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
-findstr /C:"FAIL:" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
+findstr /C:"P11_R3_ARM=R3_%R3%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
+findstr /C:"P11_R32B_ARM=%RBARM%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt" >nul
+if errorlevel 1 goto csim_armid_fail
+findstr /C:"P11_R32B_ARM=%RBARM%" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
+findstr /C:"P11_TB_ZDFIN " "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
+findstr /C:"P11_SUMMARY" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
+findstr /C:"FAIL:" "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
 REM M-2: criterion = FAIL set == 3 P2 baseline XFAILs (unexpected => nonzero).
-"%PY%" "%HERE%check_csim.py" --out "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.txt"
+"%PY%" "%HERE%check_csim.py" --out "%HERE%out_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.txt"
 set CK=%ERRORLEVEL%
 popd
 exit /b %CK%
 
 :csim_build_fail
-echo [CSIM BUILD FAIL] see cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.log
-type "%HERE%cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%.log"
+echo [CSIM BUILD FAIL] see cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.log
+type "%HERE%cl_max%MAX%_dual%DUAL%_fin%FIN%_%R3TAG%%RTAG2%.log"
 popd
 exit /b 1
 

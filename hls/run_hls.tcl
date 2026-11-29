@@ -16,7 +16,10 @@ open_project -reset slowstack_prj
 # P11 R3 (2026-11-29): -DP11_R3_1B=1 = 2 深 TCP 控制帧 pending 队列 (R3-1a)
 #   + pending 补做前移/同 pass 互斥门 (R3-1b)。csim 判据 = Arm B2 由 1/2 变 2/2
 #   (gates/csim_r3/run_csim_r3.bat，R3=0 为旧行为对照)。默认 0 = 源码级 inert。
-add_files src/udp_echo.cpp -cflags "-DBOARD_IP_DUAL=1 -DMAX_TCP_CONN=8 -DP11_FIN_FIX=1 -DP11_R3_1B=1"
+# P11 R3-2b (2026-11-29): -DP11_R3_2B=1 = FIN 精确 seq 校验（seq+plen == HLS rcv_nxt）。
+#   混合数据连接的合法 FIN 会被拒（HLS 的 peer_seq 不随 fast 数据推进）⇒ 由 RST
+#   无校验分支兜底（审阅 M-2② 明示口径）。csim = gates/csim_r3 的 FS1–FS4R 臂。
+add_files src/udp_echo.cpp -cflags "-DBOARD_IP_DUAL=1 -DMAX_TCP_CONN=8 -DP11_FIN_FIX=1 -DP11_R3_1B=1 -DP11_R3_2B=1"
 set_top udp_echo
 
 open_solution -reset solution1

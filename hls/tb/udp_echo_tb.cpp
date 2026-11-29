@@ -1568,6 +1568,97 @@ static void test_p11_zero_data_fin(void){
 #endif
 }
 
+//=============================================================================
+// P11 R3-2b (2026-11-29): FIN seq 校验（P11_R3_2B=1）。
+//   口径（审阅 xr13 M-2）：HLS 的 c.peer_seq 不随 fast-path 数据推进 ⇒ 精确校验
+//   会拒掉"混合数据连接的合法 FIN"（臂 FS4 复现），由 **RST 无校验分支兜底**
+//   （臂 FS4R 验证兜底仍通）。RST 分支按 M-2② 保持无校验（登记为设计冲突）。
+//   状态编码：T_FREE=0, T_SYN_RCVD=2, T_ESTABLISHED=3, T_LAST_ACK=4。
+//=============================================================================
+#if P11_R3_2B
+extern uint32_t tcp_fin_bad_count();
+#endif
+static void test_p11_fin_seq_rules(void){
+#if !(P11_R3_2B && P11_FIN_FIX)
+    // FIN seq 校验只在 FIN_FIX 语义下可判：P11_FIN_FIX=0 时 T_SYN_RCVD 的握手
+    //   ACK 分支会吞掉带 ACK 的 FIN（既存 LEGACY 行为），本组臂不成立。
+    TEST("P11 R3-2b FIN seq rules (compiled out: needs P11_R3_2B=1 && P11_FIN_FIX=1)");
+    printf("P11_R32B_ARM=OFF\n");
+#else
+    TEST("P11 R3-2b FIN seq rules");
+    uint8_t f[256], cap[256]; uint32_t rec[64];
+    int n,m,w,adds,dels,st; uint32_t iss=0, bad0=0;
+
+    // ---- FS1: 正确 FIN（seq == peer_seq）被接受 ----
+    p11_reset_model();
+    n=build_syn(f,PEER_U32,IP_A_U32,25600,0x7A000000u); feed(f,n);
+    CHECK(capture_if(pred_synack,cap,256)>0,"FS1 SYN-ACK");
+    w=drain_cfg(rec,64);
+    for(int i=0;i+7<w;i+=8) if((uint8_t)((rec[i]>>8)&0xFF)==0){ iss=rec[i+7]; break; }
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25600,0x7A000001u,iss); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25600,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS1 DEL=%d STATE=%d\n",dels,st);
+    CHECK(dels==1,"FS1 correct FIN writes CFG_DEL");
+    CHECK(st==0,"FS1 slot freed (T_FREE)");
+
+    // ---- FS2: 错 seq FIN 被拒（连接存活，计数 +1）；随后正确 FIN 仍可关闭 ----
+    p11_reset_model();
+    n=build_syn(f,PEER_U32,IP_A_U32,25610,0x7A100000u); feed(f,n);
+    CHECK(capture_if(pred_synack,cap,256)>0,"FS2 SYN-ACK");
+    w=drain_cfg(rec,64); iss=0;
+    for(int i=0;i+7<w;i+=8) if((uint8_t)((rec[i]>>8)&0xFF)==0){ iss=rec[i+7]; break; }
+    bad0=tcp_fin_bad_count();
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25610,0x7A100101u,iss); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25610,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS2 DEL=%d STATE=%d BAD=%u\n",dels,st,
+           (unsigned)(tcp_fin_bad_count()-bad0));
+    CHECK(dels==0,"FS2 wrong-seq FIN produces NO CFG_DEL");
+    CHECK(st==2,"FS2 connection survives in T_SYN_RCVD");
+    CHECK(tcp_fin_bad_count()==bad0+1,"FS2 wrong-seq FIN counted exactly once");
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25610,0x7A100001u,iss); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25610,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS2B DEL=%d STATE=%d\n",dels,st);
+    CHECK(dels==1&&st==0,"FS2 follow-up correct FIN still closes");
+
+    // ---- FS3: 快速重连后、旧会话 FIN（旧 seq）被拒；新会话 FIN 正常关闭 ----
+    p11_reset_model();
+    n=build_syn(f,PEER_U32,IP_A_U32,25620,0x7A200000u); feed(f,n);      // 旧会话 SYN
+    CHECK(capture_if(pred_synack,cap,256)>0,"FS3 old SYN-ACK");
+    n=build_syn(f,PEER_U32,IP_A_U32,25620,0x7A300000u); feed(f,n);      // 裸 SYN 重连（新 ISS）
+    (void)capture_if(pred_synack,cap,256);
+    cfg_add_del(&adds,&dels);   // 排空重连自身的 DEL+ADD（否则会混进下面的 FIN 记账）
+    bad0=tcp_fin_bad_count();
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25620,0x7A200001u,0); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25620,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS3 DEL=%d STATE=%d BAD=%u\n",dels,st,
+           (unsigned)(tcp_fin_bad_count()-bad0));
+    CHECK(dels==0,"FS3 stale FIN from the old session rejected (M-2①)");
+    CHECK(st==2,"FS3 reconnected slot survives");
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25620,0x7A300001u,0); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25620,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS3B DEL=%d STATE=%d\n",dels,st);
+    CHECK(dels==1&&st==0,"FS3 new-session FIN closes");
+
+    // ---- FS4: 混合数据形态（seq 前进）被拒 = 已知口径；RST 兜底仍通 ----
+    p11_reset_model();
+    n=build_syn(f,PEER_U32,IP_A_U32,25630,0x7A400000u); feed(f,n);
+    CHECK(capture_if(pred_synack,cap,256)>0,"FS4 SYN-ACK");
+    w=drain_cfg(rec,64); iss=0;
+    for(int i=0;i+7<w;i+=8) if((uint8_t)((rec[i]>>8)&0xFF)==0){ iss=rec[i+7]; break; }
+    n=build_fin_ack(f,PEER_U32,IP_A_U32,25630,0x7A400000u+1u+1460u,iss);
+    feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25630,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS4 DEL=%d STATE=%d (data-advanced FIN false-reject, M-2)\n",dels,st);
+    CHECK(dels==0&&st==2,"FS4 data-advanced FIN rejected (known limitation)");
+    n=build_rst(f,PEER_U32,IP_A_U32,25630,0x11111111u); feed_settle(f,n,600);
+    cfg_add_del(&adds,&dels); st=(int)tcp_state_probe(25630,PEER_U32,IP_A_U32);
+    printf("P11_TB_FINSEQ_FS4R DEL=%d STATE=%d (unvalidated RST fallback)\n",dels,st);
+    CHECK(dels==1&&st==0,"FS4 RST fallback still closes (unvalidated)");
+
+    printf("P11_R32B_ARM=ON\n");
+#endif
+}
+
 static void test_p3_max8(void){
     TEST("P3 MAX_TCP_CONN=8 (8 connections; 9th rejected)");
     drain(); for(int i=0;i<5;i++)udp_echo(false,g_rx,g_tx,g_msg,led_d0,led_d1,led_d2,led_d3); drain();
@@ -1722,6 +1813,8 @@ int main() {
     test_p11_conn_churn(8);
     // P11 R2 (2026-11-06): zero-data FIN (also needs an EMPTY table).
     test_p11_zero_data_fin();
+    // P11 R3-2b (2026-11-29): FIN seq rules (also needs an EMPTY table).
+    test_p11_fin_seq_rules();
     printf("P11_TB_RESULT %s (failed_delta=%d)\n",
            (failed==p11tb_fail0)?"PASS":"FAIL", failed-p11tb_fail0);
     // P3 用例先跑 (需要空连接表; 自身结束后释放槽位)

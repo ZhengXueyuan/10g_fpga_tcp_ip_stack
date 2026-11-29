@@ -64,6 +64,16 @@ bool arp_lookup(arp_entry_t *table, ap_uint<32> ip, mac_addr_t &mac);
 //   P11_FIN_FIX=1: 首分支排除 FIN ⇒ FIN+ACK 落 FIN 分支（CFG_DEL + T_FREE）。
 //   默认 0 = 旧行为（源码级 inert；构建/具体 csim 臂用 -DP11_FIN_FIX=1 打开）。
 //=============================================================================
+// P11 R3-2b (2026-11-29): FIN seq 校验（设计要求 = R1_R3_DESIGN_STUDY_v2 §4；
+//   审阅 xr13 M-2 的架构口径 = HLS 的 c.peer_seq **不随 fast-path 数据推进**
+//   ⇒ 混合数据连接上的合法 FIN（seq = 真实 rcv_nxt）会被**精确校验**拒掉，
+//   由 **RST 无校验分支兜底**（本文件 RST 分支；审阅 M-2② 明示依赖这条兜底）。
+//   因此 R3-2b **只加 FIN 校验，RST 分支保持无校验**：§4 的"RST 也要校验"与
+//   M-2② 的兜底论据相冲突，取安全侧（保住关闭通路），RST seq 规则另立设计项。
+//   默认 0 = 源码级 inert（构建/具体 csim 臂用 -DP11_R3_2B=1 打开）。
+#ifndef P11_R3_2B
+#define P11_R3_2B 0
+#endif
 #ifndef P11_FIN_FIX
 #define P11_FIN_FIX 0
 #endif
@@ -162,6 +172,11 @@ static uint16_t tcp_stat_no_slot = 0;
 // 计数读口 (csim 检查用: 顶层不可达 ⇒ csynth 丢弃, 不进网表; 仅让 C++ 模型
 // 能把"槽耗尽"这一原本静默的丢弃观测出来)。
 uint16_t tcp_slot_drop_count(){ return tcp_stat_no_slot; }
+
+// R3-2b (2026-11-29): 被 FIN seq 校验拒绝的 FIN 计数（CSIM 可读；顶层不可达 ⇒
+//   综合丢弃，不进网表 —— 与 tcp_stat_no_slot 同款观测手法）。
+static uint32_t tcp_stat_fin_bad = 0;
+uint32_t tcp_fin_bad_count(){ return tcp_stat_fin_bad; }
 
 
 //=============================================================================
@@ -751,6 +766,15 @@ static void tcp_rx_process(bool rst, ip_rx_t &ip_rx, uint32_t *buf, mac_tx_req_t
             // out-of-window 丢弃 — 无害) + CFG_DEL 拆 fast 条目 (关键)。
             // PC 侧 close 最终靠 RST 兜底完成, 但 fast 侧条目必须及时清。
             else if(flags&TCP_FIN){
+#if P11_R3_2B
+                // R3-2b: FIN 必须落在"下一个期望序号"上（seq+plen == rcv_nxt）。
+                //   不匹配 ⇒ 伪造/旧会话 FIN：连接保持不动（不 DEL、不复位），
+                //   RST 无校验分支仍是关闭兜底。计数 tcp_stat_fin_bad。
+                if((uint32_t)(seq + (uint32_t)plen) != (uint32_t)c.peer_seq){
+                    tcp_stat_fin_bad++;
+                    break;
+                }
+#endif
                 c.peer_seq=seq+1;
                 // cfg 先于 tcp_send (延迟路径死锁, 见 T_LISTEN 注)
                 cfg_write(cfg_stream,CFG_CMD_DEL,cid,0,c.local_ip,0,0,0,0,0,0);
@@ -764,7 +788,16 @@ static void tcp_rx_process(bool rst, ip_rx_t &ip_rx, uint32_t *buf, mac_tx_req_t
                 // PC close 靠 RST 兜底完成。
                 c.state=T_FREE;c.retrans_pending=false;}
             break;
-        case T_ESTABLISHED:
+        case T_ESTABLISHED: {
+#if P11_R3_2B
+            // R3-2b: FIN 精确 seq 校验（用入口 rcv_nxt；fast-path 数据造成的
+            //   陈旧差由 RST 无校验分支兜底，审阅 M-2②）。拒绝时**不**推进
+            //   c.peer_seq、不 DEL —— 连接保持不动。
+            if((flags&TCP_FIN) && ((uint32_t)(seq + (uint32_t)plen) != (uint32_t)c.peer_seq)) {
+                tcp_stat_fin_bad++;
+                break;
+            }
+#endif
             c.peer_seq=seq+plen;if(flags&TCP_FIN)c.peer_seq++;
             if(plen>0){
                 // Echo via the busy-gated queue: immediate when the MAC is
@@ -776,7 +809,7 @@ static void tcp_rx_process(bool rst, ip_rx_t &ip_rx, uint32_t *buf, mac_tx_req_t
                 // P4b: fast 侧拆除 (CFG_DEL); HLS 槽位等最后 ACK 释放。
                 // cfg 先于 tcp_send (延迟路径死锁, 见 T_LISTEN 注)
                 cfg_write(cfg_stream,CFG_CMD_DEL,cid,0,c.local_ip,0,0,0,0,0,0);
-                tcp_send(buf,tx_req,cid,TCP_FIN|TCP_ACK,NULL,0);}break;
+                tcp_send(buf,tx_req,cid,TCP_FIN|TCP_ACK,NULL,0);}break; }
         case T_LAST_ACK:if(flags&TCP_ACK){c.retrans_pending=false;c.state=T_FREE;}break;
     }
 }

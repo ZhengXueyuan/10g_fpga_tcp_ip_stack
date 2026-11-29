@@ -62,6 +62,12 @@ proc p11_hls_variant_dir {root variant} {
             #   同样带 i_slot_dead[7:0] 端口 ⇒ 构建脚本自动加 P11_HLS_SLOT_DEAD=1。
             return [file join $root _proj_10g notes p11_synfix_20261105 hls_archive_p11fix_fin_r1_r3b]
         }
+        p11fix_fin_r1_r3b2 {
+            # R3-2b (2026-11-29): p11fix_fin_r1_r3b + P11_R3_2B=1（FIN 精确 seq 校验；
+            #   混合数据 FIN 误拒由 RST 无校验分支兜底，审阅 M-2②）。
+            #   csim：gates/csim_r3 的 FS1–FS4R 臂（需 FIN_FIX=1）。
+            return [file join $root _proj_10g notes p11_synfix_20261105 hls_archive_p11fix_fin_r1_r3b2]
+        }
         default { return "" }
     }
 }
