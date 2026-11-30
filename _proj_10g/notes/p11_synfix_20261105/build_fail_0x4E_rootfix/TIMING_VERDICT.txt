@@ -1,0 +1,10 @@
+0x4E root-fix experiment: P7B_VERDICT = TIMING_FAIL (bit quarantined *.TIMING_FAIL)
+Design Timing Summary (wrapper_p4_timing_summary_routed.rpt):
+  WNS = -0.241 ns   TNS = -368.464 ns   setup failing endpoints = 3,541 / 411,100
+  WHS = +0.009 ns   THS = 0.000         hold failing = 0
+  WPWS = 0.000      TPWS = 0.000        pw failing = 0
+Worst family (top violations): u_tcp_tx/u_fifo_b/wptr_reg[1]/C -> u_tcb/rcv_nxt_r_reg[*]/CE
+  and u_tcb/snd_nxt_r_reg[*]/CE  (DP group g_hw.clk_out0; 16 levels, route 72%)
+  = the SAME pre-existing TCB write-port CE family that failed in 0x30 (-0.418) and was
+  recovered in 0x31 with Performance_Explore. Not the new ring guard comparator
+  (the 0x4D-M measurement build with the same comparator-free base was +0.014).

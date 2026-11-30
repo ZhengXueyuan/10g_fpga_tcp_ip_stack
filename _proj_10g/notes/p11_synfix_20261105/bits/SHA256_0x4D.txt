@@ -1,0 +1,7 @@
+b760a7dd38516614d22e32b1e9a735a8bf6958862bd793b1cfe07458fb14b643  wrapper_p4_0x4D.bit
+BID=0x4D  NW=98  UNIMPL=0x1B8  (measurement build; NOT a product)
+WNS=+0.014  WHS=+0.010  WPWS=0.000  setup/hold/pw endpoints=0/0/0
+strategy=Performance_Auto_1  synth=Flow_PerfOptimized_high
+netlist = 0x4B + WIN_CAP_5=0xF000 (old cap, to reproduce) + MEAS instruments on W57..W60:
+  W57 span_max / W58 whi_skip / W59 ringovf / W60 inflight_max  (0x4C semantics NOT valid)
+HLS=p11fix_fin_r1_r3b2

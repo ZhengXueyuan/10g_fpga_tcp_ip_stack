@@ -1,0 +1,16 @@
+0x4D-M (measurement build) triggered instrument readout.
+Captured 2026-12-01 ~05:26 from the session output of the command below.
+NOTE: the board was re-burned to the product 0x4C afterwards; these volatile
+counters are no longer re-readable. W57..W60 semantics are the 0x4D-M override
+(span_max / whi_skip / ringovf / inflight_max), NOT the 0x4C words.
+
+Command (peer):
+  T=/home/a/xdma_test/dma_ip_drivers-patched/XDMA/linux-kernel/tools; D=/dev/xdma0_user
+  reg_rw $D 0x18 w 0x1 ; poll 0x1c bit1 (done) ; read 0xFC 0x104 0x108 0x10C 0x110 0x1A4
+
+STATUS=0x00030056
+W55=0x00001293 W57=0x000100a4 W58=0x00004dc0 W59=0x00000000 W60=0x0000ef88 W97=0x00000023
+decode: W55=4755  W57=65700  W58=19904  W59=0  W60=61320
+
+Accumulated over: one 8x12GiB soak (negative control, MULTI_SUM mism=1961, see soak.log)
++ 12 bad_dump stress runs (hits=0/12; r_1..r_12.txt).
