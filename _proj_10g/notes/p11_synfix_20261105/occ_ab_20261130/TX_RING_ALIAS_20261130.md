@@ -142,6 +142,10 @@
   - 标准 soak **×10（8 连 × 12 GiB，无上行，`--check lane8`）⇒ 10/10 `mism=0`**、
     8/8 连接 `status=0 / first=-1 / stall=0`、agg **8,907–9,453 Mbps**（0x4B 基线 = 3/10 命中）；
     每跑 `W97` ∈ {0x20, 0x23}（干净）；
+  - **追加 soak ×10（2026-12-01 07:0x，同一协议、同一台架）⇒ 10/10 `mism=0`**（agg 8,961–9,390 Mbps）
+    ⇒ **0x4C 标准 soak 合计 20/20 `mism=0`**（`raw/0x4C_soak_extra10_20261201.log`）；
+    **同日对照 = 测量版 0x4D-M 同协议 soak 1/1 命中（mism=1,961）** —— 同环境、不同帽，
+    把"0x8000 帽使缺陷消失"钉成同会话可比较的证据；
   - **600 轮 × 8 连（`sx_multi_loop_p1.sh`，生产映射）⇒ `rounds_with_events=0`**（rc=0）；
   - **ARM（`r1_board_accept_0x4C.sh`）全 PASS**：B / B2 8/8 / A `dW7=8` / T latency 2.28 s（设计 3.44）/
     C 12/12 + 6/6。⚠️ 第一次 ARM 跑报 `ARM_A_AGING FAIL dW7=0` 与 `T latency 0.03 s`，根因 =
