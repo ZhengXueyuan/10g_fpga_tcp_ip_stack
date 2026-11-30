@@ -491,15 +491,17 @@ module wrapper_p4 #(
     //    见 `_proj_10g/notes/P7B_LONGSEND_DESIGN.md` §2.2 —— 抬帽前**必须**重算它。
     //    功能面只有两处 16 位比较常量 (tcb.WIN_CAP / app_ctrl.WIN_CAP);
     //    tcp_tx_frame.RING_CAP 进 body 但无功能使用 (同源契约, 仍须跟着改)。
-    // ⛔ 2026-11-30 (TX_RING_ALIAS): 已定位一个**数据完整性**缺陷：上行活动时下行流出现
-    //    "坏块 == 同一流 +65,536 B 处内容" 的替换型失配（重传环 64 KiB 按 seq[15:0] 寻址，
-    //    在飞触到本帽 + 一个 4,096 B 溢出帧 = 65,536 时环被多写一圈）。
-    //    缓解候选 = 把本帽降到 0xD000（预算 53,247+2×4,095=61,437），但四轮构建臂的时序门
-    //    均未通过（0xD000+Auto_1 = WNS 0.000 / 0 端点；其余策略/常量输入 = 整族违例）。
-    //    ⇒ 本轮**维持 0xF000**（= 与板上 0x4B 位流一致）；缓解/根治排到下一轮，
-    //    详情与四臂原始读数 = OPEN_ITEMS §0-100 + `p11_synfix_20261105/occ_ab_20261130/
-    //    TX_RING_ALIAS_20261130.md`。**不要在未过时序门前把本帽改成 0xD000/0xE000。**
-    localparam [15:0] WIN_CAP_5 = 16'hF000;
+    // ⛔ 2026-11-30/12-01 (TX_RING_ALIAS 数据完整性修复, **预注册参数阶梯**):
+    //    缺陷 = 重传环 65,536 B 按 seq[15:0] 寻址；旧帽 0xF000(61,440) + 一个 4,096 B
+    //    溢出帧 = 恰一圈 ⇒ 重放读到 +65,536 处的新数据（证据 = occ_ab_20261130/
+    //    TX_RING_ALIAS_20261130.md；无上行 soak 3/10 次复现）。
+    //    阶梯（**每档 = 不同输入**；事前准则 = 取第一个 WNS>0 且 0/0/0 的档）：
+    //      C000(49,152) → A000(40,960) → 8000(32,768)。三档的环预算（cap−1 + 2×4,095
+    //      < 65,536）余量 = 8,195 / 16,387 / 24,579 B；实测溢出量 = 一个 4,096 B 帧。
+    //      ⚠️ rung1(C000) = −0.958 / 10,226 端点；rung2(A000) = −0.469（整族违例）⇒ 归档后进 rung3。
+    //    ⚠️ 三档全不过 ⇒ 转根治（关 1 拍陈旧窗 OPEN 漏 / 重放环安全跨度守卫），
+    //       不再加档；判据与原始读数 = OPEN_ITEMS §0-100。
+    localparam [15:0] WIN_CAP_5 = 16'h8000;
 
 `ifndef DEV_USP
     // --- 200MHz IDELAYCTRL 参考钟 (逐字照抄 wrapper_tcp.v) ---
@@ -6755,7 +6757,7 @@ module wrapper_p4 #(
 
     axi_regs #(
         .MAGIC_V    (32'h50360001),
-        .BUILD_ID_V (32'h0000004B),   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`

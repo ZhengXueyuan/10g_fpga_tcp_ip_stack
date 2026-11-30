@@ -1,5 +1,5 @@
 #!/bin/bash
-# burn_0x4C_board.sh -- P11 APP8 CDC OCC=1 A/B upper arm (0x4C) JTAG volatile burn + identity gate.
+# burn_0x4C_board.sh -- P11 TX-ring-alias fix (0x4C: WIN_CAP_5 0xC000 + OCC=1) JTAG volatile burn + identity gate.
 #   QSPI is NEVER written. 1 MHz. Requires bits/wrapper_p4_0x4C.bit + bits/SHA256_0x4C.txt.
 #   Usage: PEER_PW=<pw> bash burn_0x4C_board.sh
 set -u

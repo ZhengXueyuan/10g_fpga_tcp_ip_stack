@@ -109,6 +109,7 @@ int main(int argc, char **argv) {
 
     P7bPat rx(0), tx(0);
     std::vector<uint8_t> buf(65536), sbuf(65536);
+    size_t sp = 0, chunk = 0;         // ppos-send state
     long long got = 0, sent = 0, first = -1, mism = 0;
     int dumped = 0;
     double t0 = p7b_io_now_s();
@@ -123,11 +124,18 @@ int main(int argc, char **argv) {
         int pr = poll(&pf, 1, 500);
         if (pr <= 0) continue;
         if ((pf.revents & POLLOUT) && sending && sent < send_bytes) {
-            long long rem = send_bytes - sent;
-            size_t ch = rem < (long long)sbuf.size() ? (size_t)rem : sbuf.size();
-            tx.fill(sbuf.data(), ch);
-            ssize_t n = send(fd, sbuf.data(), ch, MSG_NOSIGNAL);
-            if (n > 0) sent += n;
+            // ppos-send: a partial send() must NOT discard the rest of the chunk
+            // (the earlier naive version dropped the remainder -> the peer's TCP
+            // stream had holes -> the board's app RX checker saw a phase slip and
+            // W54/W97 flagged ~16.5 MB per 16 MB upload.  Tool-side artifact.)
+            if (sp == 0) {
+                long long rem = send_bytes - sent;
+                chunk = rem < (long long)sbuf.size() ? (size_t)rem : sbuf.size();
+                tx.fill(sbuf.data(), chunk);
+                sp = chunk;
+            }
+            ssize_t n = send(fd, sbuf.data() + (chunk - sp), sp, MSG_NOSIGNAL);
+            if (n > 0) { sp -= (size_t)n; sent += n; }
         }
         if (pf.revents & (POLLIN | POLLERR | POLLHUP)) {
             ssize_t n = recv(fd, buf.data(), buf.size(), 0);

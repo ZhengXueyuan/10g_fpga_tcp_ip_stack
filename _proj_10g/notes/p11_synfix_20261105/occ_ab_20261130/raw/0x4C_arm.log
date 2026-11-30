@@ -1,0 +1,45 @@
+=== ID_BEGIN 20261201_041014 ===
+ID_BID=0x0000004c
+ID_02=0x004c5036
+ID_W97=0x00000020
+ID_UNIMPL_1B8=0xffffffff
+ID_CARRIER=0x00000000
+ID_BID_FAIL (want 0x0000004C)
+=== ID_END ===
+=== ARM_B_BEGIN live connection, ACK history, idle 6.0s ===
+ARM_B first_bytes=70080
+ARM_B after_idle_bytes=65536
+ARM_B PASS
+=== ARM_B_END ===
+=== ARM_B2_BEGIN 8 concurrent live conns, synchronous idle 6.0s ===
+ARM_B2 conn0 first=91980 after_idle=65536
+ARM_B2 conn1 first=78840 after_idle=65536
+ARM_B2 conn2 first=93440 after_idle=65536
+ARM_B2 conn3 first=71540 after_idle=65536
+ARM_B2 conn4 first=65700 after_idle=65536
+ARM_B2 conn5 first=91980 after_idle=65536
+ARM_B2 conn6 first=70080 after_idle=65536
+ARM_B2 conn7 first=70080 after_idle=65536
+ARM_B2 ok=8/8 PASS
+=== ARM_B2_END ===
+=== ARM_A_BEGIN fill 8 half-open raw SYNs ===
+ARM_A PRE W6=57621 W7=7513 W52=3760717824
+ARM_A fill dW6=0 dW7=0
+=== ARM_A wait 6.0s (aging) ===
+=== ARM_A probe 8 fresh raw SYNs ===
+ARM_A probe dW6=1 dW7=0 dW52=0
+ARM_A W52_pre=3760717824 W52_post=3760717824 estab_pre=0 estab_post=0
+ARM_A_AGING FAIL (dW7=0 want 8)
+=== ARM_A_END ===
+=== ARM_T_BEGIN aging latency / race window ===
+ARM_T first_success=1 latency_s=0.03 (design ~3.44 s = 8 x 429.4967 ms)
+SINK_CONN 0 OK bytes=16790000 first_mismatch=-1 mism_bytes=0 conn_ms=0.114 dur_ms=20.023 Mbps=6708.140 reads=910 poll_tmo=0 CPU_FREQ_KHZ=3785498 THREADED=on q_full_push=910 q_full_pop=910 q_free_push=926 q_free_pop=910 slot_wait_spins=0 checked_bytes=16790000
+ARM_T_PROBE_PASS
+=== ARM_T_END ===
+=== ARM_C_BEGIN cross-port race (probabilistic; no cid readout) ===
+ARM_C port1_only ok=12/12 (port0 had 8 half-open aging concurrently)
+ARM_C PASS
+ARM_C port0_only ok=6/6
+ARM_C_REV PASS
+=== ARM_C_END ===
+=== R1_ACCEPT_DONE 20261201_041014 dir=/home/a/p11_bench/r1_accept_20261201_041014 ===
