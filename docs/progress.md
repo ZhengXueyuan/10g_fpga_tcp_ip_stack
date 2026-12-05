@@ -380,6 +380,7 @@ ch0 无业务的原因 = 物理层是双通道核而数据面单实例只挂 ch1
 | 2026-11-29 | **R3 批次（HLS 槽泄漏残余①②）**：R3-1a 2 深 pending 队列 + R3-1b pending 前移/互斥门（csim 差分 Arm B2 1/2→2/2）→ **0x49**（+0.044）板级回归全绿；R3-2b FIN 精确 seq 校验（RST 保持无校验兜底）→ **0x4A**（+0.032）板级回归全绿；残余 = RST seq 规则（独立设计项）+ R3-1b 拍级判别臂（源：`P7B_OPEN_ITEMS.md` §0-97/§0-98；`R3_BATCH_20261129.md`；`R3_2B_BATCH_20261129.md`） |
 | 2026-11-30 | **§0-81 收口**（停顿钩子"无效"= 旧用例打错端口，钩子只门控 .2/port0）+ **OCC A/B 收口**：0x4B（0x4A + OCC=1，synth `Flow_PerfOptimized_high` + impl `Performance_Auto_1`，+0.033）板级判别——停读 W62≈12.3 KB 时 OCC=0 八窗全塌 0 / OCC=1 仅占用方塌 0、其余 7 条 12,288/12,280 探针全通；回归全绿 ⇒ **0x4B 转正产品**（源：`P7B_OPEN_ITEMS.md` §0-99；`occ_ab_20261130/OCC_AB_0X4A_0X4B_20261130.md`） |
 | 2026-11-30～12-01 | **TX 重传环 64 KiB 别名（产品级数据完整性缺陷）定位 + 缓解转正**：坏块恒 = 同流 +65,536 B 图案（重传环 `seq[15:0]` 寻址被多写一圈）；四臂缓解全败后按用户裁定走预注册常量阶梯（C000 −0.958 / A000 −0.469 / **8000 +0.014 首档合格即停**）⇒ **0x4C**：bad_dump 24 跑 0 命中、耐力 300 轮 0、soak 20/20 `mism=0`、OCC 复现 ⇒ 转正产品；测量件 **0x4D-M**（W57..W60 仪器）实测重放跨度 **65,700 = 65,536+164**（与坏块 ~164 B 粒度吻合）+ 门采样值 max 61,320 ⇒ 放大器 = `win_open` 注册采样被 `rb_id` 借走污染（结构性上界未建立）；根治首版 **0x4E**（`ring_hi` 跨度钳位）TIMING_FAIL（−0.241，既存 TCB 写口族）按预注册停，守卫 v2 待做（源：`P7B_OPEN_ITEMS.md` §0-100；`occ_ab_20261130/TX_RING_ALIAS_20261130.md`；kimi xr15 审查） |
+| 2026-12-05 | **TX 环别名③根治迭代：R1 关闭 → R2′ 实现/单测通过 → 被 DP 时序饱和阻断（产品保持 0x4C）**：守卫 v2（0x4F 两拍流水 `ring_hi` 钳位）−0.669/7,239 再败，且功能分析证明钳位路线不充分（未 ACK 数据量 >65,536 时重放首段在 svc 前已被覆盖；W57=65,700 为直接证据；§3g R4 的 W60 口径订正为门采样值）⇒ R1 关闭；R2′ 发送侧环跨度门三轮迭代（v1 写口比较器 0x50 综合中止〔新锥 −1.713/31 级〕→ v2 事件打拍 0x51 −0.598 → v3 只读扫描口+16 拍轮扫：0x52 −0.297 但 DRC 组合环、0x53 断环后 −0.718），单元门 `tb_tcb_span` 16/16（kimi 独立重跑坐实）；策略扫 0x53 Auto_1 −0.718 / **0x54 Explore −0.004（仅 23 端点，差 4 ps）** / 0x55 ETO −0.436 ⇒ 按预注册终止；根因层结论 = 0x4C 的 DP 时钟组余量仅 +0.044 ns、TCB 写口/app_ctrl 族放置敏感度 ≥0.7 ns；R2′ 留档 `RTL_TXRING_R2PRIME_20261205.patch`（树保持产品 0x4C；⚠️ 对端重启后板未重烧）；下一轮 = DP 域时序加固（目标 ≥+0.15 ns）后重放（源：`P7B_OPEN_ITEMS.md` §0-101；`occ_ab_20261130/TX_RING_ALIAS_20261130.md` §3i–§3q；kimi xr16 审查） |
 | 2026-11-28/29 | **残余零字节停顿根因定案 + FIELD-HOLD 修复收口**：0x42/0x43（`P11_DIAG_SLOT` 诊断映射）抓到 4/4 停滞轮同签名 ⇒ 根因 = `slow_cfg_adp` ADD 字段呈现寄存器在 `cfg_gnt=0` 拍滑走、`state=ESTAB` 被静默跳过（wscale 写两次、ev_up 照发）⇒ 快路径该槽永非 ESTAB；单元门 `tb_cfg_field_hold`（预修复 FAIL / 修复后 PASS）；0x44/0x45 DIAG 路线 7 次 TIMING_FAIL 已弃；**0x46**（生产映射 + 修复，+0.046）板级 **9,600 连接 0 停滞 / 0 零字节**（对照 4,800 连接 4–11 次）+ ARM 全 PASS + c→d 48/48 + soak 8×12 GB 0 停滞；0x48（Flow_PerfOptimized_high，+0.108）机制级第二证据（dAdd0=8 300/300）归档为诊断件。**残余**：相位错 7/9,600（first=0，与修复无因果候选）+ soak 尾部失配 2/2（未定位）（源：`CFG_FIELD_HOLD_FIX_20261129.md`；`P7B_OPEN_ITEMS.md` §0-95/§0-96） |
 
 ---
@@ -415,12 +416,16 @@ ch0 无业务的原因 = 物理层是双通道核而数据面单实例只挂 ch1
     （源：台账 §10-116；`P7B_OPEN_ITEMS.md` §0-55）。
   - **P-3**：板级判据迄今未获有效判别力【未测】，去向（继续实验 / 转设计侧）留用户裁定
     （源：台账 §10-115；`P7B_OPEN_ITEMS.md` §0-45）。
-- **下一步候选** = `_proj_10g/notes/P7B_OPEN_ITEMS.md` §0 现表（权威续接点 = 台账 §10-194 + OPEN_ITEMS §0-100；
-  TX 环别名③根治守卫 v2 = 下一项）。
-- **环境现态** = 板 `0x4C`（BID 已核：NW 98 / UNIMPL 0x1B8 / 两 carrier=1 / sha `21b8eb3b…3af7`）+ `0x08 = 0` +
-  `carrier = 1/1`（两光口链路 up）；板级实验默认 0x4C，临时实验烧后必须恢复 0x4C 并核身份门。
-  树内 BID = 0x4C（与板一致）；0x4D-M/0x4E 的测量/根治 RTL 存档 = `occ_ab_20261130/RTL_TXRING_MEAS_FIX_20261201.patch`
-  （源：`P7B_OPEN_ITEMS.md` §0-100；`p11_synfix_20261105/occ_ab_20261130/TX_RING_ALIAS_20261130.md` §3h）。
+- **下一步候选** = `_proj_10g/notes/P7B_OPEN_ITEMS.md` §0 现表（权威续接点 = 台账 §10-194 + OPEN_ITEMS §0-101；
+  下一项 = **DP 域时序加固轮**（TCB 写口 CE / app_ctrl orph_cnt / tick_cnt 锥；目标 DP 组余量 ≥ +0.15 ns），
+  之后重放 R2′ 补丁（`p11_synfix_20261105/RTL_TXRING_R2PRIME_20261205.patch`）+ cap 0xF000 验证）。
+- **环境现态** = 产品位流档 `0x4C`（NW 98 / UNIMPL 0x1B8 / sha `21b8eb3b…3af7`）；⚠️ **2026-12-05 对端重启后
+  板未重烧**（lspci 见 QSPI 厂商设计 10ee:9034、无 /dev/xdma0_user；QSPI 从未写入）——下次上板第一步 =
+  JTAG 重烧 `bits/wrapper_p4_0x4C.bit` 并核 sha/BID；板级实验默认 0x4C，临时实验烧后必须恢复 0x4C 并核身份门。
+  树内 BID = 0x4C；测量/根治 RTL 存档 = `occ_ab_20261130/RTL_TXRING_MEAS_FIX_20261201.patch`（0x4D-M/0x4E）+
+  `p11_synfix_20261105/RTL_TXRING_GUARDV2_20261205.patch`（0x4F 守卫 v2）+
+  `p11_synfix_20261105/RTL_TXRING_R2PRIME_20261205.patch`（R2′ 发送侧跨度门）
+  （源：`P7B_OPEN_ITEMS.md` §0-100/§0-101；`p11_synfix_20261105/occ_ab_20261130/TX_RING_ALIAS_20261130.md` §3h/§3q）。
 
 | 事项（索引） | 状态与出处 |
 |---|---|

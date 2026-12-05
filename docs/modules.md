@@ -217,7 +217,9 @@
   按坏字节重算 ⇒ 对端照收；下行替换型损坏 162–5,673 B，无上行 soak 发生率 3/10）；0x4D-M 实测重放跨度
   65,700 = 65,536+164（放大器 = `win_open` 注册采样且 `win_id=rb_id` 被 svc/scan/probe 借走 ⇒ 门可采到
   别连接的发送占用；结构性上界未建立）。缓解 = `WIN_CAP_5` 降 0x8000（经验性；验证见 metrics §5）；根治 =
-  `ring_hi` 跨度钳位（0x4E 首版 TIMING_FAIL，守卫 v2 待做）（源：`P7B_OPEN_ITEMS.md` §0-100；
+  发送侧环跨度门 R2′（已实现 + 单元门 16/16；五次构建 0x50–0x55 被 DP 时钟域余量 +0.044 ns 阻断，最佳臂
+  0x54 −0.004/23 端点，策略扫按预注册终止，补丁留档待 DP 时序加固轮；R1 钳位路线 0x4E/0x4F 已关闭）
+  （源：`P7B_OPEN_ITEMS.md` §0-100/§0-101；
   `occ_ab_20261130/TX_RING_ALIAS_20261130.md`）。
   每连接占用计数（OCC=1，精确接收占用）**已交付（0x4B 起）**：0x37 的时序失败由 synth `Flow_PerfOptimized_high`
   + impl `Performance_Auto_1` 组合绕过（0x4B WNS +0.033）；A/B 板级判别成立（停读 ≈12.3 KB 时 OCC=0 八窗全塌 0 /
