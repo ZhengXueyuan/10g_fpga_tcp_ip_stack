@@ -501,7 +501,7 @@ module wrapper_p4 #(
     //      ⚠️ rung1(C000) = −0.958 / 10,226 端点；rung2(A000) = −0.469（整族违例）⇒ 归档后进 rung3。
     //    ⚠️ 三档全不过 ⇒ 转根治（关 1 拍陈旧窗 OPEN 漏 / 重放环安全跨度守卫），
     //       不再加档；判据与原始读数 = OPEN_ITEMS §0-100。
-    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x50): **恢复旧帽 0xF000 以在缺陷可复现的
+    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x53): **恢复旧帽 0xF000 以在缺陷可复现的
     //   配置上验证「发送侧环跨度门」** (tcb.span_ok_r + tcp_tx_frame.SPAN_GUARD_EN;
     //   W57..W60 = 测量仪器)。产品位流仍是 0x4C (WIN_CAP_5 = 0x8000)。
     //   本行不是产品配置。
@@ -2836,6 +2836,26 @@ module wrapper_p4 #(
         .rd_dport       (cam_rd_dport)
     );
 
+    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 16 拍轮扫的"环安全跨度"位 (每连接)。
+    //   **写口零负载**: 只经 tcb 的新读口 D 读阵列, 不挂 upd_wr/sel/id/val。
+    //   K = 56,916 = 61,440 − 3×1,508: 扫描值最多滞后 16 拍 (至多 2 帧完成,
+    //   每次 ≤1,508 B 含 abort 余量) + 本帧启动 ≤1,508 B ⇒ 环写指针
+    //   H ≤ snd_una + 61,440 < snd_una + 65,536 (未 ACK 字节永不被覆盖)。
+    localparam [31:0] R2_SPAN_K = 32'd56916;
+    reg  [3:0]  sp_scan;
+    reg  [15:0] span_ok_w;
+    wire [31:0] sp_snd_nxt, sp_snd_una;
+    always @(posedge dp_clk or negedge dp_rst_n) begin
+        if (!dp_rst_n) begin
+            sp_scan   <= 4'd0;
+            span_ok_w <= 16'd0;
+        end else begin
+            sp_scan <= sp_scan + 4'd1;
+            span_ok_w[sp_scan] <= (sp_snd_nxt <= (sp_snd_una + R2_SPAN_K));
+        end
+    end
+    assign tcb_span_ok = span_ok_w[rb_id];
+
     tcb #(.WIN_CAP(WIN_CAP_5)) u_tcb (   // = tcp_tx_frame.RING_CAP (同源 localparam)
         .clk            (dp_clk),
         .rst_n          (dp_rst_n),
@@ -2862,7 +2882,9 @@ module wrapper_p4 #(
         .rb_rcv_wnd     (rb_rcv_wnd),
         .rb_snd_wnd     (rb_snd_wnd),
         .rb_state       (rb_state),
-        .rb_span_ok     (tcb_span_ok),
+        .sd_id          (sp_scan),
+        .sd_snd_nxt     (sp_snd_nxt),
+        .sd_snd_una     (sp_snd_una),
         .win_id         (rb_id),
         .win_open       (win_open),
         .win_inflight   (win_inflight),
@@ -3447,6 +3469,21 @@ module wrapper_p4 #(
     wire        sel2_tx, sel2_rx, sel2_cfg, sel2_fc;
     wire        scfg2_gnt;
     wire [31:0] scfg2_stat_add, scfg2_stat_del;
+    // ⭐ R2′ port1: 16 拍轮扫 (与 port0 同款; 写口零负载)。
+    reg  [3:0]  sp2_scan;
+    reg  [15:0] span_ok_w2;
+    wire [31:0] sp2_snd_nxt, sp2_snd_una;
+    always @(posedge dp_clk or negedge dp_rst_n) begin
+        if (!dp_rst_n) begin
+            sp2_scan   <= 4'd0;
+            span_ok_w2 <= 16'd0;
+        end else begin
+            sp2_scan <= sp2_scan + 4'd1;
+            span_ok_w2[sp2_scan] <= (sp2_snd_nxt <= (sp2_snd_una + R2_SPAN_K));
+        end
+    end
+    assign tcb2_span_ok = span_ok_w2[rb2_id];
+
     tcb #(.WIN_CAP(WIN_CAP_5)) u_tcb2 (
         .clk(dp_clk), .rst_n(dp_rst_n),
         .rc_id(rc2_id), .rc_snd_nxt(rc2_snd_nxt), .rc_snd_una(rc2_snd_una),
@@ -3458,7 +3495,7 @@ module wrapper_p4 #(
         .rb_id(rb2_id), .rb_rcv_nxt(rb2_rcv_nxt), .rb_snd_nxt(rb2_snd_nxt),
         .rb_snd_una(rb2_snd_una), .rb_rcv_wnd(rb2_rcv_wnd),
         .rb_snd_wnd(rb2_snd_wnd), .rb_state(rb2_state),
-        .rb_span_ok(tcb2_span_ok),
+        .sd_id(sp2_scan), .sd_snd_nxt(sp2_snd_nxt), .sd_snd_una(sp2_snd_una),
         .win_id(rb2_id), .win_open(win2_open),
         .win_inflight(win2_inflight), .win_wnd_eff(win2_wnd_eff),
         .dbg_state_all  (dg_tcb2_state),
@@ -6149,7 +6186,7 @@ module wrapper_p4 #(
     //     一次回卷重放会话中, `retx_hi` 是该会话的重放上界 (= 回卷前的 snd_nxt)。
     //     与对端 pcap 的 seq 对齐即可判: 重复段落的 seq 上沿是否落在 [snd_una, retx_hi]。
     //   ⚠️ 口径: `retx_hi` **只在 `retx_active=1` 时有效** (会话结束它不再更新)。
-    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x50) 覆盖: W57..W60 = TXRING-ALIAS 仪器。
+    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x53) 覆盖: W57..W60 = TXRING-ALIAS 仪器。
     //   原语义 (retx_hi / retx_active / slow_tx ovf / slow_rx ovf) 在**本构建不可读**;
     //   引用必须带本块。产品位流 0x4C 上这四槽仍是原语义。
     wire [31:0] biz_w57 = tx_meas_span_max;            // 槽 18 (MEAS): max 重放跨度 @ring_start
@@ -6779,7 +6816,7 @@ module wrapper_p4 #(
 
     axi_regs #(
         .MAGIC_V    (32'h50360001),
-        .BUILD_ID_V (32'h00000050),   // 0x50 = 0x4C 产品 + **TXRING-ALIAS R2′ 发送侧环跨度门**（tcb.span_ok_r + tcp_tx_frame.SPAN_GUARD_EN；WIN_CAP 0xF000 缺陷可复现配置）+ W57..W60 测量仪器。⛔ 非产品（产品仍 0x4C）。   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+        .BUILD_ID_V (32'h00000054),   // 0x54 = 0x53 的 R2′ 单选臂 + impl Performance_Explore（0x31 曾用它救回 TCB 族 +0.45 ns；0x53 = Auto_1 −0.718，0x52 = Auto_1 −0.297/DRC 环）   // 0x53 = 0x4C 产品 + **TXRING-ALIAS R2′ 发送侧环跨度门**（v3 时形：tcb 读口 D + wrapper 16 拍轮扫 + ds_guard 用注册 win_open 断组合环；0x52 因 rb_id→span_ok→ds_guard→probe_sel→rb_id 组合环在 bitgen DRC LUTLP-1 被拦）（tcb.span_ok_r + tcp_tx_frame.SPAN_GUARD_EN；WIN_CAP 0xF000 缺陷可复现配置）+ W57..W60 测量仪器。⛔ 非产品（产品仍 0x4C）。   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`

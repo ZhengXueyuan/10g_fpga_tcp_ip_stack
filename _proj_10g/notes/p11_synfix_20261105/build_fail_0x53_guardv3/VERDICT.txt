@@ -1,0 +1,10 @@
+0x53 R2' scanner-form + ds_guard loop fix (2026-12-05): TIMING_FAIL (bit written, quarantined).
+- WNS -0.718 / TNS -2889.322 / setup failing 9,926; WHS +0.010 / hold 0 / PW 0.
+  write_bitstream completed (DRC LUTLP-1 cleared by using the registered win_open in ds_guard).
+- Worst family = u_tcp_tx/u_fifo_a/wptr_reg[6]_replica/C -> u_tcb/snd_nxt_r_reg[13][*]/CE
+  (the pre-existing TCB write-port CE family again).
+- Compare: 0x52 (same scanner, ds_guard still used wnd_open) routed WNS -0.297 with worst
+  family u_app_ctrl2/.../CE but was blocked by the DRC loop. Between 0x52 and 0x53 the TCB
+  family moved by ~0.76 ns => pure placement sensitivity; DP domain (0x4C baseline +0.044)
+  is saturated.
+- Next per pre-registration: single-variable impl-strategy arm Performance_Explore (0x54).

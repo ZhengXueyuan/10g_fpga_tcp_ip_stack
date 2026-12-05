@@ -442,3 +442,84 @@
   - 若构建 TIMING_FAIL ⇒ 单变量臂：① `Performance_Explore`（0x31 曾成功）；
     ② 去仪器（若怀疑仪器参与）；③ 扫描器变体（tcb 新读口 + 16 拍轮扫，避开写口）。
   - 若 (a)(b)(c) 过而 (d) 不过 ⇒ 仪器语义与门不同源，先复查仪器再下结论。
+
+## 3l. 2026-12-05 14:4x：0x50 在 synth 检查点中止（新锥 −1.713/31 级）→ R2′ v2（事件打拍 + 阵列重算）→ 0x51
+
+- **0x50（R2′ v1：比较器直接挂 `upd_val`）**：synth 检查点 STA 实测**新锥成为全局最差** —
+  `u_tcp_tx/recv_first_reg/C → u_tcb/span_ok_r_reg[*]/D`，**slack −1.713 ns / logic 31 级**
+  ⇒ 正是既存 TCB 写口族被我们的比较器**延长**（`upd_val` 是 wrapper 写口 mux 的组合值）。
+  **在 impl 启动后立即停**（未等布线；log = `build_abort_0x50_synthsta/`；无位流）。
+- **R2′ v2（= 0x51）**：tcb 写口 case **恢复逐字原样**（写锥不变）；只新增：
+  - `span_ev_d <= upd_wr && (sel==1 || sel==2)`、`span_id_d <= upd_id`（事件打拍, 1 拍）；
+  - 下一拍 `span_ok_r[span_id_d] <= snd_nxt_r[span_id_d] <= snd_una_r[span_id_d] + SPAN_K`
+    —— 此时阵列寄存器**已含本次写的新值** ⇒ 谓词两端都是寄存器（mux→加常数→比较，~4–6 级）；
+  - 其余 (rb_span_ok 1 位 mux / SPAN_GUARD_EN / wrapper 接线) 与 v1 相同。
+  - 单元门 `tb/tb_tcb_span.v` 更新为"写后一拍检查"：**14/14 PASS**（复位/边界 K 与 K+1/
+    una 推进/rewind/32 位回绕/每连接隔离）。
+- **BID 0x51**；0x50 标为"synth 检查点弃用（无位流、未烧）"。预注册判据沿用 §3k。
+
+## 3m. 2026-12-05 16:2x：0x51（事件打拍形）也 TIMING_FAIL → 判定 = **TCB 写口族不可再挂任何负载** → v3 = tcb 读口 D + wrapper 16 拍轮扫（0x52）
+
+- **0x51（R2′ v2：`span_ev_d`/`span_id_d` 事件打拍 + 下一拍阵列重算）**：
+  布线后 **TIMING_FAIL**：WNS **−0.598** / TNS −2811.107 / **setup 失败 9,336 / 409,748**；
+  WHS +0.008 / hold 0 / PW 0；布线全通/0 错。最差族 = `u_tcp_tx/u_fifo_b/rptr_reg[2] →
+  u_tcb/{snd_una,snd_nxt}_r_reg[*]/CE`（stack1 TCB 写口族）。
+- **归因（与 0x4C 基线同族余量对照，已证·构建）**：0x4C 的 `P11_STA_TCB_*` 十二族最小 =
+  **A +0.065 / B +0.219 / C +0.130 / D +0.317 / E +0.214 / F +0.124 / A2 +0.142 /
+  B2 +0.056 / C2 +0.114 / D2 +0.049 / E2 +0.059 / F2 +0.106 / G2 +0.100 ⇒ MIN +0.049**。
+  0x51 的 `span_ev_d <= upd_wr && (sel==1||sel==2)`、`span_id_d <= upd_id` 给
+  **upd_wr/upd_sel/upd_id 三个 CE 锥输入网直接加负载** ⇒ 该族 −0.598（相对 0x4C 恶化 0.65）。
+  0x50 的 synth 新锥 −1.713/31 级是同一件事的更严重形态（比较器挂在 `upd_val` 上）。
+  ⇒ **结论：TCB 写口网络（upd_wr/upd_sel/upd_id/upd_val）不能再挂任何逻辑**。
+- **v3（0x52）**：
+  - `rtl/tcb.v`：**恢复原文**（写口 case 逐字不变）+ 新增**只读扫描口 D**：
+    `sd_id` → `sd_snd_nxt` / `sd_snd_una`（与 ra/rb/rc 同构的组合读 mux）。
+  - `board/wrapper_p4.v`：per-stack 16 拍轮扫（port0/port1 各一套）：
+    `sp_scan <= sp_scan+1; span_ok_w[sp_scan] <= (sd_snd_nxt <= sd_snd_una + R2_SPAN_K);`
+    门 = `span_ok_w[rb_id]`（1 位 mux）。**写口零负载**。
+  - `R2_SPAN_K = 56,916` = 61,440 − 3×1,508：扫描值最多滞后 16 拍（≤2 帧完成，每帧
+    ≤1,508 B 含 abort 余量）+ 本帧启动 ≤1,508 B ⇒ 环写指针 `H ≤ snd_una + 61,440
+    < snd_una + 65,536`（余 4,096 B）。空连接 (nxt=una=0) 扫描后 span_ok=1 是**正确**的
+    （环安全；窗口门 `win_open` 仍由 snd_wnd=0 关闭）。
+  - `tb/tb_tcb_span.v` 重写为 **scanner 语义**：**16/16 PASS**（复位瞬间 0 / 空连接开 /
+    边界 K 与 K+1 / una 推进重开 / rewind / 32 位回绕 / 每连接隔离 / 读口回读）。
+  - BID **0x52**；构建在飞（2026-12-05 16:2x）。
+- ⚠️ 提交面注记：`901c6859` 已提交的 tcb 是 **v1 直接比较器形**（时序敌对）；0x52 的
+  tcb = 原版 + 读口 D（本轮完成后另行提交）。
+
+## 3n. 2026-12-05 17:5x：0x52（读口 D 扫描形）= 布线 −0.297 但 **bitgen DRC 组合环**（已定位并修）→ 0x53
+
+- **0x52 布线时序**（reports 已生成，无位流）：WNS **−0.297** / TNS −691.847 / setup 失败
+  5,337 / 410,864；WHS +0.010 / hold 0 / PW 0。最差族 = **`u_app_ctrl2/init_q_reg[0][3] →
+  u_app_ctrl2/orph_cnt_reg[15][*]/CE`**（app_ctrl2 既存族）—— **scanner 形已把失败从 TCB
+  写口族移开**（相对 0x51 的 −0.598/9,336 明显更好），但 DP 域整体饱和（0x4C 基线 +0.014）。
+- **致命项 = DRC LUTLP-1 组合环**（write_bitstream 被拦、bitgen 未跑）：
+  `rb_id → span_ok_w[rb_id] → wnd_open → ds_guard → probe_sel → rb_id`（4 LUT 环；
+  DRC 点名 net `u_tcp_tx2/u_ackq/retx_id_r_reg[3]`，cell = u_fifo_a/f_seq/f_wnd + u_ackq/plen）。
+  为什么 0x51 没炸：0x51 的 `span_ok` 在 tcb 内 (span_ok_r mux) —— 同一逻辑同理会成环，
+  但 DRC/优化在那一网表未报（机理未逐一追；**不改变结论**：门按 rb_id 组合选择时不得
+  回灌 rb_id 选择链）。
+- **修法（0x53）**：`ds_guard` 改用**注册的 `win_open`**（探针仲裁不需要跨度门；span_ok=0
+  = 数据帧暂缓，此时允许探针安全）。环断开；数据门 (`start_data`/`tready`) 仍用
+  `wnd_open = win_open && span_ok`。`SPAN_GUARD_EN=0` 时逐字不变。
+- 归档 = `build_fail_0x52_drcloop/`（VERDICT + 全部报告 + runme）；BID 0x53 构建在飞。
+
+## 3o. 2026-12-05 20:0x：0x53（环修复）bitgen 通过、时序仍 FAIL；放置摆动 0.76 ns ⇒ 启动 0x54（Performance_Explore 单变量臂）
+
+- **0x53 = TIMING_FAIL**：WNS **−0.718** / TNS −2889.322 / setup 失败 **9,926**；WHS +0.010 /
+  hold 0 / PW 0。**write_bitstream 成功**（ds_guard 改用注册 `win_open` 后 DRC LUTLP-1
+  消除 —— 组合环修复有效）。最差族 = **TCB 写口 CE 族**（`u_tcp_tx/u_fifo_a/wptr_reg[6]_replica →
+  u_tcb/snd_nxt_r_reg[13][*]/CE`）。
+- **关键观测（放置敏感度实测）**：0x52（scanner，ds_guard 仍用 `wnd_open`）布线 −0.297、
+  最差族 = `u_app_ctrl2/orph_cnt`；0x53（同 scanner + 只改 ds_guard 一个操作数 + BID）
+  最差族换成 TCB 写口且恶化到 −0.718 ⇒ **两个几乎相同的网表之间，TCB 族摆动 ~0.76 ns**。
+  0x4C 产品 DP 域组余量 = **+0.044**（全局 +0.014 在 pcie_axi_aclk 域）⇒ **DP 域已饱和，
+  任何 DP 改动的成败主要取决于放置运气**。
+- **下一步（预注册单变量臂）= 0x54**：RTL 与 0x53 相同（仅 BID bump），impl 策略
+  `Performance_Auto_1 → Performance_Explore`（synth 策略不变；0x31 曾用同臂把
+  −0.418 救到 +0.031）。BID 0x54，构建在飞（2026-12-05 20:1x）。
+  - 若 0x54 PASS ⇒ 烧板 + 按 §3k 判据 (a)–(d)（R2′ 功能验证；cap 0xF000）。
+  - 若 0x54 FAIL ⇒ 结论 = 本树/本流程下 R2′ 无法在 0x4C 余量上部署；产品保持 0x4C
+    （cap 0x8000 缓解，20/20 soak 等证据在案），R2′ 以补丁/设计件形式留档，
+    另立"DP 域时序加固轮"（TCB 写口 / app_ctrl 族）后再接。
+- 归档 = `build_fail_0x53_guardv3/`；0x52 = `build_fail_0x52_drcloop/`；0x51 = 见 §3m。

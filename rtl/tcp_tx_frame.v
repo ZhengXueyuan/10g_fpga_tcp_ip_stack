@@ -693,8 +693,15 @@ module tcp_tx_frame (
     //      = **新环** (设计件逐线核过)。
     //    ⚠️ (设计件 §9-④ 纪律) **若将来有人改了 `start_data` 的门 (加/删子句), 必须
     //      同步重核本守卫的集合包含关系** —— 本注释即那份纪律的落点。
+    // ⚠️ R2′ (2026-12-05): 本守卫**必须用注册的 `win_open`，不能用 `wnd_open`** ——
+    //   `wnd_open` 含按 `rb_id` 组合选择的 `span_ok`（scanner mux），而 ds_guard →
+    //   probe_sel → rb_id 是组合通路 ⇒ 用 `wnd_open` 会形成
+    //   rb_id → span_ok → wnd_open → ds_guard → probe_sel → rb_id 的**组合环**
+    //   (0x52 bitgen DRC LUTLP-1 实锤)。探针仲裁不需要跨度门:
+    //   span_ok=0 只是"数据帧暂缓"，此时允许探针是安全的 (探针只读 ring、走控制槽)。
+    //   SPAN_GUARD_EN=0 时 wnd_open == win_open ⇒ 默认构建逐字不变。
     wire        ds_guard = ~( recv_first && s_axis_tvalid && !ack_pend_r &&
-                              !fifo_full && !bank_rdy[rx_bank] && wnd_open );
+                              !fifo_full && !bank_rdy[rx_bank] && win_open );
     // ② 探询槽上线条件 (v3 逐字; `ackq_empty` ⇒ ACK 永远优先, §8.3-4)。
     wire        probe_sel = ps_stage_rdy && ps_stage_estab && rx_idle && !rx_flush &&
                             !ctrl_slot_busy && ackq_empty &&

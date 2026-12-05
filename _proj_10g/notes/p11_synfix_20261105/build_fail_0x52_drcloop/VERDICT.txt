@@ -1,0 +1,10 @@
+0x52 R2' scanner-form build (2026-12-05): ABORTED at bitgen by DRC LUTLP-1 combinatorial loop.
+- Routed timing (reports exist): WNS -0.297 / TNS -691.847 / 5,337 setup failing of 410,864;
+  WHS +0.010 / hold 0 / PW 0. Worst family = u_app_ctrl2/init_q_reg[0][3] -> orph_cnt_reg[15][*]/CE
+  (a pre-existing app_ctrl2 family, NOT the TCB write-port family) => the scanner form did move
+  the failure off the TCB family, but the DP domain is saturated (0x4C baseline = +0.014).
+- Fatal: DRC LUTLP-1: 4 LUT cells form a combinatorial loop; nets/cells include
+  u_tcp_tx2/u_ackq/retx_id_r_reg[3], u_tcp_tx2/u_fifo_a/f_seq/f_wnd, u_ackq/plen.
+  ROOT CAUSE = our span_ok mux by rb_id feeding wnd_open -> ds_guard -> probe_sel -> rb_id.
+- FIX (0x53): ds_guard now uses the REGISTERED win_open (probe arbitration does not need the
+  span gate); span_ok still gates data start/tready. SPAN_GUARD_EN=0 => identical to original.
