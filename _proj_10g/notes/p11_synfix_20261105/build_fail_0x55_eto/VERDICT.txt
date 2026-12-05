@@ -1,0 +1,10 @@
+0x55 = 0x53 RTL + impl Performance_ExtraTimingOpt (single-variable; FINAL strategy arm per pre-registration):
+TIMING_FAIL. WNS -0.436 / TNS -1703.812 / setup failing 8,151; WHS +? / hold 0 / PW 0.
+Strategy sweep for this R2' input (cap 0xF000, instruments on):
+  Auto_1 (0x53)         : -0.718 / 9,926
+  Performance_Explore(0x54): -0.004 / 23   <- best, still short of the strict WNS>0 gate
+  ExtraTimingOpt (0x55) : -0.436 / 8,151
+Conclusion (pre-registered): R2' cannot be deployed on this tree/flow because the DP clock group
+has only +0.044 ns in the 0x4C product build; stop the strategy sweep. Product stays 0x4C
+(WIN_CAP 0x8000 mitigation). R2' kept as RTL_R2PRIME patch + design notes for a future DP
+timing-hardening round.

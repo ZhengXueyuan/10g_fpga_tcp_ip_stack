@@ -1,0 +1,8 @@
+0x54 = 0x53 RTL + impl Performance_Explore (single-variable): NEAR-TIE TIMING_FAIL.
+- WNS -0.004 / TNS -0.062 / only 23 setup failing endpoints (of ~409.7k); WHS +0.004 / hold 0 / PW 0.
+  Gate requires WNS > 0 strictly => quarantined (*.TIMING_FAIL), NOT burned.
+- Failing families (all at -0.004): u_tcp_tx2/u_fifo_b/wptr[4]_replica -> u_tcb2/snd_una_r[4][*]/CE;
+  u_tcp_tx/tick_cnt[1] -> u_retx_pool/.../we_e_r/D and u_app_ctrl/orph_cnt[8][*]/CE
+  (pre-existing families; the added R2' logic is not on these paths).
+- Explore took the same RTL from -0.718 (Auto_1) to -0.004 => the remaining gap is a placement nudge.
+- Next: Performance_ExtraTimingOpt (0x55) single-variable arm (0x33 precedent: +0.008 pass).

@@ -101,10 +101,6 @@ module tcp_tx_frame (
     input  wire        win_open,           // 注册门: 在飞 (32 位回绕差) < 窗帽
     input  wire [15:0] win_inflight,       // 保留 (debug 走线, 门控不用)
     input  wire [15:0] win_wnd_eff,        // 保留 (debug 走线, 门控不用)
-    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 每连接"环安全跨度"位 (tcb.span_ok_r[rb_id])。
-    //   只在 SPAN_GUARD_EN=1 时参与门控; 默认 0 ⇒ 本输入不被消费 (各 TB 可不接)。
-    //   语义: 1 = 该连接在飞未逼近 64 KiB 重传环容量; 0 = 暂缓新数据帧 (不丢帧)。
-    input  wire        span_ok,
     // 重传请求 (P3: tcp_rx dup-ACK 检测电平保持至 retx_gnt; P2 先接地, RTO 自触发)
     input  wire        retx_req,
     input  wire [3:0]  retx_id,
@@ -238,19 +234,7 @@ module tcp_tx_frame (
     //   [31:0]  = RX/接受门现场 (rx_state/recv_first/bank/fifo/tready/门控位/start_id)
     //   [63:32] = TX 引擎现场 (tx_state/thcnt/ctrl/retx/probe 位)
     //   ⚠️ 只读功能信号, 不驱动任何功能门; 默认 (TCP_TX_OVL 未定义) 分支恒 0。
-    output wire [63:0] o_dbg_tx,
-    // ---- P11 TXRING-ALIAS MEAS (2026-12-01, **测量版专用**, 不得产品化) ----------
-    //   目的: 见证发送侧环跨度门 (R2′) 生效 (OPEN_ITEMS §0-100 / TX_RING_ALIAS §3k)。
-    //   测量版把这些字接到 W57..W60 (原语义 retx_hi/retx_active/两个恒 0 ovf 守卫)。
-    //   ⚠️ 只在 TCP_TX_OVL 支实现; 默认支恒 0 (与 o_dbg_tx 同款, 先例 = P11 E1a-1)。
-    //   ① span_max   = max(ring_delta) @ ring_start = 重放跨度上界 (含下溢? no: !ring_ovf)
-    //   ② whi_skip   = (upd_wr_data && retx_active) 次数 = 活帧完成但 whi_r 被跳过的次数
-    //   ③ ringovf    = ring_eval && ring_ovf 上升沿次数 (会话越顶)
-    //   ④ inflight_max = max(win_inflight) 采样于 start_data (== 门控用注册样本)
-    output wire [31:0] o_meas_span_max,
-    output wire [31:0] o_meas_whi_skip,
-    output wire [31:0] o_meas_ringovf,
-    output wire [15:0] o_meas_inflight_max
+    output wire [63:0] o_dbg_tx
 );
 
     // RTO = RTO_LIM 次连接访问 x 16 tick x 16 连接 = 12.5M 拍 ≈ 100ms @125MHz (tick 版扫描, 见 scan_now)
@@ -298,14 +282,6 @@ module tcp_tx_frame (
     parameter         PER_CONN_SRC_IP = 1'b0;
     // P11 STALL-FIX (0x3E): 排水只在 port0 启用 (port1=0 常数折叠, 网表回到 0x3D 结构)
     parameter         DRAIN_EN = 1'b1;
-    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 发送侧环跨度门总开关。
-    //   1 = `wnd_open = win_open && span_ok` (板级构建; span_ok 来自 tcb 的每连接注册位);
-    //   0 = 原行为 (默认构建/各 TB 逐字不变; span_ok 输入不被消费, 可不接)。
-    //   动机 (0x4D-M 实测 W57 = 65,700 > 65,536): 真在飞越过 64 KiB 环 ⇒ 环里最早
-    //   的 W−65,536 字节被覆盖 ⇒ 重放必然读到坏数据。修法 = 在**发送侧**保证
-    //   `snd_nxt − snd_una` 不逼近环容量 (见 tcb.SPAN_K), 而不是在重放侧钳位
-    //   (0x4E/0x4F 两次证明钳位既不足够也过不了时序)。
-    parameter         SPAN_GUARD_EN = 1'b0;
     // P5 长度守卫上界 (app 契约: 一帧 = 一个 TCP 段 ≤1460B; 这里放到 1500 留
     // 余量)。超过即整帧中止 (不写 FIFO/ring/csum, 不收帧, tlast 拍回 S_IDLE
     // 并冲洗已写入的字节 + stat_drop_len++)。上界必须 < 载荷 FIFO 容量
@@ -639,8 +615,7 @@ module tcp_tx_frame (
     wire        scan_estab = 1'b1;
     wire        st_ok    = 1'b1;
 `endif
-    // ⭐ TXRING-ALIAS R2′: 环安全跨度门与窗口门并联 (仅 SPAN_GUARD_EN=1; 默认折叠回原式)。
-    wire        wnd_open  = SPAN_GUARD_EN ? (win_open && span_ok) : win_open;
+    wire        wnd_open  = win_open;
     wire [15:0] tx_blk = fin_req | fin_sent_r | rst_sent_r | rst_req;
     // ⭐ r6 (L-A, 2026-10-08): 对端首个 ACK 之前不放行 app 数据帧。
     //   动机 (r5 板级定案, P7B_RETXFIX.md §3.10): SYN-ACK 由慢路径发, 而 tx_arb
@@ -693,15 +668,8 @@ module tcp_tx_frame (
     //      = **新环** (设计件逐线核过)。
     //    ⚠️ (设计件 §9-④ 纪律) **若将来有人改了 `start_data` 的门 (加/删子句), 必须
     //      同步重核本守卫的集合包含关系** —— 本注释即那份纪律的落点。
-    // ⚠️ R2′ (2026-12-05): 本守卫**必须用注册的 `win_open`，不能用 `wnd_open`** ——
-    //   `wnd_open` 含按 `rb_id` 组合选择的 `span_ok`（scanner mux），而 ds_guard →
-    //   probe_sel → rb_id 是组合通路 ⇒ 用 `wnd_open` 会形成
-    //   rb_id → span_ok → wnd_open → ds_guard → probe_sel → rb_id 的**组合环**
-    //   (0x52 bitgen DRC LUTLP-1 实锤)。探针仲裁不需要跨度门:
-    //   span_ok=0 只是"数据帧暂缓"，此时允许探针是安全的 (探针只读 ring、走控制槽)。
-    //   SPAN_GUARD_EN=0 时 wnd_open == win_open ⇒ 默认构建逐字不变。
     wire        ds_guard = ~( recv_first && s_axis_tvalid && !ack_pend_r &&
-                              !fifo_full && !bank_rdy[rx_bank] && win_open );
+                              !fifo_full && !bank_rdy[rx_bank] && wnd_open );
     // ② 探询槽上线条件 (v3 逐字; `ackq_empty` ⇒ ACK 永远优先, §8.3-4)。
     wire        probe_sel = ps_stage_rdy && ps_stage_estab && rx_idle && !rx_flush &&
                             !ctrl_slot_busy && ackq_empty &&
@@ -1916,39 +1884,6 @@ module tcp_tx_frame (
         rx_state              // [1:0]
     };
     assign o_dbg_tx = {32'd0, dbg_word};
-
-    // ---- P11 TXRING-ALIAS MEAS (2026-12-01): 纯观测仪器 (测量版; 见端口注) ----
-    //   ⚠️ 全部写者是"事件" (ring_start / 帧完成 / ring_ovf 沿 / start_data)，不驱动
-    //      任何功能门; 为了不把新的长锥挂到 rb_* / ring_delta 上, 事件与操作数先
-    //      各打一拍 (m_*_ev / m_*_lat), 比较发生在**两个寄存器之间**。
-    reg  [31:0] meas_span_max, meas_whi_skip, meas_ringovf;
-    reg  [15:0] meas_inflight_max;
-    reg         m_span_ev, m_ovf_ev, m_ovf_ev_d, m_inf_ev;
-    reg  [31:0] m_span_lat;
-    reg  [15:0] m_inf_lat;
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            meas_span_max <= 32'd0; meas_whi_skip <= 32'd0;
-            meas_ringovf  <= 32'd0; meas_inflight_max <= 16'd0;
-            m_span_ev <= 1'b0; m_ovf_ev <= 1'b0; m_ovf_ev_d <= 1'b0; m_inf_ev <= 1'b0;
-            m_span_lat <= 32'd0; m_inf_lat <= 16'd0;
-        end else begin
-            m_span_ev   <= ring_start;
-            m_span_lat  <= ring_delta;
-            if (m_span_ev && (m_span_lat > meas_span_max)) meas_span_max <= m_span_lat;
-            if (upd_wr_data && retx_active) meas_whi_skip <= meas_whi_skip + 32'd1;
-            m_ovf_ev    <= ring_eval && ring_ovf;
-            m_ovf_ev_d  <= m_ovf_ev;
-            if (m_ovf_ev && !m_ovf_ev_d) meas_ringovf <= meas_ringovf + 32'd1;
-            m_inf_ev    <= start_data;
-            m_inf_lat   <= win_inflight;
-            if (m_inf_ev && (m_inf_lat > meas_inflight_max)) meas_inflight_max <= m_inf_lat;
-        end
-    end
-    assign o_meas_span_max      = meas_span_max;
-    assign o_meas_whi_skip      = meas_whi_skip;
-    assign o_meas_ringovf       = meas_ringovf;
-    assign o_meas_inflight_max  = meas_inflight_max;
 `else
     localparam [2:0] S_IDLE = 3'd0, S_RECV = 3'd1, S_WAIT = 3'd2, S_HDR = 3'd3,
                      S_PAY  = 3'd4, S_TAIL = 3'd5, S_DONE = 3'd6, S_RING = 3'd7;
@@ -2125,8 +2060,7 @@ module tcp_tx_frame (
     // 0xBFFE, 最坏误开 ≤
     // (CAP-1)+4095 = 53244 < 65536 ring 字节) 保持不变 — 本修复只把 16 位
     // 高半相等门换成 32 位回绕正确比较, 无跨 64K 边界误关边角。
-    // ⭐ TXRING-ALIAS R2′: 环安全跨度门与窗口门并联 (仅 SPAN_GUARD_EN=1; 默认折叠回原式)。
-    wire        wnd_open  = SPAN_GUARD_EN ? (win_open && span_ok) : win_open;
+    wire        wnd_open  = win_open;
     // P5 FIN 前置硬规则 (D4): 已排队/已发出 FIN 的连接不再启动 app 数据帧
     // (无在飞时排队, 帧启动时再查一次 — 保证 FIN 之后不再有新数据)
     // P5c-T3 G3 (abort fence): 已发出 RST 的连接同样不再启动数据帧 — abort 之后
@@ -3013,11 +2947,6 @@ module tcp_tx_frame (
     assign e1a_max_total = 32'd0;
     // P11 DIAG 0x3D: serial branch has no instrumentation (board uses TCP_TX_OVL).
     assign o_dbg_tx      = 64'd0;
-    // P11 TXRING-ALIAS MEAS: serial branch has no instrumentation (board uses TCP_TX_OVL).
-    assign o_meas_span_max     = 32'd0;
-    assign o_meas_whi_skip     = 32'd0;
-    assign o_meas_ringovf      = 32'd0;
-    assign o_meas_inflight_max = 16'd0;
 `endif
 
 endmodule

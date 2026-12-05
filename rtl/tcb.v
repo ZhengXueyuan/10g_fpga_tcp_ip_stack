@@ -61,13 +61,6 @@ module tcb #(
     output wire [15:0] rc_rcv_wnd,
     output wire [15:0] rc_snd_wnd,
     output wire [3:0]  rc_state,
-    // ---- ⭐ TXRING-ALIAS R2′ (2026-12-05): 扫描读口 D (wrapper 16 拍轮扫) ----
-    //   只读阵列 (snd_nxt/snd_una), 与 ra/rb/rc 同构。**不碰写口任何网络**
-    //   (0x4E/0x4F/0x51 的教训: TCB 写口 CE 族在 0x4C 上只剩 +0.049 ns, 任何
-    //    挂到 upd_wr/upd_sel/upd_id/upd_val 上的负载都能把它推负)。
-    input  wire [3:0]  sd_id,
-    output wire [31:0] sd_snd_nxt,
-    output wire [31:0] sd_snd_una,
     // ---- P11_DIAG_SLOT (2026-11-28): 全 16 槽 state 原始阵列读出 ----
     //   纯观测 (组合读 state_r), 宏关时由 wrapper 不用即可; 端口恒在,
     //   未连接时为悬空输出 (不影响行为)。
@@ -137,10 +130,6 @@ module tcb #(
     assign rc_rcv_wnd = rcv_wnd_r[rc_id];
     assign rc_snd_wnd = snd_wnd_r[rc_id];
     assign rc_state   = state_r[rc_id];
-
-    // ---- ⭐ R2′ 扫描读口 D (只读; 消费者 = wrapper 的 16 拍轮扫比较器) ----
-    assign sd_snd_nxt = snd_nxt_r[sd_id];
-    assign sd_snd_una = snd_una_r[sd_id];
 
     // ---- P6 冻结诊断: conn0 快照 (恒等 array[0], 与 ra/rb mux 无关) ----
     genvar dsi;

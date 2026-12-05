@@ -523,3 +523,43 @@
     （cap 0x8000 缓解，20/20 soak 等证据在案），R2′ 以补丁/设计件形式留档，
     另立"DP 域时序加固轮"（TCB 写口 / app_ctrl 族）后再接。
 - 归档 = `build_fail_0x53_guardv3/`；0x52 = `build_fail_0x52_drcloop/`；0x51 = 见 §3m。
+
+## 3p. 2026-12-05 22:0x：0x54（Explore）**只差 4 ps / 23 端点**；按预注册再做唯一一个 ETO 臂（0x55），此后停止扫策略
+
+- **0x54 = TIMING_FAIL（近门）**：**WNS −0.004 / TNS −0.062 / setup 失败仅 23 / ~409.7k**；
+  WHS +0.004 / hold 0 / PW 0；bitgen 已完成 → 被门隔离为 `*.TIMING_FAIL`（**未烧**）。
+  失败端点族（全部 −0.004）：`u_tcp_tx2/u_fifo_b/wptr[4]_replica → u_tcb2/snd_una_r[4][*]/CE`、
+  `u_tcp_tx/tick_cnt[1] → u_retx_pool/.../we_e_r/D` 与 `u_app_ctrl/orph_cnt[8][*]/CE`
+  —— 都是既存族，R2′ 新逻辑不在这些路径上。Explore 把同一 RTL 从 Auto_1 的 −0.718 拉到 −0.004。
+- **0x55（在飞）= 同 RTL + impl `Performance_ExtraTimingOpt`**（单变量；0x33 曾以它 +0.008 过门）。
+  **预注册：本臂为该输入的最后一臂** —— 若仍 FAIL 则停止策略扫，结论 = 本树/本流程下 R2′ 无法
+  在 0x4C 余量上部署；产品保持 0x4C，R2′ 以补丁留档，另立 DP 域时序加固轮（TCB 写口 /
+  app_ctrl 族 / tick_cnt 锥）。若 PASS ⇒ 烧板 + §3k 判据 (a)–(d)。
+- 归档 = `build_fail_0x54_neartie/`（VERDICT + 报告）。
+
+## 3q. 2026-12-05 23:0x：0x55（ETO）FAIL ⇒ **策略扫终止**；R2′ 收口为"已实现/已单测，受 DP 时序饱和阻断"，产品保持 0x4C
+
+- **0x55 = TIMING_FAIL**：WNS **−0.436 / TNS −1703.812 / setup 失败 8,151**；hold 0 / PW 0。
+- **策略扫（同一 R2′ 输入：cap 0xF000 + 仪器）**：
+  | 臂 | impl 策略 | WNS | 失败端点 | 备注 |
+  |---|---|---|---|---|
+  | 0x53 | `Performance_Auto_1` | −0.718 | 9,926 | 最差族 TCB 写口 |
+  | **0x54** | `Performance_Explore` | **−0.004** | **23** | 近门（差 4 ps）；族 = TCB2 写口 + tick_cnt→orph_cnt |
+  | 0x55 | `Performance_ExtraTimingOpt` | −0.436 | 8,151 | — |
+  ⇒ **最佳臂仍不过 `WNS>0` 严格门**；按 §3p 预注册**终止策略扫**（不再加臂）。
+- **结论（本树/本流程）**：0x4C 产品位流的 DP 时钟组余量只有 **+0.044 ns**（全局 +0.014 在
+  pcie_axi_aclk 域）；R2′ 的任何实现形（写口比较器 / 事件打拍 / 读口扫描）都会吃掉这点余量，
+  且 TCB 写口族/ app_ctrl 族对放置的敏感度 ≥0.7 ns ⇒ **R2′ 不能在本树上部署**。
+- **收口动作**：
+  1. **产品保持 0x4C**（`WIN_CAP_5=0x8000` / BID 0x4C；20/20 soak `mism=0`、bad_dump 24/24、
+     耐力 300/300 —— 缓解的经验证据不变）。
+  2. **R2′ 完整实现留档**：`RTL_TXRING_R2PRIME_20261205.patch`（sha256 `bf203693…a8db`，
+     355 行；含 tcb 读口 D、tcp_tx_frame `span_ok`/`SPAN_GUARD_EN`/`ds_guard` 断环、
+     wrapper scanner/仪器/0xF000 配置）。**单元门 `tb/tb_tcb_span.v` 16/16 PASS**（scanner 语义）。
+  3. **树已恢复产品 0x4C**（rtl/board 三文件 = 4466cc02 产品态）。
+  4. **下一轮（另行立项）= DP 域时序加固**：目标族 = TCB 写口 CE（A–G2 十二族）、
+     `app_ctrl/orph_cnt`、`tick_cnt → u_retx_pool/we_e_r`；目标 = DP 组余量 ≥ +0.15 ns，
+     之后 R2′ 可直接重放本补丁再验证 cap 0xF000。
+- ⚠️ **板上现态**：对端 2026-12-05 重启后**未重新烧录**；`lspci` 见 10ee:9034（QSPI 厂商
+  设计），`/dev/xdma0_user` 不存在 ⇒ **0x4C 产品位流不在板上**，下次上板第一步 = 重烧
+  `bits/wrapper_p4_0x4C.bit` 并核 sha/BID（QSPI 从未写入）。
