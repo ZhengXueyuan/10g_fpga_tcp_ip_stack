@@ -501,7 +501,11 @@ module wrapper_p4 #(
     //      ⚠️ rung1(C000) = −0.958 / 10,226 端点；rung2(A000) = −0.469（整族违例）⇒ 归档后进 rung3。
     //    ⚠️ 三档全不过 ⇒ 转根治（关 1 拍陈旧窗 OPEN 漏 / 重放环安全跨度守卫），
     //       不再加档；判据与原始读数 = OPEN_ITEMS §0-100。
-    localparam [15:0] WIN_CAP_5 = 16'h8000;
+    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x50): **恢复旧帽 0xF000 以在缺陷可复现的
+    //   配置上验证「发送侧环跨度门」** (tcb.span_ok_r + tcp_tx_frame.SPAN_GUARD_EN;
+    //   W57..W60 = 测量仪器)。产品位流仍是 0x4C (WIN_CAP_5 = 0x8000)。
+    //   本行不是产品配置。
+    localparam [15:0] WIN_CAP_5 = 16'hF000;
 
 `ifndef DEV_USP
     // --- 200MHz IDELAYCTRL 参考钟 (逐字照抄 wrapper_tcp.v) ---
@@ -2547,6 +2551,9 @@ module wrapper_p4 #(
     // P4d-fix: tcp_tx_frame 回卷会话高水位/活性 -> tcp_rx ack_ok 上界
     // (纯线束: 会话期 ack 上界 = retx_hi 而非回卷后 snd_nxt, 见 tcp_rx 注释)
     wire [31:0] tx_retx_hi;
+    // P11 TXRING-ALIAS MEAS (2026-12-05, **R2′ 验证版专用**): u_tcp_tx 的 4 个环别名仪器
+    wire [31:0] tx_meas_span_max, tx_meas_whi_skip, tx_meas_ringovf;
+    wire [15:0] tx_meas_inflight_max;
     // tx_retx_active: p9 前置声明 (见 u_app_ctrl 之前的线网块)
     wire [3:0]  rb_id;
     wire [31:0] rb_rcv_nxt, rb_snd_nxt, rb_snd_una;
@@ -2555,6 +2562,7 @@ module wrapper_p4 #(
     // P4b-7-P6: tcb 注册窗口读口 -> tcp_tx_frame 门控 (win_id = rb_id 同一条线)
     // P4b-7-P6-fix: win_open = 注册 32 位回绕正确门 (替代已废 win_hi_eq)
     wire        win_open;
+    wire        tcb_span_ok;   // ⭐ R2′: u_tcb 的每连接环安全跨度位
     wire [15:0] win_inflight;
     wire [15:0] win_wnd_eff;
 `ifndef APP_MODE
@@ -2854,6 +2862,7 @@ module wrapper_p4 #(
         .rb_rcv_wnd     (rb_rcv_wnd),
         .rb_snd_wnd     (rb_snd_wnd),
         .rb_state       (rb_state),
+        .rb_span_ok     (tcb_span_ok),
         .win_id         (rb_id),
         .win_open       (win_open),
         .win_inflight   (win_inflight),
@@ -3126,7 +3135,8 @@ module wrapper_p4 #(
                    .PER_CONN_SRC_IP(P11_DUAL_DEF ? 1'b0 : DUAL_SFP_A_DEF),
                    .EXTERNAL_RETX(P11_DUAL_DEF),
                    .E1A_EN(P11_DUAL_DEF),
-                   .DRAIN_EN(1'b1)) u_tcp_tx (
+                   .DRAIN_EN(1'b1),
+                   .SPAN_GUARD_EN(1'b1)) u_tcp_tx (   // ⭐ R2′: 发送侧环跨度门
         .clk            (dp_clk),
         .rst_n          (dp_rst_n),
         .s_axis_tdata   (txin_tdata),
@@ -3170,6 +3180,7 @@ module wrapper_p4 #(
         .rb_snd_wnd     (rb_snd_wnd),
         .rb_state       (rb_state),
         .win_open       (win_open),
+        .span_ok        (tcb_span_ok),   // ⭐ R2′
         .win_inflight   (win_inflight),
         .win_wnd_eff    (win_wnd_eff),
         .upd_wr         (tx_upd_wr),
@@ -3215,6 +3226,11 @@ module wrapper_p4 #(
         .e1a_max_total  (e1a_max_total),
         .o_retx_hi      (tx_retx_hi),
         .o_retx_active  (tx_retx_active),
+        // P11 TXRING-ALIAS MEAS (2026-12-05, R2′ 验证版专用; W57..W60 见 biz_w5x)
+        .o_meas_span_max     (tx_meas_span_max),
+        .o_meas_whi_skip     (tx_meas_whi_skip),
+        .o_meas_ringovf      (tx_meas_ringovf),
+        .o_meas_inflight_max (tx_meas_inflight_max),
         .dbg_wnd_open   (tx_dbg_wnd_open),
         .dbg_pay_full   (tx_dbg_pay_full),
         .dbg_sready     (tx_dbg_sready),
@@ -3426,6 +3442,7 @@ module wrapper_p4 #(
     wire [15:0] rb2_rcv_wnd, rb2_snd_wnd;
     wire [3:0]  rb2_state;
     wire        win2_open;
+    wire        tcb2_span_ok;  // ⭐ R2′: u_tcb2 的每连接环安全跨度位
     wire [15:0] win2_inflight, win2_wnd_eff;
     wire        sel2_tx, sel2_rx, sel2_cfg, sel2_fc;
     wire        scfg2_gnt;
@@ -3441,6 +3458,7 @@ module wrapper_p4 #(
         .rb_id(rb2_id), .rb_rcv_nxt(rb2_rcv_nxt), .rb_snd_nxt(rb2_snd_nxt),
         .rb_snd_una(rb2_snd_una), .rb_rcv_wnd(rb2_rcv_wnd),
         .rb_snd_wnd(rb2_snd_wnd), .rb_state(rb2_state),
+        .rb_span_ok(tcb2_span_ok),
         .win_id(rb2_id), .win_open(win2_open),
         .win_inflight(win2_inflight), .win_wnd_eff(win2_wnd_eff),
         .dbg_state_all  (dg_tcb2_state),
@@ -3632,7 +3650,8 @@ module wrapper_p4 #(
     end
     tcp_tx_frame #(.RING_CAP(WIN_CAP_5), .PERSIST_EN(1'b1),
                    .PER_CONN_SRC_IP(1'b0), .EXTERNAL_RETX(1'b1),
-                   .DRAIN_EN(1'b0)) u_tcp_tx2 (
+                   .DRAIN_EN(1'b0),
+                   .SPAN_GUARD_EN(1'b1)) u_tcp_tx2 (   // ⭐ R2′
         .clk(dp_clk), .rst_n(dp_rst_n),
         .s_axis_tdata(q1_app2_tdata), .s_axis_tkeep(q1_app2_tkeep),
         .s_axis_tvalid(q1_app2_tvalid), .s_axis_tready(q1_app2_tready),
@@ -3647,7 +3666,7 @@ module wrapper_p4 #(
         .rb_id(rb2_id), .rb_snd_nxt(rb2_snd_nxt), .rb_rcv_nxt(rb2_rcv_nxt),
         .rb_rcv_wnd(rb2_rcv_wnd), .rb_snd_una(rb2_snd_una),
         .rb_snd_wnd(rb2_snd_wnd), .rb_state(rb2_state),
-        .win_open(win2_open), .win_inflight(win2_inflight),
+        .win_open(win2_open), .span_ok(tcb2_span_ok), .win_inflight(win2_inflight),
         .win_wnd_eff(win2_wnd_eff),
         .retx_req(tx2_retx_req), .retx_id(tx2_retx_id), .retx_gnt(tx2_retx_gnt),
         .stat_retx(), .o_retx_hi(tx2_retx_hi), .o_retx_active(tx2_retx_active),
@@ -6130,13 +6149,16 @@ module wrapper_p4 #(
     //     一次回卷重放会话中, `retx_hi` 是该会话的重放上界 (= 回卷前的 snd_nxt)。
     //     与对端 pcap 的 seq 对齐即可判: 重复段落的 seq 上沿是否落在 [snd_una, retx_hi]。
     //   ⚠️ 口径: `retx_hi` **只在 `retx_active=1` 时有效** (会话结束它不再更新)。
-    wire [31:0] biz_w57 = tx_retx_hi;                  // 槽 18: 回卷重放上界 (会话中有效)
-    wire [31:0] biz_w58 = {31'd0, tx_retx_active};     // 槽 19: 重传会话进行中 (1 位)
+    // ⛔⛔ 2026-12-05 R2′ 验证版 (BID 0x50) 覆盖: W57..W60 = TXRING-ALIAS 仪器。
+    //   原语义 (retx_hi / retx_active / slow_tx ovf / slow_rx ovf) 在**本构建不可读**;
+    //   引用必须带本块。产品位流 0x4C 上这四槽仍是原语义。
+    wire [31:0] biz_w57 = tx_meas_span_max;            // 槽 18 (MEAS): max 重放跨度 @ring_start
+    wire [31:0] biz_w58 = tx_meas_whi_skip;            // 槽 19 (MEAS): 活帧完成而 whi_r 被跳过次数
     // ---- 追加 C: 慢路径两个适配器的拒写计数 (源 = 模块输出端口, 已在 dp 域) ----------
     //   ⚠️ 口径: 两个都是"**本拍空间门**没预 AND ⇒ 拒写事件不可见"那一族缺陷的守卫;
     //      修复后应**恒 0**, 非 0 = 又出现了静默丢失 (与 W35/W56 同族)。
-    wire [31:0] biz_w59 = stx_stat_fifo_ovf;           // 槽 20: slow_tx_adp u_wf 拒写
-    wire [31:0] biz_w60 = srx_stat_fifo_ovf;           // 槽 21: slow_rx_adp o_ovf 拒写
+    wire [31:0] biz_w59 = tx_meas_ringovf;             // 槽 20 (MEAS): ring_ovf 上升沿次数
+    wire [31:0] biz_w60 = {16'd0, tx_meas_inflight_max}; // 槽 21 (MEAS): max win_inflight @start_data
     // ---- P7B-WU (2026-10-07): 槽 22/23 = 快照字 W61/W62 --------------------------
     //   动机 = `wu` 修复的**行为层**已板级坐实 (两臂 A/B), 但**机理**("板真的发了 wu")
     //   仍是推断 —— 这两个量此前**不在任何可读通道**: `stat_wu` 的唯一消费者是
@@ -6757,7 +6779,7 @@ module wrapper_p4 #(
 
     axi_regs #(
         .MAGIC_V    (32'h50360001),
-        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+        .BUILD_ID_V (32'h00000050),   // 0x50 = 0x4C 产品 + **TXRING-ALIAS R2′ 发送侧环跨度门**（tcb.span_ok_r + tcp_tx_frame.SPAN_GUARD_EN；WIN_CAP 0xF000 缺陷可复现配置）+ W57..W60 测量仪器。⛔ 非产品（产品仍 0x4C）。   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`

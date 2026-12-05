@@ -1,0 +1,396 @@
+diff --git a/board/wrapper_p4.v b/board/wrapper_p4.v
+index 6b56e4f3..50248d61 100644
+--- a/board/wrapper_p4.v
++++ b/board/wrapper_p4.v
+@@ -501,7 +501,11 @@ module wrapper_p4 #(
+     //      ⚠️ rung1(C000) = −0.958 / 10,226 端点；rung2(A000) = −0.469（整族违例）⇒ 归档后进 rung3。
+     //    ⚠️ 三档全不过 ⇒ 转根治（关 1 拍陈旧窗 OPEN 漏 / 重放环安全跨度守卫），
+     //       不再加档；判据与原始读数 = OPEN_ITEMS §0-100。
+-    localparam [15:0] WIN_CAP_5 = 16'h8000;
++    // ⛔⛔ 2026-12-05 根治验证版 (BID 0x4F): **恢复旧帽 0xF000 以在缺陷可复现的
++    //   配置上验证守卫 v2** (ring_hi 跨度钳位; W57..W60 = 测量仪器)。产品位流
++    //   仍是 0x4C (WIN_CAP_5 = 0x8000)。本构建若过时序并过板级判据, 再决定
++    //   产品帽是否回到 0xF000 (或保持 0x8000) —— 本行不是产品配置。
++    localparam [15:0] WIN_CAP_5 = 16'hF000;
+ 
+ `ifndef DEV_USP
+     // --- 200MHz IDELAYCTRL 参考钟 (逐字照抄 wrapper_tcp.v) ---
+@@ -2547,6 +2551,9 @@ module wrapper_p4 #(
+     // P4d-fix: tcp_tx_frame 回卷会话高水位/活性 -> tcp_rx ack_ok 上界
+     // (纯线束: 会话期 ack 上界 = retx_hi 而非回卷后 snd_nxt, 见 tcp_rx 注释)
+     wire [31:0] tx_retx_hi;
++    // P11 TXRING-ALIAS MEAS (2026-12-05, **根治验证版专用**): u_tcp_tx 的 4 个环别名仪器
++    wire [31:0] tx_meas_span_max, tx_meas_whi_skip, tx_meas_ringovf;
++    wire [15:0] tx_meas_inflight_max;
+     // tx_retx_active: p9 前置声明 (见 u_app_ctrl 之前的线网块)
+     wire [3:0]  rb_id;
+     wire [31:0] rb_rcv_nxt, rb_snd_nxt, rb_snd_una;
+@@ -3215,6 +3222,11 @@ module wrapper_p4 #(
+         .e1a_max_total  (e1a_max_total),
+         .o_retx_hi      (tx_retx_hi),
+         .o_retx_active  (tx_retx_active),
++        // P11 TXRING-ALIAS MEAS (2026-12-05, 根治验证版专用; W57..W60 见 biz_w5x)
++        .o_meas_span_max     (tx_meas_span_max),
++        .o_meas_whi_skip     (tx_meas_whi_skip),
++        .o_meas_ringovf      (tx_meas_ringovf),
++        .o_meas_inflight_max (tx_meas_inflight_max),
+         .dbg_wnd_open   (tx_dbg_wnd_open),
+         .dbg_pay_full   (tx_dbg_pay_full),
+         .dbg_sready     (tx_dbg_sready),
+@@ -6130,13 +6142,16 @@ module wrapper_p4 #(
+     //     一次回卷重放会话中, `retx_hi` 是该会话的重放上界 (= 回卷前的 snd_nxt)。
+     //     与对端 pcap 的 seq 对齐即可判: 重复段落的 seq 上沿是否落在 [snd_una, retx_hi]。
+     //   ⚠️ 口径: `retx_hi` **只在 `retx_active=1` 时有效** (会话结束它不再更新)。
+-    wire [31:0] biz_w57 = tx_retx_hi;                  // 槽 18: 回卷重放上界 (会话中有效)
+-    wire [31:0] biz_w58 = {31'd0, tx_retx_active};     // 槽 19: 重传会话进行中 (1 位)
++    // ⛔⛔ 2026-12-05 根治验证版 (BID 0x4F) 覆盖: W57..W60 = TXRING-ALIAS 仪器。
++    //   原语义 (retx_hi / retx_active / slow_tx ovf / slow_rx ovf) 在**本构建不可读**;
++    //   引用必须带本块。产品位流 0x4C 上这四槽仍是原语义。
++    wire [31:0] biz_w57 = tx_meas_span_max;            // 槽 18 (MEAS): max 重放跨度 @ring_start
++    wire [31:0] biz_w58 = tx_meas_whi_skip;            // 槽 19 (MEAS): 活帧完成而 whi_r 被跳过次数
+     // ---- 追加 C: 慢路径两个适配器的拒写计数 (源 = 模块输出端口, 已在 dp 域) ----------
+     //   ⚠️ 口径: 两个都是"**本拍空间门**没预 AND ⇒ 拒写事件不可见"那一族缺陷的守卫;
+     //      修复后应**恒 0**, 非 0 = 又出现了静默丢失 (与 W35/W56 同族)。
+-    wire [31:0] biz_w59 = stx_stat_fifo_ovf;           // 槽 20: slow_tx_adp u_wf 拒写
+-    wire [31:0] biz_w60 = srx_stat_fifo_ovf;           // 槽 21: slow_rx_adp o_ovf 拒写
++    wire [31:0] biz_w59 = tx_meas_ringovf;             // 槽 20 (MEAS): ring_ovf 上升沿次数
++    wire [31:0] biz_w60 = {16'd0, tx_meas_inflight_max}; // 槽 21 (MEAS): max win_inflight @start_data
+     // ---- P7B-WU (2026-10-07): 槽 22/23 = 快照字 W61/W62 --------------------------
+     //   动机 = `wu` 修复的**行为层**已板级坐实 (两臂 A/B), 但**机理**("板真的发了 wu")
+     //   仍是推断 —— 这两个量此前**不在任何可读通道**: `stat_wu` 的唯一消费者是
+@@ -6757,7 +6772,7 @@ module wrapper_p4 #(
+ 
+     axi_regs #(
+         .MAGIC_V    (32'h50360001),
+-        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
++        .BUILD_ID_V (32'h0000004F),   // 0x4F = 0x4C 产品 + **TXRING-ALIAS 守卫 v2**（ring_hi 跨度钳位两拍流水；WIN_CAP 0xF000 缺陷可复现配置）+ W57..W60 测量仪器。⛔ 非产品（产品仍 0x4C）。   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
+                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
+                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`
+diff --git a/rtl/tcp_tx_frame.v b/rtl/tcp_tx_frame.v
+index 7fc1576b..ed17158e 100644
+--- a/rtl/tcp_tx_frame.v
++++ b/rtl/tcp_tx_frame.v
+@@ -234,7 +234,19 @@ module tcp_tx_frame (
+     //   [31:0]  = RX/接受门现场 (rx_state/recv_first/bank/fifo/tready/门控位/start_id)
+     //   [63:32] = TX 引擎现场 (tx_state/thcnt/ctrl/retx/probe 位)
+     //   ⚠️ 只读功能信号, 不驱动任何功能门; 默认 (TCP_TX_OVL 未定义) 分支恒 0。
+-    output wire [63:0] o_dbg_tx
++    output wire [63:0] o_dbg_tx,
++    // ---- P11 TXRING-ALIAS MEAS (2026-12-01, **测量版专用**, 不得产品化) ----------
++    //   目的: 见证 `ring_hi` 跨度钳位 v2 生效 (OPEN_ITEMS §0-100 / TX_RING_ALIAS §3h)。
++    //   测量版把这些字接到 W57..W60 (原语义 retx_hi/retx_active/两个恒 0 ovf 守卫)。
++    //   ⚠️ 只在 TCP_TX_OVL 支实现; 默认支恒 0 (与 o_dbg_tx 同款, 先例 = P11 E1a-1)。
++    //   ① span_max   = max(ring_delta) @ ring_start = 重放跨度上界 (含下溢? no: !ring_ovf)
++    //   ② whi_skip   = (upd_wr_data && retx_active) 次数 = 活帧完成但 whi_r 被跳过的次数
++    //   ③ ringovf    = ring_eval && ring_ovf 上升沿次数 (会话越顶)
++    //   ④ inflight_max = max(win_inflight) 采样于 start_data (== 门控用注册样本)
++    output wire [31:0] o_meas_span_max,
++    output wire [31:0] o_meas_whi_skip,
++    output wire [31:0] o_meas_ringovf,
++    output wire [15:0] o_meas_inflight_max
+ );
+ 
+     // RTO = RTO_LIM 次连接访问 x 16 tick x 16 连接 = 12.5M 拍 ≈ 100ms @125MHz (tick 版扫描, 见 scan_now)
+@@ -270,12 +282,31 @@ module tcp_tx_frame (
+     //   历史在案值, 现役帽 (0xF000) 下的对应量**本轮未重算** (如实登记, 不猜)。
+     // 门控消费 1 拍注册在飞 (win_open = 32 位回绕差 < 帽, 见下): 帧完成写
+     // snd_nxt 的当拍, 下一 S_IDLE 决策读到的仍是旧值, 可误开 1 拍 (OPEN
+-    // 方向, 每次最多多放 1 帧); 连接切换 (scan/svc/ack 旁路 rb_id) 同效。
+-    // 实际在飞最坏 = (RING_CAP-1) + plen_max 4095 = 53244 < 65536 ring 字节
+-    // (retx_ram 13 位 ring 字 idx = 64KB/conn) — 硬 ring 界仍结构性成立,
+-    // 永不溢出。窗帽与在飞差均 32 位计算, 全 4GB 序列空间回绕正确
+-    // (帽 0xBFFE << 64K, 无 16 位化边角; ⚠️ 现役帽 = 0xF000, 见上面 B8 订正块)。
++    // 方向); 连接切换 (scan/svc/ack 旁路 rb_id) 同效。
++    // ⛔ 2026-12-05 订正 (0x4D-M 板级实测; kimi xr15 M-2): 原写"实际在飞最坏 =
++    //   (RING_CAP-1) + plen_max 4095 = 53244 < 65536 ring 字节 ⇒ 硬 ring 界仍
++    //   结构性成立"**不成立** —— 门是**注册样本**, `rb_id` 被 svc/scan/probe/ack
++    //   借走的拍会采到**别的连接** (空闲槽在飞=0) ⇒ 门被旁路; 实测重放跨度
++    //   max = 65,700 = 65,536 + 164 (恰好越环一圈) ⇒ 重放读到"一圈之后"的数据
++    //   (坏块 ≡ 流 +65,536); 真在飞可逼近对端通告窗 65,535。⇒ **环安全不再由
++    //   门保证, 而由 svc 拍的 `ring_hi` 跨度钳位 (`RING_SAFE`, 见下) 保证**;
++    //   本块旧算术只作历史口径。
++    // 窗帽与在飞差均 32 位计算, 全 4GB 序列空间回绕正确 (帽 0xBFFE << 64K,
++    // 无 16 位化边角; ⚠️ 现役帽 0xF000 / 产品 0x8000, 见上面 B8 订正块)。
+     parameter [15:0]  RING_CAP = 16'hBFFE; // 窗口门控帽 (ring 容量的收紧版, 见上)
++    // ⭐ TXRING-ALIAS 根治 v2 (2026-12-05, 板级实测驱动; 时序友好形):
++    //   重放/在飞的安全跨度上限。0x4D-M 实测 (WIN_CAP=0xF000) max(ring_delta @
++    //   ring_start) = 65,700 = 65,536+164; 窗口门采样在飞 max 仅 61,320 (门被
++    //   `rb_id` 借走旁路, 见上)。修法 = svc 拍把 {whi_r[svc_id], rb_snd_una}
++    //   打一拍, **下一拍**在寄存器之间比较跨度; 超界时第二写
++    //   `ring_hi := snd_una + RING_SAFE` (只重放安全前缀; 前缀被 ACK 后下一次
++    //   会话跨度收窄, 逐次覆盖尾部)。检查挂起拍 (1 拍) 内 ring 动作
++    //   (start/jump/restore/fin_repush) 全部让位。
++    //   语义: ① 跨度安全 ⇒ 原样用 whi_r; ② whi ≤ snd_nxt 但跨度超界 ⇒ 安全前缀;
++    //         ③ whi > snd_nxt (回绕保护) ⇒ ring_hi := snd_nxt (delta 0, 不重放)。
++    //   ⚠️ v1 (0x4E) 把同一比较放在 svc 拍长锥里 ⇒ TIMING_FAIL (WNS −0.241,
++    //      **既存** TCB CE 族被布局位移推负, 非比较器本身) ⇒ 本 v2 改两拍流水。
++    parameter [31:0]  RING_SAFE = 32'd61440; // 65,536 − 4,096 (与环容量差 4KB 余量)
+     // P11 P2-甲: 源 IP / 出口端口位按连接 (CAM) 取。
+     //   0 = 原行为 (cfg_src_ip / o_port=0; 常量折叠 ⇒ 行为等价, 不是"网表逐位相同");
+     //   1 = IP 头源 IP / IP 校验和 / TCP 伪头种子改用 cam_rd_dip, o_port 用 cam_rd_port。
+@@ -554,6 +585,12 @@ module tcp_tx_frame (
+     //      (唯一压低者)}; 新增任何写者都必须证明它不压低 `whi`, 否则静默关闭重放.
+     reg  [31:0] whi_r [0:15];
+     reg  [31:0] ring_hi;      // 本会话环重放上界 (svc 拍锁存 = whi_r[svc_id])
++    // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): 两拍流水 (svc 拍打拍 → 下一拍 reg-to-reg
++    //   比较, 第二写 ring_hi)。操作数在 svc_x 拍锁存; span_pend 期间 ring 动作让位。
++    reg         span_pend;    // svc_x 的下一拍 = 1 (检查挂起)
++    reg  [31:0] span_whi;     // svc 拍锁存的 whi_r[svc_id]
++    reg  [31:0] span_una;     // svc 拍锁存的 rb_snd_una
++    reg         span_inwin;   // svc 拍: whi ∈ [snd_una, snd_nxt] (回绕安全序) ⇒ 钳位候选
+     reg  [3:0]  replay_left;      // ⭐ P7B-RETXFIX 会话重放预算 (svc 装载, ring_start 递减)
+     reg         replay_full;      // ⭐ P7B-RETXFIX r4: 本会话 = RTO 触发 ⇒ 不受预算 (全窗)
+     reg  [3:0]  scan_id;
+@@ -893,6 +930,12 @@ module tcp_tx_frame (
+     wire [63:0] ring_w = ring_fin ? (ring_d_r & rm_mask(ring_rem[2:0])) : ring_d_r;
+     wire [72:0] fdin_ring = {ring_fin, ring_tkeep, ring_w};
+     wire [31:0] ring_delta = ring_hi - rb_snd_nxt;   // ⭐ RETXHI-GHOST: 环上界与 ack 上界分离
++    // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): 跨度超界判定 = **两个寄存器之间**的比较
++    //   (操作数在 svc 拍已锁存; 比较在 svc+1 拍完成)。仅当 whi ∈ [snd_una, snd_nxt]
++    //   时钳位; 其余角保持 HEAD 行为 (whi>snd_nxt ⇒ 第一写取 snd_nxt ⇒ 不重放;
++    //   whi<snd_una ⇒ 第一写取 whi ⇒ ring_ovf ⇒ 不重放)。
++    wire [31:0] span_span    = span_whi - span_una;
++    wire        span_bad_nxt = span_inwin && (span_span > RING_SAFE);
+     // ⭐ RETXHI-GHOST: 环侧越顶 (与 retx_ovf **同型式、不同对象**; retx_ovf 一字不动)
+     wire        ring_ovf   = (rb_snd_nxt != ring_hi) &&
+                              ((rb_snd_nxt - ring_hi) < 32'h8000_0000);
+@@ -903,12 +946,14 @@ module tcp_tx_frame (
+     wire        retx_ovf = (rb_snd_nxt != retx_hi) &&
+                            ((rb_snd_nxt - retx_hi) < 32'h8000_0000);
+     wire        ring_start = ring_eval && (ring_delta != 32'd0) && !ring_ovf &&
+-                             scan_estab && ((replay_left != 4'd0) || replay_full);
++                             scan_estab && ((replay_left != 4'd0) || replay_full) &&
++                             !span_pend;   // ⭐ v2: 检查挂起拍不动作 (ring_hi 尚未定稿)
+     // ⭐ P7B-RETXFIX: 预算耗尽 ⇒ 本拍不起新 ring 帧, 改发收尾跳写 snd_nxt := retx_hi
+     // (下一拍会话走排空支收尾)。跳写必要性见 RETX_SPAN 参数注释 (P4d 死锁)。
+     // ⭐ r4: RTO 全会话 (replay_full) 不受预算 ⇒ 不跳写 (走 delta==0 自然排空)。
+     assign      replay_jump = ring_eval && (ring_delta != 32'd0) && !ring_ovf &&
+-                              scan_estab && (replay_left == 4'd0) && !replay_full;
++                              scan_estab && (replay_left == 4'd0) && !replay_full &&
++                              !span_pend;   // ⭐ v2: 检查挂起拍不动作
+     // ⭐ RETXHI-GHOST: 排空拍恢复写 —— 环内数据已发完而 ack 上界还在更高处
+     //   (漂移区) ⇒ 把 snd_nxt 恢复到 retx_hi。为什么不恢复不行: 随后的控制帧取
+     //   ctrl_seq = rb_snd_nxt (现读 :1300) ⇒ seq 下漂 ⇒ spurious FIN
+@@ -917,7 +962,8 @@ module tcp_tx_frame (
+     assign      ring_restore = ring_eval && !ring_ovf && scan_estab &&
+                                (ring_delta == 32'd0) &&
+                                (rb_snd_nxt != retx_hi) &&
+-                               ((retx_hi - rb_snd_nxt) < 32'h8000_0000);
++                               ((retx_hi - rb_snd_nxt) < 32'h8000_0000) &&
++                               !span_pend;   // ⭐ v2: 检查挂起拍不动作
+     wire        rd_tap = ring_start || (ring_act && (beat_cnt < nbeats));
+     wire [15:0] r_tap_seq = ring_start ? rb_snd_nxt[15:0] : ring_seq[15:0];
+     wire [11:0] plen_preset = (ring_delta >= 32'd1460) ? 12'd1460 : ring_delta[11:0];
+@@ -1136,7 +1182,8 @@ module tcp_tx_frame (
+                            !ackq_full && (rb_state == 4'd1);
+     wire        fin_repush = ring_eval && !ring_start && fin_retx_pend[retx_id_r] &&
+                              !ackq_full && (rb_state == 4'd1) &&
+-                             (rb_snd_una == fin_seq_r[retx_id_r]);
++                             (rb_snd_una == fin_seq_r[retx_id_r]) &&
++                             !span_pend;   // ⭐ v2: 检查挂起拍不动作 (不提前推 FIN)
+     wire        ack_req_ok = ack_req && !ackq_full;
+     wire        fin_repush_ok = fin_repush && !ack_req_ok && !ackq_full;
+     wire        wu_push    = wu_req && !ackq_full && !ack_req_ok && !fin_push &&
+@@ -1203,6 +1250,7 @@ module tcp_tx_frame (
+             stat_drop_len <= 0; stat_fin <= 0; stat_rst <= 0;
+             retx_active <= 0; retx_id_r <= 0; retx_hi <= 0; scan_id <= 0;
+             ring_hi <= 32'd0;    // ⭐ RETXHI-GHOST
++            span_pend <= 1'b0; span_whi <= 32'd0; span_una <= 32'd0; span_inwin <= 1'b0;   // ⭐ v2
+             replay_left <= 4'd0;
+             replay_full <= 1'b0;
+             rto_pend <= 16'h0; ring_seq <= 0; ring_rem <= 0; tap_seq <= 0;
+@@ -1343,6 +1391,13 @@ module tcp_tx_frame (
+                     //   窗口) 不再产生 "巨大 delta ⇒ 伪重放" (E3-6).
+                     ring_hi <= ((rb_snd_nxt - whi_r[svc_id]) < 32'h8000_0000) ?
+                                whi_r[svc_id] : rb_snd_nxt;
++                    // ⭐ TXRING-ALIAS 守卫 v2: 只打拍操作数 (svc 拍不做长比较);
++                    //   下一拍在寄存器间比较 span_bad_nxt, 超界时第二写 ring_hi。
++                    span_pend  <= 1'b1;
++                    span_whi   <= whi_r[svc_id];
++                    span_una   <= rb_snd_una;
++                    span_inwin <= ((rb_snd_nxt - whi_r[svc_id]) < 32'h8000_0000) &&
++                                  ((whi_r[svc_id] - rb_snd_una) < 32'h8000_0000);
+                     if (fin_sent_r[svc_id]) fin_retx_pend[svc_id] <= 1'b1;
+                     retx_id_r <= svc_id;
+                     replay_left <= RETX_SPAN;   // ⭐ P7B-RETXFIX: 本会话重放预算装载
+@@ -1353,7 +1408,9 @@ module tcp_tx_frame (
+                     if (svc_rewind) stat_retx <= stat_retx + 32'd1;
+                 end
+                 // ---- ring 帧启动 / 排空拍 ----
+-                if (ring_eval) begin
++                // ⭐ v2: span_pend 拍整块让位 (ring_hi 尚未定稿) —— 不启动、不排空、
++                //   不提前结束会话; ring_eval 仍保持 1 ⇒ start_data/scan 等仍被挡。
++                if (ring_eval && !span_pend) begin
+                     if (ring_start) begin
+                         f_conn[rx_bank]   <= retx_id_r;
+                         f_seq[rx_bank]    <= rb_snd_nxt;
+@@ -1718,6 +1775,17 @@ module tcp_tx_frame (
+                 end
+             end
+             endcase
++
++            // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): svc 拍之后一拍 —— 寄存器间比较 +
++            //   ring_hi 第二写 (clamp)。放在 case 之后、与第一写同 always ⇒ 单驱动;
++            //   `!svc_x`: 若本拍又起新会话 (只可能发生在 retx_deny 路径 ⇒ 旧会话未建),
++            //   则让新的第一写胜出、跳过旧会话的钳位。
++            if (span_pend) begin
++                if (!svc_x) begin
++                    span_pend <= 1'b0;
++                    if (span_bad_nxt) ring_hi <= span_una + RING_SAFE;
++                end
++            end
+         end
+     end
+ 
+@@ -1884,6 +1952,41 @@ module tcp_tx_frame (
+         rx_state              // [1:0]
+     };
+     assign o_dbg_tx = {32'd0, dbg_word};
++
++    // ---- P11 TXRING-ALIAS MEAS (2026-12-01): 纯观测仪器 (测量版; 见端口注) ----
++    //   ⚠️ 全部写者是"事件" (ring_start / 帧完成 / ring_ovf 沿 / start_data)，不驱动
++    //      任何功能门; 为了不把新的长锥挂到 rb_* / ring_delta 上, 事件与操作数先
++    //      各打一拍 (m_*_ev / m_*_lat), 比较发生在**两个寄存器之间**。
++    //   ⚠️ v2 起 ring_start 已被 `!span_pend` 门住 ⇒ span_max 只记**定稿后**的跨度
++    //      (悬起拍的不定稿 delta 不会污染判据 (a))。
++    reg  [31:0] meas_span_max, meas_whi_skip, meas_ringovf;
++    reg  [15:0] meas_inflight_max;
++    reg         m_span_ev, m_ovf_ev, m_ovf_ev_d, m_inf_ev;
++    reg  [31:0] m_span_lat;
++    reg  [15:0] m_inf_lat;
++    always @(posedge clk or negedge rst_n) begin
++        if (!rst_n) begin
++            meas_span_max <= 32'd0; meas_whi_skip <= 32'd0;
++            meas_ringovf  <= 32'd0; meas_inflight_max <= 16'd0;
++            m_span_ev <= 1'b0; m_ovf_ev <= 1'b0; m_ovf_ev_d <= 1'b0; m_inf_ev <= 1'b0;
++            m_span_lat <= 32'd0; m_inf_lat <= 16'd0;
++        end else begin
++            m_span_ev   <= ring_start;
++            m_span_lat  <= ring_delta;
++            if (m_span_ev && (m_span_lat > meas_span_max)) meas_span_max <= m_span_lat;
++            if (upd_wr_data && retx_active) meas_whi_skip <= meas_whi_skip + 32'd1;
++            m_ovf_ev    <= ring_eval && ring_ovf;
++            m_ovf_ev_d  <= m_ovf_ev;
++            if (m_ovf_ev && !m_ovf_ev_d) meas_ringovf <= meas_ringovf + 32'd1;
++            m_inf_ev    <= start_data;
++            m_inf_lat   <= win_inflight;
++            if (m_inf_ev && (m_inf_lat > meas_inflight_max)) meas_inflight_max <= m_inf_lat;
++        end
++    end
++    assign o_meas_span_max      = meas_span_max;
++    assign o_meas_whi_skip      = meas_whi_skip;
++    assign o_meas_ringovf       = meas_ringovf;
++    assign o_meas_inflight_max  = meas_inflight_max;
+ `else
+     localparam [2:0] S_IDLE = 3'd0, S_RECV = 3'd1, S_WAIT = 3'd2, S_HDR = 3'd3,
+                      S_PAY  = 3'd4, S_TAIL = 3'd5, S_DONE = 3'd6, S_RING = 3'd7;
+@@ -1928,6 +2031,11 @@ module tcp_tx_frame (
+     //   ⚠️ 写者纪律同 OVL 支 (whi 不得被压低, 否则静默关闭重放)。
+     reg  [31:0] whi_r [0:15];
+     reg  [31:0] ring_hi;      // 本会话环重放上界 (svc 拍锁存 = whi_r[svc_id])
++    // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): 与 OVL 支同款 (两拍流水; 见模块参数注)
++    reg         span_pend;    // svc 的下一拍 = 1 (检查挂起)
++    reg  [31:0] span_whi;     // svc 拍锁存的 whi_r[svc_id]
++    reg  [31:0] span_una;     // svc 拍锁存的 rb_snd_una
++    reg         span_inwin;   // svc 拍: whi ∈ [snd_una, snd_nxt] (回绕安全序) ⇒ 钳位候选
+     reg  [3:0]  scan_id;                  // RTO 扫描指针 0..15 (每空闲拍 +1)
+     reg  [20:0] rto_timer [0:15];         // 每连接 RTO 计时 (以该连接扫描次数计)
+     reg  [15:0] rto_pend;                 // 每连接 RTO 未决 (等 svc 回卷)
+@@ -2014,6 +2122,9 @@ module tcp_tx_frame (
+     wire        scan_estab = 1'b1;
+ `endif
+     wire [31:0] ring_delta = ring_hi - rb_snd_nxt;   // rb_* 已 mux 到 retx_id_r
++    // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): 与 OVL 支同款 (语义唯一权威在模块参数注)。
++    wire [31:0] span_span    = span_whi - span_una;
++    wire        span_bad_nxt = span_inwin && (span_span > RING_SAFE);
+     // ⭐ RETXHI-GHOST: 环侧越顶 (与 retx_ovf **同型式、不同对象**; retx_ovf 一字不动)
+     wire        ring_ovf   = (rb_snd_nxt != ring_hi) &&
+                              ((rb_snd_nxt - ring_hi) < 32'h8000_0000);
+@@ -2026,13 +2137,14 @@ module tcp_tx_frame (
+     wire        retx_ovf = (rb_snd_nxt != retx_hi) &&
+                            ((rb_snd_nxt - retx_hi) < 32'h8000_0000);
+     wire        ring_start = ring_eval && (ring_delta != 32'd0) && !ring_ovf &&
+-                             scan_estab;
++                             scan_estab && !span_pend;   // ⭐ v2: 检查挂起拍不动作
+     // ⭐ RETXHI-GHOST: 排空拍恢复写 (本支无 replay_jump 预算退避 ⇒ 这是**新写源**;
+     //   本支的排空只靠 ring_delta==0 触发 ⇒ **必须补 !ring_ovf** 以免越顶拍误触发).
+     wire        ring_restore = ring_eval && !ring_ovf && scan_estab &&
+                                (ring_delta == 32'd0) &&
+                                (rb_snd_nxt != retx_hi) &&
+-                               ((retx_hi - rb_snd_nxt) < 32'h8000_0000);
++                               ((retx_hi - rb_snd_nxt) < 32'h8000_0000) &&
++                               !span_pend;   // ⭐ v2: 检查挂起拍不动作
+     // SEV2-2 (P6 重做): 扫描由自由运行 tick 驱动 (每 16 拍 1 次), 不再依赖
+     // s_axis_tvalid。旧实现 (tvalid -> scan_now -> rb_id -> TCB 读 -> wnd 比较
+     // -> accept -> retx 写口) 构成 19 级前向链, 板级 WNS -1.6ns; 且旧版门关+
+@@ -2426,7 +2538,8 @@ module tcp_tx_frame (
+     //     (扫描一轮 256 拍, 快 RTO 配置下可能来不及)。
+     wire        fin_repush = ring_eval && !ring_start && fin_retx_pend[retx_id_r] &&
+                              !ackq_full && (rb_state == 4'd1) &&
+-                             (rb_snd_una == fin_seq_r[retx_id_r]);
++                             (rb_snd_una == fin_seq_r[retx_id_r]) &&
++                             !span_pend;   // ⭐ v2: 检查挂起拍不动作 (不提前推 FIN)
+     wire        ack_req_ok = ack_req && !ackq_full;
+     // ---- P5c-T1 G1 主修: FIN 重推"**确实入队**"的等价条件 ----
+     // 排空拍上 ackq_din mux 的更高优先源只剩 ack_req_ok (排空拍要求 !ack_pend_r,
+@@ -2491,6 +2604,7 @@ module tcp_tx_frame (
+             stat_drop_len <= 0; stat_fin <= 0; stat_rst <= 0;
+             retx_active <= 0; retx_id_r <= 0; retx_hi <= 0; scan_id <= 0;
+             ring_hi <= 32'd0;    // ⭐ RETXHI-GHOST
++            span_pend <= 1'b0; span_whi <= 32'd0; span_una <= 32'd0; span_inwin <= 1'b0;   // ⭐ v2
+             rto_pend <= 16'h0; ring_seq <= 0; ring_rem <= 0; tap_seq <= 0;
+             nbeats <= 8'd0; beat_cnt <= 8'd0; ring_d_r <= 64'h0;
+             svc_id_r <= 0; tick_cnt <= 0; rto_pend_any <= 0; ack_pend_r <= 0;
+@@ -2602,6 +2716,12 @@ module tcp_tx_frame (
+                         // ⭐ RETXHI-GHOST (v2/B-8): 与 OVL 支同款钳位 (wrap-safe)
+                         ring_hi <= ((rb_snd_nxt - whi_r[svc_id]) < 32'h8000_0000) ?
+                                    whi_r[svc_id] : rb_snd_nxt;
++                        // ⭐ TXRING-ALIAS 守卫 v2: 与 OVL 支同款 (只打拍操作数)
++                        span_pend  <= 1'b1;
++                        span_whi   <= whi_r[svc_id];
++                        span_una   <= rb_snd_una;
++                        span_inwin <= ((rb_snd_nxt - whi_r[svc_id]) < 32'h8000_0000) &&
++                                      ((whi_r[svc_id] - rb_snd_una) < 32'h8000_0000);
+                         if (fin_sent_r[svc_id]) fin_retx_pend[svc_id] <= 1'b1;
+                         retx_id_r <= svc_id;
+                         // P5c-T1 G9 修复① (见 retx_begin 声明注释): blocked 且 FIN
+@@ -2614,7 +2734,8 @@ module tcp_tx_frame (
+                     end
+                     // ring 帧启动拍: 帧首锁存同活帧 (rb/cam_rd 已 mux 到
+                     // retx_id_r); ring_seq 预推进 8 = 下拍(S_RING 首拍)预读地址
+-                    if (ring_eval) begin
++                    // ⭐ v2: span_pend 拍整块让位 (ring_hi 尚未定稿; 不启动/不排空)。
++                    if (ring_eval && !span_pend) begin
+                         if (ring_start) begin
+                             cur_id <= retx_id_r;
+                             is_data_r <= 1'b1;
+@@ -2930,6 +3051,16 @@ module tcp_tx_frame (
+                     end
+                 end
+             endcase
++
++            // ⭐ TXRING-ALIAS 守卫 v2 (2026-12-05): 与 OVL 支同款 —— svc 之后一拍在
++            //   寄存器间比较; 超界时 ring_hi 第二写 (clamp)。`!svc`: 本拍又起新会话
++            //   (只可能在 retx_deny 路径) ⇒ 让新的第一写胜出。
++            if (span_pend) begin
++                if (!svc) begin
++                    span_pend <= 1'b0;
++                    if (span_bad_nxt) ring_hi <= span_una + RING_SAFE;
++                end
++            end
+         end
+     end
+ 
+@@ -2947,6 +3078,11 @@ module tcp_tx_frame (
+     assign e1a_max_total = 32'd0;
+     // P11 DIAG 0x3D: serial branch has no instrumentation (board uses TCP_TX_OVL).
+     assign o_dbg_tx      = 64'd0;
++    // P11 TXRING-ALIAS MEAS: serial branch has no instrumentation (board uses TCP_TX_OVL).
++    assign o_meas_span_max     = 32'd0;
++    assign o_meas_whi_skip     = 32'd0;
++    assign o_meas_ringovf      = 32'd0;
++    assign o_meas_inflight_max = 16'd0;
+ `endif
+ 
+ endmodule

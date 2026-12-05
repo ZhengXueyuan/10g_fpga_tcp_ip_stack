@@ -345,3 +345,100 @@
   原始件：`build_meas_0x4D/`（PASS, WNS +0.014, sha `b760a7dd…14b643`）·
   `build_fail_0x4E_rootfix/` · `bits/SHA256_0x4D.txt` · `meas_0x4D_board.sh` ·
   peer `meas0x4D_20261201_052304/`（soak.log + r_1..12.txt）。
+
+## 3i. 2026-12-05：守卫 v2（两拍流水）实现 + **预注册解读**（先写后跑）
+
+- **构建 0x4F**（`run_build_0x4F_guardv2.bat`；env 同 0x4E：c4 / APP8 / OCC=1 / CDC=1 /
+  `p11fix_fin_r1_r3b2` / impl `Performance_Auto_1` / synth `Flow_PerfOptimized_high` /
+  `P11_DIAG_TX=1`；`P11_DIAG_SLOT` 未定义 ⇒ W57..W60 = 测量仪器）。
+  - 配置 = 0x4C 产品 RTL + **守卫 v2** + **WIN_CAP_5 恢复 0xF000**（缺陷可复现档）+
+    W57..W60 仪器；BID **0x4F**。⛔ 非产品（产品仍 0x4C）。
+- **v2 实现**（两分支同款；`rtl/tcp_tx_frame.v`）：
+  1. svc 拍（`svc_x`/`svc`）只打拍操作数：`span_whi <= whi_r[svc_id]`、`span_una <= rb_snd_una`、
+     `span_inwin <= (whi ≤ snd_nxt 且 whi ≥ snd_una，均回绕安全序)`、`span_pend <= 1`；
+     `ring_hi` 第一写保持 HEAD 原式（whi ≤ snd_nxt ? whi : snd_nxt）。
+  2. **下一拍**（`span_pend=1`）在寄存器之间比较：`span_bad_nxt = span_inwin &&
+     (span_whi − span_una > RING_SAFE)`；真 ⇒ 第二写 `ring_hi <= span_una + RING_SAFE`。
+     同拍 `span_pend` 清 0（若同拍又起新会话 = 仅 retx_deny 路径 ⇒ 让新的第一写胜出）。
+  3. `span_pend` 拍整块让位：`ring_start`/`replay_jump`/`ring_restore`/`fin_repush` 全部
+     `&& !span_pend`，`if (ring_eval && !span_pend)` 包住 FSM 的 ring 启动/排空块 ——
+     **ring_eval 本身保持 1**（start_data/scan 等仍被挡，不打开新数据帧的口子）。
+  4. 仪器保持 0x4D-M 语义；`ring_start` 已被 `!span_pend` 门住 ⇒ `span_max` 只记录
+     **定稿后**的跨度（悬起拍的不定稿 delta 不会污染判据 (a)）。
+- **预注册判据（沿用 §3h；先写后跑）**：(a) `W57 ≤ 61,440`；(b) 标准 soak `mism=0`；
+  (c) 12 次压力跑 `hits=0`；(d) soak agg ≥ 8.5 Gbps。负对照 = 0x4D-M（span 65,700 / soak
+  mism=1,961）。
+- ⛔ **预注册解读（本轮新写的关键分析，板测前登记录）**：**环上界钳位只限制重放的"尾"，
+  不能恢复"头"**。若真在飞 `W = whi − snd_una > 65,536`，则环里 seq 地址 `snd_una[15:0]`
+  的最新写者 = `snd_una + 65,536`（§2 已证坏块 ≡ 流 +65,536）⇒ 重放首段的前 `W − 65,536`
+  字节**在 svc 之前就已被覆盖**，与 `ring_hi` 取多大无关。因此：
+  - (a) 应 **PASS**（钳位生效时 `ring_delta == RING_SAFE` 逐位可读）；
+  - (b) 若本轮仍出现 `W > 65,536` 的会话 ⇒ **按本分析应仍失配**（首段前缀坏）；
+    ⇒ 依 §3h 决策树 = **R1 不足**，下一刀 = **发送侧跨度门**（见下），不是再调 RING_SAFE。
+  - 若 (b) 反而 PASS ⇒ 说明实际触发路径与上述模型不符（本轮分析被证伪），按结果重新归因。
+- ⛔ **R4 的口径订正（本轮分析）**：§3g 的 R4 用 **W60 = gate 采样在飞** < 65,536 判"在飞
+  未越界"——**那是门自己的样本（注册值、可能属于别的连接），不是真在飞**。**W57 = 65,700
+  > 65,536 本身就是真在飞越过环容量的证据**（`whi == snd_nxt` 于正常发送；svc 后 rewind
+  至 `snd_una` ⇒ `ring_delta = W`）。⇒ R4 的"不成立"是**仪器口径产物**，不是事实。
+- **下一刀候选（R2′，发送侧跨度门）**：在帧启动拍（`start_data`）用**当拍** `rb_*`
+  （该拍 `rb_id == start_id` 由 `!ack_pend_r/!svc/!ring_eval/!scan_now` 结构性保证）判
+  `(rb_snd_nxt − rb_snd_una) + PLEN_MAX ≤ RING_SAFE`，不满足则不启动（tready 同门，坑 10）。
+  **时序风险**：这正是 P6 曾用"注册 win_open"切断的 `rb_* → 比较 → tready → retx_ram WEA/ADDR`
+  族；直接加会把算术放回该锥。**首选结构 = 在 `tcb.v` 里维护每连接注册位
+  `wopen_r[conn]`**（在 snd_nxt/snd_una/snd_wnd 写事件处按该连接的**新值**重算，含跨度帽
+  `min(snd_wnd, WIN_CAP, RING_SAFE−PLEN_MAX+1)`），读口按 `rb_id` 只做 **1 位 mux** ⇒
+  门不再依赖"上一拍 rb_id 采样"（这才是旁路的根因：scan_now/ack_pend 拍 `rb_id ≠ start_id`）。
+  设计需单独审查（改 tcb 影响两口/TB 镜像）。
+
+## 3j. 2026-12-05 14:2x：0x4F（守卫 v2）构建 = **TIMING_FAIL** ⇒ R1 钳位路线关闭
+
+- **0x4F 构建**（v2 两拍流水 + W57..W60 仪器 + cap 0xF000）：`write_bitstream Complete` 但
+  时序门 **FAIL**：**WNS −0.669 / TNS −1958.339 / setup 失败端点 7,239 / 410,109**；
+  WHS +0.010 / hold 0 / PW 0；布线 217,210/217,210 全通、0 错；router 跑满 6 轮全局迭代
+  （elapsed ~70 min 才进 timing-driven 阶段）。位流被门隔离（`.TIMING_FAIL`，**未烧**；
+  ⚠️ 该隔离件随后被一次**误触发的重复构建**（同一 bat 的第二个调用）的 `create_project -force`
+  清掉，盘上已无副本 —— 反正禁烧）。
+- **最差族 = `u_tcp_tx2/u_ackq/wptr_reg[5] → u_tcb2/{snd_nxt,rcv_nxt,snd_wnd}_r_reg[*]/{CE,D}`**
+  —— 与 0x4E 同一**既存脆弱族**（0x30/0x4E 是 stack1）。v2 把比较器改成 reg-to-reg
+  **并没有救回该族**；本构建比 v1（0x4E −0.241/3,541）**更差**（−0.669/7,239）。
+- ⇒ **按预注册停**（不重跑同输入、不加臂）。结合 §3i 的功能分析
+  （环上界钳位不能恢复已被覆盖的前缀）：**R1 路线（ring_hi 钳位）关闭** —— 既不足够、
+  又两次撞既存时序族。
+- 归档：`build_fail_0x4F_guardv2/`（TIMING_VERDICT.txt + 全部报告 + 完整 stdout；
+  routed dcp 在 `_proj_10g/notes/p7b_build_archive/20261205_141744/`）。
+  RTL 改动存档 = `RTL_TXRING_GUARDV2_20261205.patch`（sha256 `1cc00a9f…5bc8`，396 行）。
+- **树已恢复产品 0x4C**（`WIN_CAP_5=0x8000` / `BID=0x4C` / 无仪器/无守卫），板未动。
+
+## 3k. 2026-12-05：下一刀 **R2′（发送侧环跨度门）** 设计与预注册（先写后跑）
+
+- **根因闭环**：数据损坏的必要条件 = **真在飞越过环容量**（`snd_nxt − snd_una > 65,536`
+  ⇒ `snd_una` 的环地址已被 `snd_una+65,536` 覆盖）。W57 = 65,700 直接证明它发生过。
+  ⇒ 唯一结构性修复 = **在发送侧保证 `snd_nxt − snd_una` 永远不逼近环容量**（不是重放侧钳位）。
+- **实现（不改 `tcb` 的阵列写逻辑；只加 16 FF + 一个写事件比较）**：
+  1. `rtl/tcb.v`：新参数 `SPAN_K = 59,940`（= RING_SAFE 61,440 − PLEN_MAX 1,500）；
+     新输出 `rb_span_ok`；`reg [N-1:0] span_ok_r`（复位 0）。在既有更新 always 的
+     `sel=1 (snd_nxt)` / `sel=2 (snd_una)` 两支里更新：
+     `sel1: span_ok_r[id] <= (upd_val <= snd_una_r[id] + SPAN_K)`；
+     `sel2: span_ok_r[id] <= (snd_nxt_r[id] <= upd_val + SPAN_K)`。
+     读口 `assign rb_span_ok = span_ok_r[rb_id]` = **1 位 mux、零算术**。
+     ⇒ **无采样陈旧性**：位永远属于 `rb_id` 那条连接（修掉 `win_id=rb_id` 被 scan/ack/svc
+     借走造成的旁路）；且只在两个谓词操作数写入时更新（无扫描盲窗）。
+  2. `rtl/tcp_tx_frame.v`：新参数 `SPAN_GUARD_EN`（**默认 0** ⇒ 默认构建/各 TB 行为逐字不变）、
+     新输入 `span_ok`；两分支 `wire wnd_open = SPAN_GUARD_EN ? (win_open && span_ok) : win_open;`
+     （`start_data` / `s_axis_tready` / `ds_guard` 同门继承 —— 坑 10 不破）。
+  3. `board/wrapper_p4.v`：`u_tcb/.rb_span_ok→tcb_span_ok`、`u_tcb2→tcb2_span_ok`；
+     `u_tcp_tx`/`u_tcp_tx2` 接 `.SPAN_GUARD_EN(1'b1)` + `.span_ok(...)`；
+     验证配置 **cap 0xF000** + W57..W60 仪器（同 0x4D-M 语义）；BID **0x50**。⛔ 非产品。
+- **不变式（证明）**：门只在新帧启动拍检查**该连接**的 `span_ok_r`，即最近一次
+  `snd_nxt/snd_una` 写事件后的 `snd_nxt ≤ snd_una + SPAN_K`。帧启动后该帧最多写
+  `PLEN_MAX(+8 abort)` 字节 ⇒ 环写指针上界 `H ≤ snd_nxt + 1508 ≤ snd_una + 61,448`
+  `< snd_una + 65,536`（余 4,088 B）⇒ **任何未 ACK 字节都不会被环写覆盖**。
+  `snd_nxt` 只在帧完成（RX_FIN）时推进、且同事件更新 `span_ok_r` ⇒ 无窗口外增长。
+- **预注册判据（先写后跑）**：
+  (a) **标准 soak（8×12 GiB，cap 0xF000）`mism=0`** —— 负对照 = 0x4D-M 同构型 `mism=1961`；
+  (b) `bad_dump` 12 跑（16 MiB 上行、rcvbuf 1 MB）**`hits=0`**；
+  (c) soak `agg ≥ 8.5 Gbps`、8/8 连接完成（门不得造成停滞/吞吐塌陷）；
+  (d) 仪器 `W57 (span_max) ≤ 61,440`（真在在飞上界；负对照 0x4D-M = 65,700）。
+  - 若构建 TIMING_FAIL ⇒ 单变量臂：① `Performance_Explore`（0x31 曾成功）；
+    ② 去仪器（若怀疑仪器参与）；③ 扫描器变体（tcb 新读口 + 16 拍轮扫，避开写口）。
+  - 若 (a)(b)(c) 过而 (d) 不过 ⇒ 仪器语义与门不同源，先复查仪器再下结论。

@@ -1,0 +1,22 @@
+0x4F guard-v2 experiment (pipelined ring_hi span clamp RING_SAFE=61440 + W57..W60 instruments + WIN_CAP 0xF000):
+P7B_VERDICT = TIMING_FAIL (bit written by write_bitstream then quarantined *.TIMING_FAIL; NOT burned)
+Design Timing Summary (wrapper_p4_timing_summary_routed.rpt):
+  WNS = -0.669 ns   TNS = -1958.339 ns   setup failing endpoints = 7,239 / 410,109
+  WHS = +0.010 ns   THS = 0.000          hold failing = 0
+  WPWS = 0.000      TPWS = 0.000         pw failing = 0
+  Route: 217,210 / 217,210 routable nets fully routed, 0 routing errors
+  (router ran 6 global iterations; elapsed ~70 min before timing-driven phase)
+Worst family (top violations): u_tcp_tx2/u_ackq/wptr_reg[5]/C -> u_tcb2/snd_nxt_r_reg[*]/CE
+  and u_tcb2/{rcv_nxt,snd_wnd}_r_reg[*] (stack2 TCB write-port family; DP group g_hw.clk_out0)
+  = the SAME pre-existing fragile TCB write-port family as 0x30 (-0.418) and 0x4E (-0.241,
+  stack1). v2's pipelined compare did NOT keep this family positive; the build is WORSE
+  than v1 (-0.669 vs -0.241) despite the compare being reg-to-reg.
+Pre-registered decision: STOP (no retry of the same input). Also note the functional
+analysis (TX_RING_ALIAS_20261130.md §3i): ring_hi END clamp cannot restore the ring
+prefix that was already overwritten when true in-flight > 65,536 => R1 is insufficient
+for data integrity. Conclusion: drop the ring_hi clamp; next candidate = sender-side
+span gate (R2', per-connection registered in tcb).
+Source evidence: _proj_10g/notes/p7b_build_archive/20261205_141744/ (includes the routed dcp).
+Run env: P11_CFG=c4 P11_APP8=1 P11_APP8_OCC=1 P11_APP8_CDC=1 P11_HLS_VARIANT=p11fix_fin_r1_r3b2
+  P11_IMPL_STRATEGY=Performance_Auto_1 P11_SYNTH_STRATEGY=Flow_PerfOptimized_high
+  P11_INIT_LIVE=1 P11_DIAG_TX=1 (P11_DIAG_SLOT undefined)

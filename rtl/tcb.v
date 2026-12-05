@@ -16,7 +16,13 @@ module tcb #(
     //   `wrapper_p4.v:1971`) 与 `tcp_tx_frame` (`.RING_CAP(WIN_CAP_5)`, `wrapper_p4.v:2135`)
     //   ⇒ **三处同值由构造保证, 不会分叉**。下面 `WIN_CAP` 的**参数默认值 `0xBFFE` 只是
     //   给不传参例化 (各单元 TB) 用的历史默认值**, 不是板上现役值 (改它 = 改行为)。
-    parameter [15:0] WIN_CAP = 16'hBFFE
+    parameter [15:0] WIN_CAP = 16'hBFFE,
+    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 环安全跨度阈值 K。
+    //   span_ok[c] ⇔ (snd_nxt − snd_una) + PLEN_MAX ≤ RING_SAFE
+    //              ⇔ snd_nxt ≤ snd_una + K,  K = RING_SAFE(61,440) − PLEN_MAX(1,500) = 59,940。
+    //   环 = 64 KiB/连接 (retx_ram, seq[15:0] 寻址) ⇒ 只要写指针 H ≤ snd_una + 61,448
+    //   (< 65,536), 未 ACK 字节就不可能被环写覆盖。默认值只服务不传参例化 (TB)。
+    parameter [31:0] SPAN_K = 32'd59940
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -37,6 +43,9 @@ module tcb #(
     output wire [15:0] rb_rcv_wnd,
     output wire [15:0] rb_snd_wnd,
     output wire [3:0]  rb_state,
+    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 每连接环安全跨度位 (见 span_ok_r 注释)。
+    //   1 位多路选择 (无算术) ⇒ 帧启动门不再依赖"上一拍 rb_id 的采样"。
+    output wire        rb_span_ok,
     // 窗口读口 (P4b-7-P6 时序: 注册输出, tcp_tx_frame 门控专用 — 门控决策
     // 只消费寄存器, 切断 rb_id -> TCB mux -> 减法/比较 -> tready -> retx_ram
     // 写口的最差前向链; ra/rb 组合读口及语义全部不动)
@@ -86,6 +95,12 @@ module tcb #(
     reg [15:0] snd_wnd_r [0:N-1];
     reg [3:0]  state_r  [0:N-1];
     reg [3:0]  wscale_r [0:N-1];
+    // ⭐ TXRING-ALIAS R2′ (2026-12-05): 每连接 "snd_nxt ≤ snd_una + SPAN_K" 注册位。
+    //   只在两个谓词操作数被写 (sel1=snd_nxt / sel2=snd_una) 时更新 ⇒ 无扫描盲窗、
+    //   无 rb_id 采样陈旧性; 值永远属于它自己的连接。
+    //   ⚠️ 复位 = 0 (暂缓) ⇒ 新连接在 cfg 写口写入 snd_nxt/snd_una 后自动放开
+    //   (slow_cfg_adp 的 TCB 字段序列包含 sel1/sel2)。
+    reg [N-1:0] span_ok_r;
 
     integer i;
     always @(posedge clk or negedge rst_n) begin
@@ -95,11 +110,19 @@ module tcb #(
                 rcv_wnd_r[i] <= 0; snd_wnd_r[i] <= 0; state_r[i] <= 0;
                 wscale_r[i] <= 0;
             end
+            span_ok_r <= {N{1'b0}};   // ⭐ R2′: 复位 = 暂缓 (等 cfg 写入两个 seq 字段)
         end else if (upd_wr) begin
             case (upd_sel)
                 3'd0: rcv_nxt_r[upd_id] <= upd_val;
-                3'd1: snd_nxt_r[upd_id] <= upd_val;
-                3'd2: snd_una_r[upd_id] <= upd_val;
+                3'd1: begin
+                    snd_nxt_r[upd_id] <= upd_val;
+                    // ⭐ R2′: 环安全跨度 (见 span_ok_r 注释; 回绕正确: 32 位模加/比较)
+                    span_ok_r[upd_id] <= (upd_val <= (snd_una_r[upd_id] + SPAN_K));
+                end
+                3'd2: begin
+                    snd_una_r[upd_id] <= upd_val;
+                    span_ok_r[upd_id] <= (snd_nxt_r[upd_id] <= (upd_val + SPAN_K));
+                end
                 3'd3: rcv_wnd_r[upd_id] <= upd_val[15:0];
                 3'd4: snd_wnd_r[upd_id] <= upd_val[15:0];
                 3'd5: state_r[upd_id]   <= upd_val[3:0];
@@ -122,6 +145,7 @@ module tcb #(
     assign rb_rcv_wnd = rcv_wnd_r[rb_id];
     assign rb_snd_wnd = snd_wnd_r[rb_id];
     assign rb_state   = state_r[rb_id];
+    assign rb_span_ok = span_ok_r[rb_id];   // ⭐ R2′: 1 位 mux (无算术)
 
     // ---- P5 组合读口 C (app_ctrl 轮扫) ----
     assign rc_rcv_nxt = rcv_nxt_r[rc_id];
