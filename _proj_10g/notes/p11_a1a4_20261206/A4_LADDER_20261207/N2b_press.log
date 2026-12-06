@@ -1,0 +1,6 @@
+MULTI_BEGIN conns=2 host=192.168.100.2 port=8080 maxbytes=12884901888 seconds=120
+MULTI_LIMITS conns=2 maxbytes=12884901888 rcvbuf=1048576 poll_ms=1000 stall_n=2 check=lane8 send_conns=0 send_bytes=0 send_pattern=xorshift
+PIN_RULE=none UNPINNED=1 ALLOWED_MASK=0xff
+MULTI_CONN id=0 status=0 err=0 got=12884907680 want=12884901888 mism=0 first=-1 wall=27.800 Mbps=3707.9 lport=54900 sent=0 unsent=0
+MULTI_CONN id=1 status=0 err=0 got=12884922280 want=12884901888 mism=0 first=-1 wall=17.659 Mbps=5837.1 lport=54908 sent=0 unsent=0
+MULTI_SUM conns=2 ok=0 eof_short=0 stall=0 err=2 bytes=25769829960 mism=0 wall=27.800 agg_Mbps=7415.7 check=lane8 sent=0 unsent=0

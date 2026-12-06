@@ -1,0 +1,94 @@
+--- leftover precheck (must be empty) ---
+LEFTOVER_CLEAN
+### K0M_BEGIN tag=P2_N2 nsinks=1 stagger=0 rcvbuf=2920 conns=1 secs=60 maxbytes=50000000 ring=16MBx1 sink_extra='--poll-ms 1000 --stall-n 3' sink_bin=/tmp/p7b_biz/p7b_tcp_sink 1796582973.011885482
+### SNAP_MD5 3ea51a9b4fea7c581b66e3576455d186
+### SINK_PATH /tmp/p7b_biz/p7b_tcp_sink
+### SINK_MD5 32acac9655722c346b3b537100afbb0d
+### SINK_SIZE 185856
+### SNAP_ARGS NW=98 EXPECT_BID=0x0000005C KW='52 73' KW2='52 73' RUN_TIMEOUT=120
+### SS_SAMPLER cmd="ss -tinH state established (dport = :8080)" every 1s -> /tmp/basin_P2_N2_ss.log
+--- board identity gate (before run) ---
+ID_MAGIC 0x50360001   (want 0x50360001)
+ID_BID   0x0000005c   (want 0x0000005C = 本构建的 BUILD_ID)
+ID_MARKER 0xdeadbeef  (want 0xdeadbeef)
+ID_UNIMPL 0xffffffff  (want 0xffffffff: 未实现地址必须走 SLVERR)
+ID_OK 1796582973.051916183
+ID_RC=0
+BID_0x04=Read 32-bit value at address 0x4 (0x7af67fdcf004): 0x0000005c
+SCRATCH_0x08=Read 32-bit value at address 0x8 (0x7f2539fb2008): 0x00000000
+CARRIER=1
+ROUTE_GET=192.168.100.2 dev enp1s0f1np1 src 192.168.100.1 uid 0 
+--- pcap (single, 'ctl'): full 'tcp port 8080', snaplen 128, 16MBx1 ring ---
+TCPDUMP_ARMED /tmp/basin_P2_N2_ctl.err (waited ~0s)
+CTL_PID=1012571
+--- board snapshot ring (background; one point per ~0.15 s) ---
+SNAP_PID=1012575
+--- ss sampler (background; per-second per-socket kernel byte counters) ---
+SS_PID=1012576
+--- peer kernel counters (before) ---
+TcpInSegs                       714806845          0.0
+TcpOutSegs                      377276243          0.0
+TcpRetransSegs                  691                0.0
+TcpExtDelayedACKs               880                0.0
+TcpExtDelayedACKLocked          19                 0.0
+TcpExtDelayedACKLost            334153             0.0
+TcpExtTCPPureAcks               20024192           0.0
+TcpExtTCPHPAcks                 4619022            0.0
+TcpExtTCPFastRetrans            0                  0.0
+TcpExtTCPOFOQueue               858979             0.0
+TcpExtTCPACKSkippedSeq          176978             0.0
+--- SNAP_PRE (explicit) 1796582973.174843330 ---
+SNAP_BEGIN P2_N2_PRE gen=2 status=0x00020056
+SNAP_STATUS gen=2 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00080000
+W73  0x144  app_stat_sw_apply      0x00000002
+SNAP_END P2_N2_PRE nff=0 stale_words=0
+--- main run: 1 sinks in parallel (staggered 0s), timeout 120s ---
+SINK1_START pid=1012650 t=1796582973.215056713
+SINK1_RC=0
+### SINK_RC_SUM=0 T0=1796582973.209769185 T1=1796582973.725349498 T1-T0=0.516
+--- SNAP_POST (explicit) 1796582973.732720578 ---
+SNAP_BEGIN P2_N2_POST gen=6 status=0x00060056
+SNAP_STATUS gen=6 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x000a0000
+W73  0x144  app_stat_sw_apply      0x00000003
+SNAP_END P2_N2_POST nff=0 stale_words=0
+--- peer kernel counters (after) ---
+TcpInSegs                       714841095          0.0
+TcpOutSegs                      377310494          0.0
+TcpRetransSegs                  691                0.0
+TcpExtDelayedACKs               880                0.0
+TcpExtDelayedACKLocked          19                 0.0
+TcpExtDelayedACKLost            334153             0.0
+TcpExtTCPPureAcks               20024192           0.0
+TcpExtTCPHPAcks                 4619022            0.0
+TcpExtTCPFastRetrans            0                  0.0
+TcpExtTCPOFOQueue               858979             0.0
+TcpExtTCPACKSkippedSeq          176978             0.0
+--- teardown: stop ss sampler + snapshot ring + pcap ---
+ctl STOPPED_GRACEFULLY (~0s)
+--- pcap stats (tcpdump self-report) ---
+68432 packets captured
+68501 packets received by filter
+0 packets dropped by kernel
+-rw-r--r-- 1 tcpdump tcpdump 7322200 Dec  7 02:49 /tmp/basin_P2_N2_ctl.pcap
+53f77bb7700cb895ca6d2389dce054e4cc18e3ec2ceaad72cea82fa533ff598f  /tmp/basin_P2_N2_ctl.pcap
+--- ss log tail witness ---
+1 /tmp/basin_P2_N2_ss.log
+SS_T 1796582973.170971007
+--- SINK_OPTS witness (new binary prints it; old binary => MISSING) ---
+### SINK_OPTS_WITNESS sink1 SINK_OPTS abort_rst=0 local_port=0 reconnect_delay_ms=0
+--- sink summary (verbatim) ---
+== SINK 1 ==
+SINK_CHECK check=lane8
+SINK_LIMITS maxbytes=50000000 poll_ms=1000 stall_n=3 rcvbuf=2920 conns=1 secs=60
+SINK_RCVBUF_ORDER RCVBUF_ORDER=before_connect rcvbuf=2920
+SINK_OPTS abort_rst=0 local_port=0 reconnect_delay_ms=0
+SINK_CONN 0 OK bytes=50000620 first_mismatch=-1 mism_bytes=0 conn_ms=0.120 dur_ms=503.375 Mbps=794.647 reads=34246 poll_tmo=0 CPU_FREQ_KHZ=3897799 THREADED=on q_full_push=34246 q_full_pop=34246 q_free_push=34262 q_free_pop=34246 slot_wait_spins=0 checked_bytes=50000620
+SINK_SUM conns=1 fail_conns=0 bytes=50000620 clean_conns=1 bad_conns=0 mismatch_bytes=0 stall_conns=0 err_conns=0 poll_tmo=0 wall_s=0.504 net_s=0.503 agg_Mbps=794.647 THREADED=on full_push=34246 full_pop=34246 free_push=34262 free_pop=34246 slot_wait_spins=0 checked_bytes=50000620 threads=2 check=lane8
+--- board state (after) ---
+BID_0x04=Read 32-bit value at address 0x4 (0x7da9656db004): 0x0000005c
+SCRATCH_0x08=Read 32-bit value at address 0x8 (0x79672a180008): 0x00000000
+CARRIER=1
+(empty = no leftover processes)
+### K0M_END tag=P2_N2 1796582974.276487857
