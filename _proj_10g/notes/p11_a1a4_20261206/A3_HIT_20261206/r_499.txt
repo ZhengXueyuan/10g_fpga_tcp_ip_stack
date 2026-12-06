@@ -1,0 +1,13 @@
+
+MULTI_BEGIN conns=8 host=192.168.100.2 port=8080 maxbytes=16777216 seconds=20
+MULTI_LIMITS conns=8 maxbytes=16777216 rcvbuf=1048576 poll_ms=1000 stall_n=2 check=lane8 send_conns=0 send_bytes=0 send_pattern=xorshift dump_mism=1 dump_len=256 win_shift=20971520
+PIN_RULE=none UNPINNED=1 ALLOWED_MASK=0xff
+MULTI_CONN id=0 status=0 err=0 got=16781240 want=16777216 mism=0 first=-1 wall=0.105 Mbps=1280.7 lport=52042 sent=0 unsent=0
+MULTI_CONN id=1 status=0 err=0 got=16779780 want=16777216 mism=0 first=-1 wall=0.082 Mbps=1638.1 lport=52056 sent=0 unsent=0
+MULTI_CONN id=2 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.088 Mbps=1528.8 lport=52068 sent=0 unsent=0
+MULTI_CONN id=3 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.085 Mbps=1575.5 lport=52084 sent=0 unsent=0
+MULTI_CONN id=4 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.079 Mbps=1707.7 lport=52098 sent=0 unsent=0
+MULTI_CONN id=5 status=0 err=0 got=16791460 want=16777216 mism=0 first=-1 wall=0.117 Mbps=1148.0 lport=52126 sent=0 unsent=0
+MULTI_CONN id=6 status=0 err=0 got=16804600 want=16777216 mism=0 first=-1 wall=0.090 Mbps=1496.4 lport=52108 sent=0 unsent=0
+MULTI_CONN id=7 status=0 err=0 got=16782700 want=16777216 mism=0 first=-1 wall=0.100 Mbps=1345.7 lport=52112 sent=0 unsent=0
+MULTI_SUM conns=8 ok=0 eof_short=0 stall=0 err=8 bytes=134274740 mism=0 wall=0.117 agg_Mbps=9146.4 check=lane8 sent=0 unsent=0

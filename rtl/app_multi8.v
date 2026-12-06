@@ -12,6 +12,12 @@
 //
 // 零回归：本模块只在 `P11_APP8` 宏下被 wrapper 例化；app_pattern 零改动。
 // 边界：N 固定 8（retx 8 槽 / cid 0..7 对齐）；m_tid 在一帧内恒定。
+//
+// ⭐ A3-F7-v2 (2026-12-06): 每槽会话 epoch（1 位/实例）随字走。
+//   · ep_gi 在**本实例收到 ev_up 的那一拍**翻转（与 app_pattern 收事件同拍同源）；
+//   · 打包宽度 77 → 78（ep 在 MSB）；帧器按字比较期望 epoch，不匹配即丢弃。
+//     依据 = _proj_10g/notes/p11_a1a4_20261206/A3_FIX_F7_V2_DESIGN_20261206.md。
+//   · 新增位是纯附带的（mux/pipe 的数据载荷），不改变任何既有字段的位序。
 //=============================================================================
 module app_multi8 #(
     parameter integer N            = 8,
@@ -34,6 +40,7 @@ module app_multi8 #(
     input  wire        m_tready,
     output wire        m_tlast,
     output wire [3:0]  m_tid,
+    output wire        m_epoch,      // A3-F7-v2: 本字所属实例的会话 epoch（经 mux 透明）
     input  wire [15:0] app_tx_ready,
     // 关闭请求 (app_ctrl)
     output wire        close_req,
@@ -78,7 +85,8 @@ module app_multi8 #(
     output wire [N*4-1:0]  dbg_inst_act_id
 );
     // ---------------- 每实例 TX / RX 打包 ----------------
-    wire [N*77-1:0] s_data;
+    // ⭐ A3-F7-v2: TX 打包 77 → 78 位 = {ep, tkeep, tlast, tdata, tid}；RX 仍 77。
+    wire [N*78-1:0] s_data;
     wire [N-1:0]    s_valid;
     wire [N-1:0]    s_ready;
 
@@ -112,6 +120,13 @@ module app_multi8 #(
             wire        rxl;
             wire [3:0]  rxi;
             wire [3:0]  led_i;     // app_pattern.led = [3:0]（输出端口不能接拼接）
+
+            // ⭐ A3-F7-v2: 本实例的会话 epoch —— 与该实例的 evu **同拍同源**翻转
+            //   （app_pattern 在 evu 拍重播种/换流；此后产出的每个字都带新 epoch）。
+            reg ep_gi;
+            always @(posedge clk or negedge rst_n)
+                if (!rst_n) ep_gi <= 1'b0;
+                else if (evu) ep_gi <= ~ep_gi;
 
             app_pattern #(
                 .TX_BYTES     (TX_BYTES),
@@ -163,21 +178,21 @@ module app_multi8 #(
             );
 
             assign s_led[gi] = led_i[0];   // 聚合 LED 只看每位实例的 bit0（原行为）
-            assign s_data[gi*77 +: 77] = {tkeep, tlast, tdata, tid};
+            assign s_data[gi*78 +: 78] = {ep_gi, tkeep, tlast, tdata, tid};
             assign {rxk, rxl, rxd, rxi} = r_data[gi*77 +: 77];
         end
     endgenerate
 
     // ---------------- TX mux / RX demux / close 仲裁 ----------------
-    wire [76:0] m_pack;
-    axis_frame_mux8 #(.N(N), .W(77)) u_mux (
+    wire [77:0] m_pack;
+    axis_frame_mux8 #(.N(N), .W(78)) u_mux (
         .clk(clk), .rst_n(rst_n),
         .s_data(s_data), .s_valid(s_valid), .s_ready(s_ready),
         .m_data(m_pack), .m_valid(m_tvalid), .m_ready(m_tready),
         .stat_frames(stat_arb_frames),
         .stat_abort_sel()
     );
-    assign {m_tkeep, m_tlast, m_tdata, m_tid} = m_pack;
+    assign {m_epoch, m_tkeep, m_tlast, m_tdata, m_tid} = m_pack;
 
     wire [76:0] r_pack = {rx_tkeep, rx_tlast, rx_tdata, rx_tid};
     axis_tid_demux8 #(.N(N), .W(77)) u_demux (

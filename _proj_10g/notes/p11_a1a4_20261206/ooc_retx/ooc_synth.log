@@ -1,0 +1,315 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec  6 10:52:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\ooc_retx\ooc_synth.tcl}
+# read_verilog {D:/repo/XCKU5PMini/udp_hls_10g/rtl/retx_ram.v}
+# read_verilog {D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/ooc_retx/ooc_top.v}
+# synth_design -top retx_ram_ooc_top -part xcku5p-ffvb676-1-e -mode out_of_context
+Command: synth_design -top retx_ram_ooc_top -part xcku5p-ffvb676-1-e -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcku5p'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 8144
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1073.488 ; gain = 532.918
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'retx_ram_ooc_top' [D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/ooc_retx/ooc_top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'retx_ram' [D:/repo/XCKU5PMini/udp_hls_10g/rtl/retx_ram.v:20]
+	Parameter N bound to: 1 - type: integer 
+	Parameter RING_X2 bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'retx_ram' (0#1) [D:/repo/XCKU5PMini/udp_hls_10g/rtl/retx_ram.v:20]
+INFO: [Synth 8-6155] done synthesizing module 'retx_ram_ooc_top' (0#1) [D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/ooc_retx/ooc_top.v:3]
+WARNING: [Synth 8-7129] Port w_conn[3] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[2] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[1] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[0] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[3] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[2] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[1] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[0] in module retx_ram is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1202.047 ; gain = 661.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1202.047 ; gain = 661.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcku5p-ffvb676-1-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xcku5p-ffvb676-1-e
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1202.047 ; gain = 661.477
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"retx_ram:/g_byte[1].mem_o0_reg"'.
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"retx_ram:/g_byte[1].mem_o1_reg"'.
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"retx_ram:/g_byte[1].mem_e0_reg"'.
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("retx_ram:/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"retx_ram:/g_byte[1].mem_e1_reg"'.
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1202.047 ; gain = 661.477
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   13 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 3     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 3     
++---XORs : 
+	   2 Input      1 Bit         XORs := 2     
++---Registers : 
+	               64 Bit    Registers := 6     
+	               12 Bit    Registers := 4     
+	                8 Bit    Registers := 2     
+	                4 Bit    Registers := 2     
+	                1 Bit    Registers := 11    
++---RAMs : 
+	             256K Bit	(4096 X 64 bit)          RAMs := 4     
++---Muxes : 
+	   2 Input   64 Bit        Muxes := 71    
+	   2 Input   12 Bit        Muxes := 8     
+	   2 Input    8 Bit        Muxes := 4     
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1824 (col length:96)
+BRAMs: 960 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port w_conn[3] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[2] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[1] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_conn[0] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[3] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[2] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[1] in module retx_ram is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_conn[0] in module retx_ram is either unconnected or has no load
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_o0_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_o1_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_e0_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_e1_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_o0_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_o1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_o1_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e0_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_e0_reg"'.
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-6794] RAM ("u_slot/g_byte[1].mem_e1_reg") will be automatically implemented using URAM. 
+INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"u_slot/g_byte[1].mem_e1_reg"'.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2099.219 ; gain = 1558.648
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_o0_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_o1_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_e0_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_e1_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Ultra RAM: Preliminary Mapping Report (see note below)
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+|Module Name | RTL Object           | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | URAM288 | Matrix Shape | FF provided for Pipeline | FF absorbed | 
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+|u_slot      | g_byte[1].mem_o0_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_o1_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_e0_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_e1_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Ultra RAMs at the current stage of the synthesis flow. Some Ultra RAMs may be reimplemented as non Ultra RAM primitives later in the synthesis flow. Multiple instantiated Ultra RAMs are reported only once. Fields "FF provided for Pipeline" and "FF absorbed" respectively indicate number of registers available for pipelining and number of registers absorbed in the URAM matrix for pipelining. 
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2108.113 ; gain = 1567.543
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_o0_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_o1_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_e0_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+WARNING: [Synth 8-6057] Memory: "g_byte[1].mem_e1_reg" defined in module: "u_slot" implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Ultra RAM: Final Mapping Report
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+|Module Name | RTL Object           | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | URAM288 | Matrix Shape | FF provided for Pipeline | FF absorbed | 
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+|u_slot      | g_byte[1].mem_o0_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_o1_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_e0_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
+|u_slot      | g_byte[1].mem_e1_reg | 4 K x 64               | W |   | 4 K x 64               |   | R | Port A and B     | 1       | 1x1          | 0                        | 0           | 
++------------+----------------------+------------------------+---+---+------------------------+---+---+------------------+---------+--------------+--------------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance u_slot/g_byte[1].mem_o0_reg_uram_0 (implemented as a Ultra RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_slot/g_byte[1].mem_o1_reg_uram_0 (implemented as a Ultra RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_slot/g_byte[1].mem_e0_reg_uram_0 (implemented as a Ultra RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_slot/g_byte[1].mem_e1_reg_uram_0 (implemented as a Ultra RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2117.281 ; gain = 1576.711
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |LUT1    |     1|
+|2     |LUT2    |    10|
+|3     |LUT3    |    88|
+|4     |LUT4    |   394|
+|5     |LUT5    |   303|
+|6     |LUT6    |   241|
+|7     |MUXF7   |     4|
+|8     |URAM288 |     4|
+|9     |FDCE    |    10|
+|10    |FDRE    |   201|
++------+--------+------+
+
+Report Instance Areas: 
++------+---------+---------+------+
+|      |Instance |Module   |Cells |
++------+---------+---------+------+
+|1     |top      |         |  1256|
+|2     |  u_slot |retx_ram |  1256|
++------+---------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 24 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 2285.961 ; gain = 1745.391
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2302.461 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'retx_ram_ooc_top' is not ideal for floorplanning, since the cellview 'retx_ram' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2405.125 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: ade4659e
+INFO: [Common 17-83] Releasing license: Synthesis
+61 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 2405.125 ; gain = 1871.496
+# report_utilization -file {D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/ooc_retx/ooc_util.rpt}
+# puts "OOC_SYNTH_DONE"
+OOC_SYNTH_DONE
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 10:52:34 2026...

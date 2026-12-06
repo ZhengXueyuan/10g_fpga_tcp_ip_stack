@@ -31,6 +31,12 @@ module tcp_tx_frame (
     output wire        s_axis_tready,
     input  wire        s_axis_tlast,
     input  wire [3:0]  s_axis_tid,
+    // ⭐ A3-F7-v2 (2026-12-06): app 字的每槽会话 epoch（1 位，随字走）。
+    //   EPOCH_EN=0（默认）⇒ 本输入不使用（恒取"匹配"），既有构建逐位不变。
+    //   EPOCH_EN=1 ⇒ 与 `ep_expected[s_axis_tid]` 比较；不匹配的字**收下即丢**
+    //   （不写 FIFO/ring/seq/计数），并在 cfg_up 对冲掉进行中的旧会话帧。
+    //   设计件 = _proj_10g/notes/p11_a1a4_20261206/A3_FIX_F7_V2_DESIGN_20261206.md
+    input  wire        s_axis_ep,
     // ACK 请求 (tcp_rx 脉冲 / tcp_synp SYN+ACK 请求; 入 8 深队列, 满则丢并计数)
     input  wire        ack_req,
     input  wire [3:0]  ack_id,
@@ -349,6 +355,11 @@ module tcp_tx_frame (
     //   语义/桶边界/快照槽 = _proj_10g/notes/p11_e1a_design_20261027/DESIGN.md.
     parameter        E1A_EN    = 1'b0;
 
+    // ⭐ A3-F7-v2: 每槽会话 epoch 门（只在 TCP_TX_OVL 支内生效；默认体不用）。
+    //   默认 0 ⇒ `ep_ok ≡ 1`、ep_expected 无负载（CE 恒 0）⇒ 既有构建逐位不变。
+    //   ⚠️ EPOCH_EN=1 只在 `TCP_TX_OVL` 构建里有意义（产品 P11_APP8 构建两者同批定义）。
+    parameter        EPOCH_EN  = 1'b0;
+
     // =========================================================================
     // P11 P3 (2026-10-18): 重传环外部化 (设计件 §4.7 / §6.2 / §14.3-2)
     //   EXTERNAL_RETX = 0 (默认) ⇒ 内部 retx_ram #(.N(RETX_N)); OVL/默认两体都接。
@@ -494,6 +505,8 @@ module tcp_tx_frame (
     reg  [2:0]  tx_state;      // ⚠️ 必须 ≥3 位 (T_DONE = 4; 2 位会被截成 T_IDLE)
     reg         rx_bank, tx_bank;
     reg         recv_first;
+    // ⭐ A3-F7-v2: 每槽"期望的会话 epoch"（cfg_up 时翻转；EPOCH_EN=0 ⇒ 恒 0/无负载）
+    reg  [15:0] ep_expected;
     reg  [2:0]  fin_cnt;       // RX_FIN 的 5 拍 (0..4); ⚠️ 必须 ≥3 位
     reg  [2:0]  thcnt;
     reg  [11:0] plen;          // RX 帧内载荷累计
@@ -606,6 +619,13 @@ module tcp_tx_frame (
     wire        aq_fin  = ackq_dout[33];
     wire        aq_rst  = ackq_dout[32];
     wire [3:0]  start_id = ack_pend_r ? ackq_dout[38:35] : s_axis_tid;
+
+    // ---- ⭐ A3-F7-v2: 会话 epoch 判据 (只在 OVL 支; EPOCH_EN=0 ⇒ 常数 1) ----
+    //   词义: 本字的 epoch 是否 = 该槽当前期望的 epoch。不匹配 ⇒ 本字是**上一个
+    //   会话的残余**（CDC FIFO 积压）⇒ 收下但不写任何状态/FIFO/ring/seq/计数。
+    //   ⚠️ 判据只看 (字, 期望寄存器) —— 与帧边界/tlast/槽繁忙全部无关（v1 的
+    //      多帧积压与同拍 tlast 两个缺陷因此结构性消失）。
+    wire        ep_ok = EPOCH_EN ? (s_axis_ep == ep_expected[s_axis_tid]) : 1'b1;
 
     // ---- 状态门 (与默认分支同源; 只在 APP_MODE 编译) ----
 `ifdef APP_MODE
@@ -738,7 +758,11 @@ module tcp_tx_frame (
     // ⭐ P11 STALL-FIX (0x3E): 排水拍无条件收字 (只吞不写; 见下方 drain 块)。
     reg        drain_r;
     reg [15:0] drain_cnt;
-    assign s_axis_tready = drain_r ? 1'b1 :
+    //   ⭐ A3-F7-v2: epoch 不匹配的字**无条件收下**（等价于按字排水；不写任何状态）。
+    //     为什么必须无条件：旧会话残余字排在 FIFO 头部，若等正常门（窗口/ACK 优先/
+    //     重放/FIFO 满）可能被永久挡住 ⇒ 之后的**新会话字全被堵死**（死锁）。
+    //     丢弃动作本身不碰 FIFO/ring/seq/计数（见 wr_act/wr_tap 与 accept 支的 `&& ep_ok`）。
+    assign s_axis_tready = (drain_r || !ep_ok) ? 1'b1 :
           (  (  ( (rx_state == RX_IDLE) && !recv_first )
              || ( (rx_state == RX_IDLE) &&  recv_first && !ack_pend_r && !svc &&
                   !ring_eval && !scan_now && !rx_flush && wnd_open && !tx_blk_sid ) )
@@ -853,11 +877,12 @@ module tcp_tx_frame (
     //     ⚠️ **登记过的盲区 (不许当已证)**: ΔH 本身**没有独立计数器** ⇒ 上述
     //     "ΔW66 ≪ ΔW64" 只能给"不是等窗"的**方向**, 不能把差额逐拍归因到具体那一个门
     //     (要那个得再补"帧器在启动点被非窗门挡住"的计数器 —— 本轮不做)。
+    //   ⭐ A3-F7-v2: `&& ep_ok` —— 旧会话残余字不是"想开帧被窗口挡"，不计入 W66/W67。
     wire        stat_winstall_ev = (rx_state == RX_IDLE) && recv_first &&
                                    s_axis_tvalid && !ack_pend_r && !svc &&
                                    !ring_eval && !scan_now && !rx_flush &&
                                    !fifo_full && !bank_rdy[rx_bank] &&
-                                   !tx_blk_sid && !wnd_open;
+                                   !tx_blk_sid && !wnd_open && ep_ok;
     // ⭐ 构建 F (W67): 窗口门的「哪一侧在咬」—— 与上面那条**同源同拍**的第二投影。
     //   判据与 `tcb.v:143` 的 `snd_wnd < WIN_CAP` **同型式** (不相等 ⟺ 生效帽 == 板帽):
     //     `win_cap_bind` = `win_wnd_eff >= RING_CAP`; 真 ⇒ 咬住的是**板的帽**,
@@ -924,13 +949,14 @@ module tcp_tx_frame (
 
     // ---- 载荷写口 (活帧 + 重放共写当前接收 bank) ----
     wire        wr_ring = ring_wr;
-    wire        wr_act  = accept && !drain_r && (s_axis_tkeep != 8'h00) && !len_bad;
+    // ⭐ A3-F7-v2: 旧的会话残余字不得进载荷 FIFO/checksum（`!ep_ok` = 只丢不写）
+    wire        wr_act  = accept && !drain_r && ep_ok && (s_axis_tkeep != 8'h00) && !len_bad;
     wire        wr      = wr_act || wr_ring;
     wire [72:0] fdin    = wr_ring ? fdin_ring :
                           {s_axis_tlast, s_axis_tkeep, s_axis_tdata};
 
     // ---- ring 写口 (tap) ----
-    wire        wr_tap      = accept && !drain_r && (s_axis_tkeep != 8'h00) && !len_bad;
+    wire        wr_tap      = accept && !drain_r && ep_ok && (s_axis_tkeep != 8'h00) && !len_bad;
     wire [3:0]  w_tap_conn  = (rx_state == RX_IDLE && !recv_first) ? f_conn[rx_bank] :
                               start_id;
     wire [31:0] w_tap_seq   = start_data ? rb_snd_nxt : tap_seq;
@@ -1169,6 +1195,7 @@ module tcp_tx_frame (
         if (!rst_n) begin
             rx_state <= RX_IDLE; tx_state <= T_IDLE;
             rx_bank <= 1'b0; tx_bank <= 1'b0; recv_first <= 1'b1;
+            ep_expected <= 16'd0;        // ⭐ A3-F7-v2: 复位 ⇒ 全槽期望 0（与 app 侧 ep_reg=0 对齐）
             fin_cnt <= 3'd0; thcnt <= 3'd0;
             plen <= 12'd0; len_bad <= 1'b0; id_r <= 16'd0;
             hold48 <= 64'd0; tail_d <= 64'd0; tail_k <= 8'd0; tx_is_ctrl <= 1'b0;
@@ -1283,10 +1310,15 @@ module tcp_tx_frame (
                     ps_rd_d1 <= 1'b0;
                     ps_rd_d2 <= 1'b0;
                 end
+                // ⭐ A3-F7-v2: 期望 epoch 翻转（进行中旧帧的冲洗见 RX case **之后**的块；
+                //   那里是后写赢 ⇒ 同拍 tlast 的 0 载荷 opener 也一并被冲掉，不会上线）。
+                if (EPOCH_EN)
+                    ep_expected[cfg_up_id] <= ~ep_expected[cfg_up_id];
             end
             if (m_axis_tready && m_axis_tvalid) m_axis_tvalid <= 1'b0;
             if (ack_req && ackq_full) stat_ack_drop <= stat_ack_drop + 1;
-            if (accept && s_axis_tlast) stat_tlast_in <= stat_tlast_in + 32'd1;
+            // ⭐ A3-F7-v2: 旧会话残余字（ep_ok=0）不计入 tlast 探针
+            if (accept && s_axis_tlast && ep_ok) stat_tlast_in <= stat_tlast_in + 32'd1;
             // F1 事件计数 (上升沿): 会话存活期间 snd_nxt 被 +1 预留越过 retx_hi 的次数
             retx_ovf_p <= retx_ovf && retx_active;
             // ⭐ RETXHI-GHOST: 数据端高水位 (活帧专有; 与同拍写进 TCB 的推进值同源同拍)
@@ -1505,7 +1537,8 @@ module tcp_tx_frame (
                     id_r           <= id_r + 16'd1;
                 end
                 // ---- 活帧收字 (含帧首拍上下文锁存) ----
-                if (accept && !drain_r) begin
+                //   ⭐ A3-F7-v2: `&& ep_ok` —— 旧会话残余字（只丢）不得起帧/锁 f_seq/推进 plen。
+                if (accept && !drain_r && ep_ok) begin
                     if (recv_first) begin
                         recv_first <= 1'b0;
                         f_conn[rx_bank]  <= start_id;
@@ -1576,6 +1609,27 @@ module tcp_tx_frame (
                 end
             end
             endcase
+
+            // ============ ⭐ A3-F7-v2: cfg_up 对进行中旧帧的冲洗（RX case 之后）============
+            //   为什么放在 RX case **之后**（后写赢）—— 三个同拍形态都要被它压住：
+            //     ① 帧中（recv_first=0，f_conn 本槽）：本拍吞继续字 / 甚至吞到 tlast
+            //        （case 若置 RX_FIN 会被本块改回 RX_FLUSH ⇒ 该帧绝不交棒 TX）；
+            //     ② 帧首（recv_first=1，本拍 accept 本槽首字）：下拍即"进行中帧"；
+            //     ③ 帧首且同拍 tlast（0 载荷 opener）：连这段空帧也一起丢。
+            //   危险帧的定义 = "旧 epoch 载荷 + f_seq 已在 [ADD 写 snd_nxt, cfg_up) 窗口
+            //   里锁成新 ISS" —— 本块是唯一能拦下它的地方（ep_ok 在这一拍还是旧期望）。
+            //   排空路径 `drain_r`（0x3E 死槽排水）不产生帧 ⇒ 排除。
+            //   RX_FLUSH 退出只等 `fifo_empty_rx`（v2 不用 drain-to-tlast）。
+            //   EPOCH_EN=0 ⇒ 整块常数折叠（零回归）。
+            if (EPOCH_EN) begin
+                if (cfg_up && (rx_state == RX_IDLE) &&
+                    ( (!recv_first && (f_conn[rx_bank] == cfg_up_id)) ||
+                      ( recv_first && accept && !drain_r &&
+                        (s_axis_tid == cfg_up_id) ) )) begin
+                    rx_state   <= RX_FLUSH;
+                    recv_first <= 1'b1;
+                end
+            end
 
             // ==================== TX 引擎 ====================
             case (tx_state)

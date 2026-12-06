@@ -1,0 +1,918 @@
+diff --git a/board/wrapper_p4.v b/board/wrapper_p4.v
+index 6b56e4f3..ee7dfa57 100644
+--- a/board/wrapper_p4.v
++++ b/board/wrapper_p4.v
+@@ -501,7 +501,7 @@ module wrapper_p4 #(
+     //      ⚠️ rung1(C000) = −0.958 / 10,226 端点；rung2(A000) = −0.469（整族违例）⇒ 归档后进 rung3。
+     //    ⚠️ 三档全不过 ⇒ 转根治（关 1 拍陈旧窗 OPEN 漏 / 重放环安全跨度守卫），
+     //       不再加档；判据与原始读数 = OPEN_ITEMS §0-100。
+-    localparam [15:0] WIN_CAP_5 = 16'h8000;
++    localparam [15:0] WIN_CAP_5 = 16'hF000;   // R6 (2026-12-06): 128 KiB 环 ⇒ 恢复 0xF000 帽（设计内最坏在飞 65,534 < 131,072）
+ 
+ `ifndef DEV_USP
+     // --- 200MHz IDELAYCTRL 参考钟 (逐字照抄 wrapper_tcp.v) ---
+@@ -3097,7 +3097,7 @@ module wrapper_p4 #(
+     //   retx_ram, 这些线无消费者 (综合剪掉)。
+     wire        tx_ext_wr_en, tx_ext_rd_en;
+     wire [3:0]  tx_ext_w_conn, tx_ext_r_conn;
+-    wire [15:0] tx_ext_w_seq, tx_ext_r_seq;
++    wire [16:0] tx_ext_w_seq, tx_ext_r_seq;
+     wire [63:0] tx_ext_w_data;
+     wire [3:0]  tx_ext_w_n;
+     wire [63:0] tx_ext_r_data;
+@@ -3617,7 +3617,7 @@ module wrapper_p4 #(
+     wire        q1_tx_tvalid, q1_tx_tready, q1_tx_tlast;
+     wire        tx2_ext_wr_en, tx2_ext_rd_en;
+     wire [3:0]  tx2_ext_w_conn, tx2_ext_r_conn;
+-    wire [15:0] tx2_ext_w_seq, tx2_ext_r_seq;
++    wire [16:0] tx2_ext_w_seq, tx2_ext_r_seq;
+     wire [63:0] tx2_ext_w_data;
+     wire [3:0]  tx2_ext_w_n;
+     wire [63:0] tx2_ext_r_data;
+@@ -6757,7 +6757,7 @@ module wrapper_p4 #(
+ 
+     axi_regs #(
+         .MAGIC_V    (32'h50360001),
+-        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
++        .BUILD_ID_V (32'h00000058),   // 0x58 = 0x57 + R6'：retx 128 KiB 改为 4 bank × 4096（恢复 URAM 推断；OOC 实测 4×URAM288 / 0 BRAM；读延迟仍 2 拍）   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
+                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
+                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`
+diff --git a/rtl/retx_pool_shared.v b/rtl/retx_pool_shared.v
+index cbf51167..4fddcaa8 100644
+--- a/rtl/retx_pool_shared.v
++++ b/rtl/retx_pool_shared.v
+@@ -1,6 +1,7 @@
+ `timescale 1ns/1ps
+ //=============================================================================
+ // retx_pool_shared.v — P11 P3 (C4): 共享 8 槽 TCP 重传环 (128 tile)
++// R6 (2026-12-06): 每槽 ring 64 -> 128 KiB (retx_ram.RING_X2=1); seq 位宽 16 -> 17.
+ //=============================================================================
+ // 设计件 §4.7: 8 x retx_ram #(.N(1)) + per-slot owner mux。
+ //   · 每槽只有一个属主口。属主 = `grant_port[slot]` —— **来自 win_pool_mgr**
+@@ -30,22 +31,22 @@ module retx_pool_shared (
+     // ---- port0 引擎 (tcp_tx_frame #0 的 EXTERNAL_RETX 端口) ----
+     input  wire        wr_en0,
+     input  wire [3:0]  w_conn0,
+-    input  wire [15:0] w_seq0,
++    input  wire [16:0] w_seq0,
+     input  wire [63:0] w_data0,
+     input  wire [3:0]  w_n0,
+     input  wire        rd_en0,
+     input  wire [3:0]  r_conn0,
+-    input  wire [15:0] r_seq0,
++    input  wire [16:0] r_seq0,
+     output wire [63:0] r_data0,
+     // ---- port1 引擎 ----
+     input  wire        wr_en1,
+     input  wire [3:0]  w_conn1,
+-    input  wire [15:0] w_seq1,
++    input  wire [16:0] w_seq1,
+     input  wire [63:0] w_data1,
+     input  wire [3:0]  w_n1,
+     input  wire        rd_en1,
+     input  wire [3:0]  r_conn1,
+-    input  wire [15:0] r_seq1,
++    input  wire [16:0] r_seq1,
+     output wire [63:0] r_data1,
+     // ---- 观测 ----
+     output reg  [31:0] stat_retx_owner_mismatch,  // 非属主访问 (应恒 0)
+@@ -90,12 +91,12 @@ module retx_pool_shared (
+             wire       rd1_ok = rd_en1 && (r_conn1 == gi[3:0]) && (grant_port[gi] == 1'b1);
+             // wr0_ok 与 wr1_ok 互斥 (grant_port 只有一位) ⇒ 无需写仲裁
+             wire       wr_s   = wr0_ok | wr1_ok;
+-            wire [15:0] wseq_s = wr0_ok ? w_seq0 : w_seq1;
++            wire [16:0] wseq_s = wr0_ok ? w_seq0 : w_seq1;
+             wire [63:0] wdat_s = wr0_ok ? w_data0 : w_data1;
+             wire [3:0]  wn_s   = wr0_ok ? w_n0   : w_n1;
+             wire       rd_s   = rd0_ok | rd1_ok;
+-            wire [15:0] rseq_s = rd0_ok ? r_seq0 : r_seq1;
+-            retx_ram #(.N(1)) u_ram (
++            wire [16:0] rseq_s = rd0_ok ? r_seq0 : r_seq1;
++            retx_ram #(.N(1), .RING_X2(1)) u_ram (   // R6: 128 KiB ring
+                 .clk(clk), .rst_n(rst_n),
+                 .wr_en(wr_s), .w_conn(4'd0), .w_seq(wseq_s),
+                 .w_data(wdat_s), .w_n(wn_s),
+diff --git a/rtl/retx_ram.v b/rtl/retx_ram.v
+index 75a701c5..57900ff0 100644
+--- a/rtl/retx_ram.v
++++ b/rtl/retx_ram.v
+@@ -1,53 +1,49 @@
+ `timescale 1ns/1ps
+ // retx_ram: TCP 重传环形缓冲 (纯存储, 无 TCP 逻辑)。
+-// P4c: 16 conns x 64KB ring (字节偏移 w_seq[15:0], 模 2^16)。64-bit 左对齐: 流内
+-// 字节 k (k=0..w_n-1) = w_data[63-8*k -: 8] 写入 ring 字节 w_seq+k。
+-// 容量取 64KB/conn (而非逻辑窗 48KB) 的理由: 硬 ring 界须容最坏在飞 =
+-// (RING_CAP 0xBFFE - 1) + plen_max 4095 = 53244 字节, 且 2^16 使回绕 = 掩码
+-// ⛔ 2026-10-10 (构建 F, B8 债订正): `0xBFFE`/53244 是 **P4c 历史值** —— 现役帽 =
+-//   **`0xF000` (61440 B)**, 单一真值源 = `board/wrapper_p4.v:227` 的 `WIN_CAP_5`
+-//   (它同时下发 tcb 与 tcp_tx_frame) ⇒ 下面 64KB 容量的结论**方向不变**, 但现役帽
+-//   下的最坏在飞**本轮未重算** (如实登记, 不猜); 「48KB」同属历史值。
+-// (地址路径零新增逻辑, 不碰 P6 时序修复); 48KB 物理容不下该最坏值。
+-// 存储 = 2 个 bank (偶/奇 ring 字) x 64K 字, 每字 64b + 8 字节使能; 简单双口。
+-// ring 字 w 归 bank (w&1): bank 内地址 = {conn[3:0], w[12:1]} (每 conn 每 bank 4096 字)。
+-// 写: w_n 1..8 至多落 2 个连续 ring 字, 同拍双写两个 bank 各一次。
+-// 写流水 (P6 时序修复 步骤 1, 2026-09-12): 写地址/数据/使能入口寄存 1 拍 (地址
+-//   max_fanout=64, 复制交工具) => 写延迟 1 拍。
+-// 读流水 (P6 时序修复 步骤 3, 2026-09-12): 读地址/低 4 位选择入口寄存 1 拍 (rd_en
+-//   门控, 地址 max_fanout=32 交工具复制) => rd_en 拍后 2 拍出数 (原 1 拍);
+-//   调用方 ring 消费窗口整体后移 1 拍 (rd_tap/r_tap_seq 时序不变)。
+-// 读: r_data = W_w << 8*o | W_{w+1} >> 8*(8-o), rd_en 后 2 拍有效 (读口寄存器化,
+-//     rd_en 作读使能, 空闲时保持上一读数)。
+-// ---- P11 P3 (2026-10-18): N 参数化 (设计件 §4.7 / §6.2) ----
+-//   N = 16 (默认) = 今天的 16 连接 x 64KB 环; 地址 {conn[3:0], w[12:1]} = 16 位,
+-//                   阵列 65536 字/bank —— **与改动前逐位相同**。
+-//   N = 8        = 每口 8 槽 (B/C2P 退路); 地址 15 位, 阵列 32768 字/bank。
+-//   N = 1        = 共享 8 槽里每槽一个实例 (B/C2S 首选; conn 位宽 0), 12 位地址。
+-//   实现 = 地址拼接后按 AW 截低位 (`{conn, w[12:1]}` 的低 AW 位); 高位的 conn
+-//   位在 N<16 时被自然丢弃 ⇒ 语义 = "每 conn 每 bank 4096 字" 的 ring 不变。
++// ⭐ R6 (2026-12-06): ring 可选 64 KiB (RING_X2=0, 默认) / 128 KiB (RING_X2=1).
++// ⭐ R6' (2026-12-06): 128 KiB 形态改为 **4 bank × 4096 字**（bank = {half, parity}）。
++//   动机 (0x57 构建实测): 2 bank × 8192 字超过 URAM288 单块深度 4096，需要 2 深级联，
++//   而级联要求 1 级额外读流水；本模块的地址寄存+输出寄存已是 URAM 基线模板、
++//   可提供级数 = 0 ⇒ Synth 8-6793 拒绝 URAM、回退 256 个 RAMB36（BRAM 109→365）。
++//   4×4096 的每个数组恰是 0x4C 已验证可落 1 个 URAM288 的 4K×64 几何
++//   (0x4C stdout: 4 K x 64, URAM288=1, 1x1, FF provided=0) ⇒ 无级联、
++//   **读延迟仍为 rd_en 后 2 拍**、消费者 (retx_pool_shared / tcp_tx_frame) 零改动。
++//   RING_X2=0 时 half 恒 0 ⇒ 退化为原 2 bank × 4096（pre-R6 地址数学逐位同构）。
++//
++// 几何 (RING_X2=1): ring 字 w = w_seq[16:3] (14 位, 0..16383)
++//   parity = w[0] (= w_seq[3]); half = w[13]; 位置 = w[12:1] (12 位)
++//   bank = {half, parity} ∈ {e0,o0,e1,o1}; 跨字 w+1 的 half 在位置 4095 处翻转
++//   (carry = parity & (pos==4095) ⇒ half_c = half ^ carry)。
++// 写: w_n 1..8 至多落 2 个连续 ring 字 ⇒ 同拍写两个 bank（parity 不同，天然互斥）。
++// 写流水 (P6): 写地址/数据/使能入口寄存 1 拍 (地址 max_fanout=64)。
++// 读流水 (P6): 读地址/选择入口寄存 1 拍 (rd_en 门控) => rd_en 后 2 拍出数。
+ module retx_ram #(
+-    parameter integer N = 16
++    parameter integer N = 16,
++    // R6: 0 = 64 KiB ring (pre-R6 行为; 未传参实例的默认值);
++    //     1 = 128 KiB ring (4 bank × 4096; 由 retx_pool_shared 传入).
++    parameter integer RING_X2 = 0
+ ) (
+     input  wire        clk,
+     input  wire        rst_n,
+     input  wire        wr_en,
+     input  wire [3:0]  w_conn,
+-    input  wire [15:0] w_seq,
++    input  wire [16:0] w_seq,
+     input  wire [63:0] w_data,
+     input  wire [3:0]  w_n,
+     input  wire        rd_en,
+     input  wire [3:0]  r_conn,
+-    input  wire [15:0] r_seq,
++    input  wire [16:0] r_seq,
+     output wire [63:0] r_data
+ );
+-    // 连接地址位数 (N=1 ⇒ 0 位, 地址只留 w[12:1]) 与阵列深度
++    // 连接地址位数 (N=1 ⇒ 0 位) 与每 bank 字数
+     localparam integer CW    = (N <= 1) ? 0 : (N <= 2) ? 1 : (N <= 4) ? 2 :
+                                (N <= 8) ? 3 : 4;
+-    localparam integer DEPTH = N * 4096;      // 每 bank 字数
+-    localparam integer AW    = CW + 12;       // 每 bank 地址位数
++    // R6': 每个 bank 恒为 N*4096 字（与 0x4C 的 URAM 几何一致）;
++    //      128 KiB = 4 bank（多一个 half 位），64 KiB = 2 bank（half 恒 0）。
++    localparam integer DEPTH = N * 4096;   // 每 bank 字数
++    localparam integer AW    = CW + 12;    // 每 bank 地址位数
+     // ---------------- 写分解 (o = 字内字节偏移, 至多落 2 字) ----------------
+-    wire [12:0] w     = w_seq[15:3];          // ring 字下标 0..8191 (P4c: 13 位)
++    wire [13:0] w     = w_seq[16:3];          // ring 字下标 0..16383
+     wire [3:0]  o4    = {1'b0, w_seq[2:0]};   // 0..7
+     wire [4:0]  hi    = {1'b0, o4} + {1'b0, w_n};  // o+n = 1..15
+     wire [3:0]  lc    = (hi > 4'd8) ? 4'd8 : hi[3:0];  // 首字字节数 min(o+n,8)
+@@ -59,104 +55,152 @@ module retx_ram #(
+     wire [63:0] d_lo  = w_data >> sh_lo;   // 首字字节 o.. 右移 8o 归位 (高位对齐)
+     wire [63:0] d_hi  = (o4 == 0) ? 64'h0 : (w_data << sh_hi);  // 跨字字节左移 8*(8-o)
+ 
+-    // 写端口按 bank 复用 (w_odd = ring 字下标 bit0 = w_seq[3])
+-    wire [11:0] wpa   = {w[12:1]};                       // 本字 bank 内位置
+-    wire [11:0] wpe   = wpa + {11'b0, w_seq[3]};          // 偶 bank: 奇数跨字 +1, 12 位自然回卷
+-    wire [15:0] wa_e  = {w_conn, wpe};
+-    wire [15:0] wa_o  = {w_conn, wpa};
+-    wire [63:0] d_e   = w_seq[3] ? d_hi : d_lo;
+-    wire [63:0] d_o   = w_seq[3] ? d_lo : d_hi;
+-    wire [7:0]  we_e  = w_seq[3] ? we_hi : we_lo;
+-    wire [7:0]  we_o  = w_seq[3] ? we_lo : we_hi;
++    // ---------------- 4 bank 分解 ----------------
++    wire        parity  = w[0];                          // = w_seq[3]
++    wire        half    = (RING_X2 != 0) ? w[13] : 1'b0; // 64K 形态恒 0
++    wire [11:0] pos     = w[12:1];
++    wire [12:0] pos13   = {1'b0, pos} + {12'b0, parity}; // 跨字位置 (mod 4096 + carry)
++    wire        carry   = pos13[12];                     // 位置 4095 处的半区进位
++    wire [11:0] addr_c  = pos13[11:0];
++    wire        half_c  = half ^ ((RING_X2 != 0) ? carry : 1'b0);
++    wire [AW-1:0] wa_cur = {w_conn, pos};
++    wire [AW-1:0] wa_nxt = {w_conn, addr_c};
+ 
+-    // ---------------- P6 时序修复: 写口寄存一拍 + 写地址复制 2 份 ----------------
+-    // 最差路径 (impl 报告 WNS -0.848, 912 failing endpoints 同族): u_tcp_tx FSM
+-    // state_reg -> 256 片 RAMB36 的 ADDRBWRADDR (写地址 w_ad={conn,w_seq[12:1]}
+-    // 巨大 fanout + 布线拥塞, route 6.30ns vs logic 1.53ns)。
+-    // 修复: (1) 写地址/数据/字节使能/写使能在模块入口寄存一拍 —— 解耦 FSM/TCB
+-    //  mux 组合路径, 终点不再直接落在 256 个写地址脚; (2) 地址寄存器带
+-    //  max_fanout=64, 由工具复制并就近布局 (每份 ~64 地址脚; 原 128/bank)。
+-    //  注: 不可手工复制成两个寄存器分驱两半 lane —— 同一 mem 数组出现两个写地址
+-    //  信号会被判为多写口, RAMB36 推断失败 (Synth 8-2914/8-5743, 实测踩坑);
+-    //  复制交给 max_fanout/phys_opt 在推断之后做, 不影响 BRAM 映射。
+-    // 写延迟 = 1 拍 (地址/数据/使能同延, 相互对齐不变)。**读侧未动**: 重传读点由
+-    // rb_snd_nxt 驱动, 与写游标 tap_seq 至少差 RTT/RTO (>= 数百拍), 1 拍写延迟无
+-    // 语义影响 (tap_seq 是 FSM 自身游标, 不依赖 ram 写完成)。
+-    (* max_fanout = 64 *) reg [AW-1:0] wa_e_r;
+-    (* max_fanout = 64 *) reg [AW-1:0] wa_o_r;
+-    reg [63:0] d_e_r, d_o_r;
+-    reg [7:0]  we_e_r, we_o_r;
++    // ---------------- P6 时序修复: 写口寄存一拍 + 写地址复制 ----------------
++    // (原由: u_tcp_tx FSM -> 256 片 RAMB 地址脚的巨大 fanout。寄存后解耦;
++    //  地址 max_fanout 交工具复制, 复制在推断之后做, 不影响 RAM 映射。)
++    (* max_fanout = 64 *) reg [AW-1:0] wa_cur_r, wa_nxt_r;
++    reg        parity_r, half_r, half_c_r;
++    reg [63:0] d_lo_r, d_hi_r;
++    reg [7:0]  we_lo_r, we_hi_r;
+     reg        wr_r;
+     always @(posedge clk) begin
+-        wr_r   <= wr_en;
+-        wa_e_r <= wa_e[AW-1:0];
+-        wa_o_r <= wa_o[AW-1:0];
+-        d_e_r  <= d_e;  d_o_r  <= d_o;
+-        we_e_r <= we_e; we_o_r <= we_o;
++        wr_r     <= wr_en;
++        wa_cur_r <= wa_cur;
++        wa_nxt_r <= wa_nxt;
++        parity_r <= parity;
++        half_r   <= half;
++        half_c_r <= half_c;
++        d_lo_r   <= d_lo;   d_hi_r   <= d_hi;
++        we_lo_r  <= we_lo;  we_hi_r  <= we_hi;
+     end
+ 
++    // 每 bank 的写选择: 当前字 (cur) 与跨字 (nxt) 的 parity 不同 ⇒ 同拍至多各写一个 bank。
++    wire cur_e0 = ~parity_r & ~half_r;      wire nxt_e0 =  parity_r & ~half_c_r;
++    wire cur_o0 =  parity_r & ~half_r;      wire nxt_o0 = ~parity_r & ~half_c_r;
++    wire cur_e1 = ~parity_r &  half_r;      wire nxt_e1 =  parity_r &  half_c_r;
++    wire cur_o1 =  parity_r &  half_r;      wire nxt_o1 = ~parity_r &  half_c_r;
++    wire wr_e0 = wr_r & (cur_e0 | nxt_e0);
++    wire wr_o0 = wr_r & (cur_o0 | nxt_o0);
++    wire wr_e1 = wr_r & (cur_e1 | nxt_e1);
++    wire wr_o1 = wr_r & (cur_o1 | nxt_o1);
++    wire [AW-1:0] addr_e0 = cur_e0 ? wa_cur_r : wa_nxt_r;
++    wire [AW-1:0] addr_o0 = cur_o0 ? wa_cur_r : wa_nxt_r;
++    wire [AW-1:0] addr_e1 = cur_e1 ? wa_cur_r : wa_nxt_r;
++    wire [AW-1:0] addr_o1 = cur_o1 ? wa_cur_r : wa_nxt_r;
++    wire [63:0] d_e0 = cur_e0 ? d_lo_r : d_hi_r;
++    wire [63:0] d_o0 = cur_o0 ? d_lo_r : d_hi_r;
++    wire [63:0] d_e1 = cur_e1 ? d_lo_r : d_hi_r;
++    wire [63:0] d_o1 = cur_o1 ? d_lo_r : d_hi_r;
++    wire [7:0]  we_e0 = cur_e0 ? we_lo_r : we_hi_r;
++    wire [7:0]  we_o0 = cur_o0 ? we_lo_r : we_hi_r;
++    wire [7:0]  we_e1 = cur_e1 ? we_lo_r : we_hi_r;
++    wire [7:0]  we_o1 = cur_o1 ? we_lo_r : we_hi_r;
++
+     // ---------------- 读分解 ----------------
+-    wire [12:0] rw    = r_seq[15:3];
+-    wire [11:0] rpa   = rw[12:1];
+-    wire [11:0] rpe   = rpa + {11'b0, r_seq[3]};
+-    wire [15:0] ra_e  = {r_conn, rpe};
+-    wire [15:0] ra_o  = {r_conn, rpa};
+-    reg  [63:0] q_e, q_o;
++    wire [13:0] rw      = r_seq[16:3];
++    wire        rpar    = rw[0];
++    wire        rhlf    = (RING_X2 != 0) ? rw[13] : 1'b0;
++    wire [11:0] rpos    = rw[12:1];
++    wire [12:0] rpos13  = {1'b0, rpos} + {12'b0, rpar};
++    wire        rcarry  = rpos13[12];
++    wire [11:0] raddr_c = rpos13[11:0];
++    wire        rhlf_c  = rhlf ^ ((RING_X2 != 0) ? rcarry : 1'b0);
++    wire [AW-1:0] ra_cur = {r_conn, rpos};
++    wire [AW-1:0] ra_nxt = {r_conn, raddr_c};
+ 
+-    // ---- P6 时序修复 步骤 3: 读地址入口寄存 1 拍 + 复制 (2026-09-12) ----
+-    // 依据 (routed 报告): 读地址网 rpe[*] 扇出 128 (全为 RAMB36 ADDRBWRADDR 宏
+-    //  负载), 布线 2.43ns; XDC FORCE_MAX_FANOUT 对宏负载 CARRY 驱动网复制无效
+-    //  (phys_opt 32-702 "Optimizations did not improve timing on the net")。
+-    //  改与写口同法: 地址入口寄存 (rd_en 门控), max_fanout 交综合/phys_opt 复制
+-    //  (写口 wa_e_r/wa_o_r 即按此法被复制成 384/1152 个网, 布线 0.19ns)。
+-    // 读延迟: 地址拍 (rd_en) → 2 拍出数。低 4 位选择 (字奇偶 + 字内偏移) 与地址
+-    //  同拍寄存、与数据同拍对齐 (r_sel 与 q 同由 rd_d1 使能) → 字节旋转不错位。
+-    //  调用方 (tcp_tx_frame S_RING) 只把 ring 消费窗口整体后移 1 拍, 读请求
+-    //  (rd_tap / r_tap_seq) 时序完全不变。
+-    (* max_fanout = 32 *) reg [AW-1:0] ra_e_r, ra_o_r;
+-    (* max_fanout = 32 *) reg        rd_d1;   // 读使能也复制 (驱动 256 个 ENBWREN)
+-    reg  [3:0]  ra_sel_r;
++    // P6 时序修复 步骤 3: 读地址/选择入口寄存 1 拍 + max_fanout 复制。
++    // 读延迟: 地址拍 (rd_en) → 2 拍出数; r_sel 与 q 同拍对齐。
++    (* max_fanout = 32 *) reg [AW-1:0] ra_cur_r, ra_nxt_r;
++    (* max_fanout = 32 *) reg        rd_d1;
++    reg        rpar_r, rhlf_r, rhlf_c_r;
++    reg  [3:0] ra_sel_r;
+     always @(posedge clk) begin
+         rd_d1 <= rd_en;
+         if (rd_en) begin
+-            ra_e_r   <= ra_e[AW-1:0];
+-            ra_o_r   <= ra_o[AW-1:0];
+-            ra_sel_r <= r_seq[3:0];
++            ra_cur_r  <= ra_cur;
++            ra_nxt_r  <= ra_nxt;
++            rpar_r    <= rpar;
++            rhlf_r    <= rhlf;
++            rhlf_c_r  <= rhlf_c;
++            ra_sel_r  <= r_seq[3:0];
+         end
+     end
+ 
+-    reg  [3:0]  r_sel;
+-    wire [63:0] w_w   = r_sel[3] ? q_o : q_e;   // ring 字 rw
+-    wire [63:0] w_w1  = r_sel[3] ? q_e : q_o;   // ring 字 rw+1 (mod ring)
+-    wire [3:0]  ro4   = {1'b0, r_sel[2:0]};
+-    wire [5:0]  rsh_l = ro4 << 3;               // 8*ro
+-    wire [6:0]  rsh_h = (4'd8 - ro4) << 3;      // 8*(8-ro)
+-    assign r_data = (w_w << rsh_l) | ((ro4 == 0) ? 64'h0 : (w_w1 >> rsh_h));
++    // 每个数组一拍至多被读一次: 当前字 (parity, half) 与跨字 (parity^1, half_c)。
++    wire rc_e0 = ~rpar_r & ~rhlf_r;    wire rn_e0 =  rpar_r & ~rhlf_c_r;
++    wire rc_o0 =  rpar_r & ~rhlf_r;    wire rn_o0 = ~rpar_r & ~rhlf_c_r;
++    wire rc_e1 = ~rpar_r &  rhlf_r;    wire rn_e1 =  rpar_r &  rhlf_c_r;
++    wire rc_o1 =  rpar_r &  rhlf_r;    wire rn_o1 = ~rpar_r &  rhlf_c_r;
++    wire rd_e0 = rd_d1 & (rc_e0 | rn_e0);
++    wire rd_o0 = rd_d1 & (rc_o0 | rn_o0);
++    wire rd_e1 = rd_d1 & (rc_e1 | rn_e1);
++    wire rd_o1 = rd_d1 & (rc_o1 | rn_o1);
++    wire [AW-1:0] ra_e0 = rc_e0 ? ra_cur_r : ra_nxt_r;
++    wire [AW-1:0] ra_o0 = rc_o0 ? ra_cur_r : ra_nxt_r;
++    wire [AW-1:0] ra_e1 = rc_e1 ? ra_cur_r : ra_nxt_r;
++    wire [AW-1:0] ra_o1 = rc_o1 ? ra_cur_r : ra_nxt_r;
+ 
+-    // ---------------- 存储: 偶/奇 bank, 8 字节使能, 无复位块 (推断 BRAM) ----
+-    // P11 P3: 深度 = N x 4096 字 (N=16 时 = 今天的 65536, 逐位相同)
+-    reg [63:0] mem_e [0:DEPTH-1];
+-    reg [63:0] mem_o [0:DEPTH-1];
++    // ---------------- 存储: 4 × (N*4096) × 64b, 8 字节使能, 无复位块 ----------
++    // RING_X2=0 ⇒ half 恒 0 ⇒ *1 数组无读写 ⇒ 综合裁掉, 行为 = pre-R6 2 bank。
++    reg [63:0] mem_e0 [0:DEPTH-1];
++    reg [63:0] mem_o0 [0:DEPTH-1];
++    reg [63:0] mem_e1 [0:DEPTH-1];
++    reg [63:0] mem_o1 [0:DEPTH-1];
+ 
+     genvar bj;
+     generate
+         for (bj = 0; bj < 8; bj = bj + 1) begin : g_byte
+             always @(posedge clk) begin
+                 // lane j (we 位 j) = 字内字节 j = 位 63-8j (byte 0 = MSB)
+-                if (wr_r && we_e_r[bj]) mem_e[wa_e_r][63-8*bj -: 8] <= d_e_r[63-8*bj -: 8];
+-                if (wr_r && we_o_r[bj]) mem_o[wa_o_r][63-8*bj -: 8] <= d_o_r[63-8*bj -: 8];
++                if (wr_e0 && we_e0[bj]) mem_e0[addr_e0][63-8*bj -: 8] <= d_e0[63-8*bj -: 8];
++                if (wr_o0 && we_o0[bj]) mem_o0[addr_o0][63-8*bj -: 8] <= d_o0[63-8*bj -: 8];
++                if (wr_e1 && we_e1[bj]) mem_e1[addr_e1][63-8*bj -: 8] <= d_e1[63-8*bj -: 8];
++                if (wr_o1 && we_o1[bj]) mem_o1[addr_o1][63-8*bj -: 8] <= d_o1[63-8*bj -: 8];
+             end
+         end
+     endgenerate
+ 
+-    // 读口: 地址寄存拍 (rd_en) → 读拍 (rd_d1), 复位清零保持信号
++    // ---------------- 读出: q 寄存 + 2:1 半区选择 → 字节旋转 ----------------
++    reg [63:0] q_e0, q_o0, q_e1, q_o1;
++    reg  [3:0] r_sel;
++    reg        r_out_par, r_out_half, r_out_half_c;   // 出数拍选择 (与 q 同拍寄存)
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            q_e <= 64'h0; q_o <= 64'h0; r_sel <= 4'h0;
++            q_e0 <= 64'h0; q_o0 <= 64'h0; q_e1 <= 64'h0; q_o1 <= 64'h0;
++            r_sel <= 4'h0;
++            r_out_par <= 1'b0; r_out_half <= 1'b0; r_out_half_c <= 1'b0;
+         end else if (rd_d1) begin
+-            q_e <= mem_e[ra_e_r];
+-            q_o <= mem_o[ra_o_r];
++            if (rd_e0) q_e0 <= mem_e0[ra_e0];
++            if (rd_o0) q_o0 <= mem_o0[ra_o0];
++            if (rd_e1) q_e1 <= mem_e1[ra_e1];
++            if (rd_o1) q_o1 <= mem_o1[ra_o1];
+             r_sel <= ra_sel_r;
++            // ⚠️ 选择位必须与 q **同拍**寄存: rpar_r/rhlf_r 每拍随新请求更新，
++            //    直接拿它们做出数 mux 会在流式读 (rd_en 恒 1) 下错位一字 (实测)。
++            r_out_par    <= rpar_r;
++            r_out_half   <= rhlf_r;
++            r_out_half_c <= rhlf_c_r;
+         end
+     end
++
++    // 当前字 rw: bank (r_out_par, r_out_half); 跨字 rw+1: bank (~r_out_par, r_out_half_c)。
++    wire [63:0] q_cur = r_out_par ? (r_out_half   ? q_o1 : q_o0) : (r_out_half   ? q_e1 : q_e0);
++    wire [63:0] q_nxt = r_out_par ? (r_out_half_c ? q_e1 : q_e0) : (r_out_half_c ? q_o1 : q_o0);
++    wire [63:0] w_w   = q_cur;   // ring 字 rw
++    wire [63:0] w_w1  = q_nxt;   // ring 字 rw+1 (mod ring)
++    wire [3:0]  ro4   = {1'b0, r_sel[2:0]};
++    wire [5:0]  rsh_l = ro4 << 3;               // 8*ro
++    wire [6:0]  rsh_h = (4'd8 - ro4) << 3;      // 8*(8-ro)
++    assign r_data = (w_w << rsh_l) | ((ro4 == 0) ? 64'h0 : (w_w1 >> rsh_h));
+ endmodule
+diff --git a/rtl/tcp_tx_frame.v b/rtl/tcp_tx_frame.v
+index 7fc1576b..3e1c7c77 100644
+--- a/rtl/tcp_tx_frame.v
++++ b/rtl/tcp_tx_frame.v
+@@ -144,12 +144,12 @@ module tcp_tx_frame (
+     //     读数据 `ext_retx_r_data` 按 retx_ram 的 2 拍读延迟语义回送。
+     output wire        ext_retx_wr_en,
+     output wire [3:0]  ext_retx_w_conn,
+-    output wire [15:0] ext_retx_w_seq,
++    output wire [16:0] ext_retx_w_seq,
+     output wire [63:0] ext_retx_w_data,
+     output wire [3:0]  ext_retx_w_n,
+     output wire        ext_retx_rd_en,
+     output wire [3:0]  ext_retx_r_conn,
+-    output wire [15:0] ext_retx_r_seq,
++    output wire [16:0] ext_retx_r_seq,
+     input  wire [63:0] ext_retx_r_data,
+     // 帧字流输出 (接 mac_tx_64)
+     output reg  [63:0] m_axis_tdata,
+@@ -919,7 +919,7 @@ module tcp_tx_frame (
+                                (rb_snd_nxt != retx_hi) &&
+                                ((retx_hi - rb_snd_nxt) < 32'h8000_0000);
+     wire        rd_tap = ring_start || (ring_act && (beat_cnt < nbeats));
+-    wire [15:0] r_tap_seq = ring_start ? rb_snd_nxt[15:0] : ring_seq[15:0];
++    wire [16:0] r_tap_seq = ring_start ? rb_snd_nxt[16:0] : ring_seq[16:0];
+     wire [11:0] plen_preset = (ring_delta >= 32'd1460) ? 12'd1460 : ring_delta[11:0];
+ 
+     // ---- 载荷写口 (活帧 + 重放共写当前接收 bank) ----
+@@ -1090,11 +1090,11 @@ module tcp_tx_frame (
+     //   ⇒ 扫描拍上 `rd_tap ≡ 0` (设计件 §2.3 第一条)。
+     //   读延迟 2 拍 (retx_ram.v:92-105 地址入口寄存 + :138-146 读拍):
+     //   请求拍 T ⇒ 地址拍 T+1 ⇒ `r_data` 在 **T+2** 有效 ⇒ §2.3 的"T+2 只捕获数据"。
+-    //   ⛔ 读地址 = `snd_una[15:0]`; 该字节必在环内 (§2.2-3: 61439+1508 < 65536,
++    //   ⛔ 读地址 = `snd_una[16:0]`; 该字节必在环内 (§2.2-3: 61439+1508 < 131072,
+     //      余量 ≈2589 B) ⇒ 读口**只读**, 不碰 LFSR/ring 写口。
+     wire        rd_en_m = rd_tap || ps_rd;
+     wire [3:0]  r_conn_m = ps_rd ? scan_id : retx_id_r;
+-    wire [15:0] r_seq_m  = ps_rd ? rb_snd_una[15:0] : r_tap_seq;
++    wire [16:0] r_seq_m  = ps_rd ? rb_snd_una[16:0] : r_tap_seq;
+     wire [63:0] ring_d_i;
+     generate
+         if (EXTERNAL_RETX) begin : g_retx_ext
+@@ -1102,7 +1102,7 @@ module tcp_tx_frame (
+         end else begin : g_retx_int
+             retx_ram #(.N(RETX_N)) u_retx (
+                 .clk(clk), .rst_n(rst_n),
+-                .wr_en(wr_tap), .w_conn(w_tap_conn), .w_seq(w_tap_seq[15:0]),
++                .wr_en(wr_tap), .w_conn(w_tap_conn), .w_seq(w_tap_seq[16:0]),
+                 .w_data(s_axis_tdata), .w_n(pop8(s_axis_tkeep)),
+                 .rd_en(rd_en_m), .r_conn(r_conn_m), .r_seq(r_seq_m), .r_data(ring_d_i)
+             );
+@@ -1112,7 +1112,7 @@ module tcp_tx_frame (
+     // 外部口 (EXTERNAL_RETX=0 时无消费者; 综合裁掉)
+     assign ext_retx_wr_en  = wr_tap;
+     assign ext_retx_w_conn = w_tap_conn;
+-    assign ext_retx_w_seq  = w_tap_seq[15:0];
++    assign ext_retx_w_seq  = w_tap_seq[16:0];
+     assign ext_retx_w_data = s_axis_tdata;
+     assign ext_retx_w_n    = pop8(s_axis_tkeep);
+     assign ext_retx_rd_en  = rd_en_m;
+@@ -2302,8 +2302,8 @@ module tcp_tx_frame (
+     wire [72:0] fdin_ring = {ring_fin, ring_tkeep, ring_w};
+     // ring 读口: 首读在 ring_start 拍 (地址 rb_snd_nxt), S_RING 内每拍预读下一字
+     wire        rd_tap = ring_start || (ring_act && (beat_cnt < nbeats));
+-    // P4c: ring 字节偏移 [15:0] (64KB/conn = 2^16 字节, 回绕恰在 16 位)
+-    wire [15:0] r_tap_seq = ring_start ? rb_snd_nxt[15:0] : ring_seq[15:0];
++    // R6: ring 字节偏移 [16:0] (128KB/conn = 2^17 字节, 回绕恰在 17 位)
++    wire [16:0] r_tap_seq = ring_start ? rb_snd_nxt[16:0] : ring_seq[16:0];
+     // ring 帧载荷 = min(1460, 会话剩余区间); delta<1460 时 12 位精确不截断
+     wire [11:0] plen_preset = (ring_delta >= 32'd1460) ? 12'd1460 :
+                               ring_delta[11:0];
+@@ -2315,7 +2315,7 @@ module tcp_tx_frame (
+         end else begin : g_retx_int
+             retx_ram #(.N(RETX_N)) u_retx (
+                 .clk(clk), .rst_n(rst_n),
+-                .wr_en(wr_tap), .w_conn(w_tap_conn), .w_seq(w_tap_seq[15:0]),
++                .wr_en(wr_tap), .w_conn(w_tap_conn), .w_seq(w_tap_seq[16:0]),
+                 .w_data(s_axis_tdata), .w_n(pop8(s_axis_tkeep)),
+                 .rd_en(rd_tap), .r_conn(retx_id_r), .r_seq(r_tap_seq), .r_data(ring_d_i)
+             );
+@@ -2325,7 +2325,7 @@ module tcp_tx_frame (
+     // 外部口 (EXTERNAL_RETX=0 时无消费者; 综合裁掉)
+     assign ext_retx_wr_en  = wr_tap;
+     assign ext_retx_w_conn = w_tap_conn;
+-    assign ext_retx_w_seq  = w_tap_seq[15:0];
++    assign ext_retx_w_seq  = w_tap_seq[16:0];
+     assign ext_retx_w_data = s_axis_tdata;
+     assign ext_retx_w_n    = pop8(s_axis_tkeep);
+     assign ext_retx_rd_en  = rd_tap;
+diff --git a/tb/tb_retx_ram.v b/tb/tb_retx_ram.v
+index 51711f3c..71b4d9e8 100644
+--- a/tb/tb_retx_ram.v
++++ b/tb/tb_retx_ram.v
+@@ -1,39 +1,57 @@
+ `timescale 1ns/1ps
+-// tb_retx_ram: retx_ram 单元测试。
+-// 字节级参考模型 ref[conn][ring byte] 随每拍 wr_en 更新 (byte k = w_data[63-8k -: 8])。
+-// 读校验: r_seq 处读 8 字节 (跨字/跨 ring 末端回卷) 与 ref 全等。
+-// P4c: ring 16KB/conn -> 64KB/conn, 字节偏移 [15:0] (模 2^16), 末端 = 0xFFFF。
+-// 组 A: seq 偏移 0..7 x n 1..8 (偶/奇 ring 字); B: LFSR 伪随机 2000 写后回读;
+-// C: ring 末端回卷; D: 双连接交错; E: 读延迟恰 2 拍 (+ 空闲保持); F: 复位后一致性。
+-// P4c 步骤 3 (2026-09-12): 读地址入口寄存 (rd_en 门控) => 读延迟 1 拍 -> 2 拍;
+-//   调用方 (tcp_tx_frame S_RING) 写窗口后移 1 拍, 组 G 已按 2 拍重写。
+-// 任一处失配 $fatal(conn, seq, exp, got); 每组通过仅打一行 PASS。
+-// 驱动纪律: 全部在 @(posedge clk) 后 #1 变更输入 (阻塞赋值与 DUT 同拍竞争会丢写,
+-// 见 CLAUDE.md 教训 #3)。DUT 信号采样发生在 posedge, #1 保证值已稳定。
++// tb_retx_ram: retx_ram unit test, R6 edition (2026-12-06: 64 KiB -> 128 KiB ring).
++//
++//   DUT_FIX = retx_ram #(.N(16), .RING_X2(1))  -- 128 KiB ring (product C4 pool path)
++//   DUT_LEG = retx_ram #(.N(16), .RING_X2(0))  -- 64 KiB ring with the PRE-R6 address
++//                                                math (PW=12/DEPTH=N*4096) => alias
++//                                                negative control.
++//
++// Groups A..G = the pre-R6 seven groups (widths and ring end updated to 128 KiB);
++//   group E still asserts the read latency is EXACTLY 2 cycles.
++// Group H = R6 discriminator:
++//   H1 alias: write A at seq 0, B at seq 0x10000.  LEG: read 0 => B (alias);
++//             FIX: read 0 => A and read 0x10000 => B.
++//   H2 wrap : marker M at 0, then an 8-byte write W at 0xFFFC.  LEG's second word
++//             wraps to ring offset 0 (read 0 => low half of W); FIX keeps offset 0
++//             intact (read 0 => M) and returns W at 0xFFFC.
++//   H3 low-range equivalence: random writes with seq < 0xFE00 -> FIX and LEG read
++//             outputs are byte-identical (proves only the ring depth changed).
++//
++// Driver discipline: every stimulus changes inputs at #1 after a posedge
++// (blocking assignment racing the DUT is the classic lost-write bug).
+ module tb_retx_ram;
+ 
+     reg        clk = 0, rst_n = 0;
+     reg        wr_en = 0, rd_en = 0;
+     reg  [3:0] w_conn = 0, r_conn = 0;
+-    reg  [15:0] w_seq = 0, r_seq = 0;
++    reg  [16:0] w_seq = 0, r_seq = 0;
+     reg  [63:0] w_data = 0;
+-    reg  [3:0] w_n = 0;
+-    wire [63:0] r_data;
++    reg  [3:0]  w_n = 0;
++    wire [63:0] r_data, r_data_leg;
+ 
+-    retx_ram dut (
++    retx_ram #(.N(16), .RING_X2(1)) dut (
+         .clk(clk), .rst_n(rst_n), .wr_en(wr_en), .w_conn(w_conn), .w_seq(w_seq),
+         .w_data(w_data), .w_n(w_n), .rd_en(rd_en), .r_conn(r_conn), .r_seq(r_seq),
+         .r_data(r_data)
+     );
+ 
++    // Negative control: same RTL, pre-R6 64 KiB address math.
++    retx_ram #(.N(16), .RING_X2(0)) dut_leg (
++        .clk(clk), .rst_n(rst_n), .wr_en(wr_en), .w_conn(w_conn), .w_seq(w_seq),
++        .w_data(w_data), .w_n(w_n), .rd_en(rd_en), .r_conn(r_conn), .r_seq(r_seq),
++        .r_data(r_data_leg)
++    );
++
+     always #5 clk = ~clk;
+ 
+-    // ---- 参考模型与轨迹 ----
+-    reg [7:0] ref [0:15][0:65535];
++    localparam [16:0] RING_END = 17'h1FFFF;   // 128 KiB ring end
++
++    // ---- reference model (128 KiB ring) ----
++    reg [7:0] ref [0:15][0:131071];
+     integer   i;
+-    reg [31:0] lfsr = 32'h8F3E_9C71;         // 确定性 LFSR (无 $random)
++    reg [31:0] lfsr = 32'h8F3E_9C71;
+     reg [3:0]  tc [0:4095];
+-    reg [15:0] ts [0:4095];
++    reg [16:0] ts [0:4095];
+     reg [3:0]  tn [0:4095];
+     integer    nt;
+ 
+@@ -41,22 +59,23 @@ module tb_retx_ram;
+         nxt = {s[30:0], s[31] ^ s[21] ^ s[1] ^ s[0]};
+     endfunction
+ 
+-    // ---- 写: 1 拍使能并更新参考模型 ----
+-    task t_write(input [3:0] c, input [15:0] s, input [3:0] n, input [63:0] d);
++    // write: one enable cycle; drives BOTH DUTs identically.
++    task t_write(input [3:0] c, input [16:0] s, input [3:0] n, input [63:0] d);
+         integer k;
+     begin
+         @(posedge clk); #1;
+         wr_en = 1; w_conn = c; w_seq = s; w_n = n; w_data = d;
+         for (k = 0; k < n; k = k + 1)
+-            ref[c][(s + k) & 16'hFFFF] = (d >> (8 * (7 - k))) & 8'hFF;
++            ref[c][(s + k) & 17'h1FFFF] = (d >> (8 * (7 - k))) & 8'hFF;
+         @(posedge clk); #1;
+         wr_en = 0;
+     end
+     endtask
+ 
+-    // ---- 读: rd_en 1 拍, 此后第 2 个 posedge 后采样 r_data ----
+-    // P4c 步骤 3: 地址于 rd_en 拍末入 ra_e_r, 次拍读出 (rd_d1) => 数据第 2 拍有效。
+-    task t_read(input [3:0] c, input [15:0] s, output [63:0] v);
++    reg [63:0] v_leg;   // last read of the legacy arm
++
++    // read: rd_en 1 cycle, data valid 2 posedges after the request (unchanged R6).
++    task t_read(input [3:0] c, input [16:0] s, output [63:0] v);
+     begin
+         @(posedge clk); #1;
+         rd_en = 1; r_conn = c; r_seq = s;
+@@ -64,20 +83,19 @@ module tb_retx_ram;
+         rd_en = 0;
+         @(posedge clk); #1;
+         v = r_data;
++        v_leg = r_data_leg;
+     end
+     endtask
+ 
+-    // ---- 期望 8 字节 (自 r_seq 起, ring 回卷) ----
+-    task t_exp(input [3:0] c, input [15:0] s, output [63:0] e);
++    task t_exp(input [3:0] c, input [16:0] s, output [63:0] e);
+         integer k;
+     begin
+         e = 64'h0;
+-        for (k = 0; k < 8; k = k + 1) e = (e << 8) | ref[c][(s + k) & 16'hFFFF];
++        for (k = 0; k < 8; k = k + 1) e = (e << 8) | ref[c][(s + k) & 17'h1FFFF];
+     end
+     endtask
+ 
+-    // ---- 校验读 == ref, 失配即 $fatal ----
+-    task t_verify(input integer gid, input [3:0] c, input [15:0] s);
++    task t_verify(input integer gid, input [3:0] c, input [16:0] s);
+         reg [63:0] v, e;
+     begin
+         t_read(c, s, v);
+@@ -88,16 +106,31 @@ module tb_retx_ram;
+     end
+     endtask
+ 
++    // Verify FIX against ref AND both arms byte-identical (low 64 KiB only).
++    task t_verify_pair(input integer gid, input [3:0] c, input [16:0] s);
++        reg [63:0] v, e;
++    begin
++        t_read(c, s, v);
++        t_exp(c, s, e);
++        if (v !== e)
++            $fatal(1, "GRP%0d FIX FAIL: conn=%0d seq=%0d exp=%016h got=%016h",
++                   gid, c, s, e, v);
++        if (v_leg !== e)
++            $fatal(1, "GRP%0d LEG FAIL: conn=%0d seq=%0d exp=%016h leg=%016h",
++                   gid, c, s, e, v_leg);
++    end
++    endtask
++
+     integer o, n, wb, it, k;
+-    reg [63:0] dat, exp, v1;
++    reg [63:0] dat, exp, v1, v2;
+ 
+     initial begin
+-        // ref 不预清零: 未写字节 = X, 与真实 reg array 初值一致 (X===X 判定相等)
++        // ref is not pre-cleared: unwritten bytes are X, matching reg-array X.
+         repeat (4) @(posedge clk);
+         #1 rst_n = 1;
+         @(posedge clk); #1;
+ 
+-        // ================= 组 A: 偏移 0..7 x n 1..8, 偶/奇 ring 字 =================
++        // ================= group A: o x n exhaustive =================
+         for (wb = 0; wb < 2; wb = wb + 1) begin
+             for (o = 0; o < 8; o = o + 1) begin
+                 for (n = 1; n <= 8; n = n + 1) begin
+@@ -105,21 +138,37 @@ module tb_retx_ram;
+                     for (i = 0; i < n; i = i + 1)
+                         dat = (dat << 8) | ((8 * (4 * wb + o) + 8 * n + i + 1) & 8'hFF);
+                     t_write(0, 8 * wb + o, n, dat);
+-                    t_verify(0, 0, 8 * wb + o);            // 同偏移回读
+-                    if (o + n < 16) t_verify(0, 0, 8 * wb + o + n);  // 溢出字节采样
++                    t_verify(0, 0, 8 * wb + o);
++                    if (o + n < 16) t_verify(0, 0, 8 * wb + o + n);
+                 end
+             end
+         end
+         $display("GRP A (exhaustive o x n)           : PASS");
+ 
+-        // ================= 组 B: LFSR 随机 2000 写 + 回读 =================
++        // ================= group H3: low-64K FIX==LEG =================
++        // MUST run before any write beyond 64 KiB: the legacy arm wraps those
++        // into the low range (that is exactly its pre-R6 behaviour) and would
++        // destroy the equivalence premise.  At this point both arms have only
++        // seen group A (identical writes), so their low 64 KiB is identical.
++        for (it = 0; it < 400; it = it + 1) begin
++            lfsr = nxt(lfsr);
++            w_conn = lfsr[3:0];
++            w_seq  = {7'd0, lfsr[6:0], 3'd0};          // 0x000..0x3F8, 8-byte aligned
++            w_n    = 1 + lfsr[9:7];
++            lfsr = nxt(lfsr);
++            t_write(w_conn, w_seq, w_n, {lfsr, ~lfsr});
++            t_verify_pair(7, w_conn, w_seq);
++        end
++        $display("GRP H3 (low-64K FIX==LEG)         : PASS");
++
++        // ================= group B: LFSR random 2000 write/read =================
+         nt = 0;
+         for (it = 0; it < 2000; it = it + 1) begin
+             lfsr = nxt(lfsr);
+             w_conn = lfsr[17:14];
+-            w_seq  = ((it % 40) == 0) ? (16'hFFF0 | lfsr[3:0]) : lfsr[15:0];
++            w_seq  = ((it % 40) == 0) ? (17'h1FFF0 | lfsr[3:0]) : lfsr[16:0];
+             w_n    = 1 + lfsr[22:20];
+-            lfsr = nxt(lfsr);              // 数据 = 下一状态, 与地址位解相关
++            lfsr = nxt(lfsr);
+             t_write(w_conn, w_seq, w_n, lfsr);
+             tc[nt] = w_conn; ts[nt] = w_seq; tn[nt] = w_n;
+             if (nt < 4095) nt = nt + 1;
+@@ -128,91 +177,80 @@ module tb_retx_ram;
+             t_verify(1, tc[i], ts[i]);
+         $display("GRP B (LFSR 2000 random write/read): PASS");
+ 
+-        // ================= 组 C: ring 末端回卷 =================
+-        dat = 64'h11_22_33_44_55_66_77_88; t_write(0, 16'hFFF8, 8, dat);   // 字 8191 整字
+-        dat = 64'hAA_BB_CC_DD_EE_FF_01_02; t_write(0, 16'hFFFC, 8, dat);   // 跨末端溢出
+-        dat = 64'h0F_1E_2D_3C_4B_5A_69_78; t_write(0, 16'hFFFF, 5, dat);   // o=7 溢到 0..3
+-        t_verify(2, 0, 16'hFFF8);
+-        t_verify(2, 0, 16'hFFFC);
+-        t_verify(2, 0, 16'hFFFF);
+-        t_verify(2, 0, 16'hFFFD);
+-        t_verify(2, 0, 0);               // 溢出落点 (字 0 已被 5B 写覆盖低 4 字节)
+-        dat = 64'hDE_AD_BE_EF_CA_FE_BA_BE; t_write(1, 16'hFFFF, 8, dat);   // 他 conn
+-        t_verify(2, 1, 16'hFFFF);
+-        $display("GRP C (ring wrap 65535)            : PASS");
+-
+-        // ================= 组 D: 双连接交错 =================
++        // ================= group C: ring end wrap (0x1FFFF) =================
++        dat = 64'h11_22_33_44_55_66_77_88; t_write(0, 17'h1FFF8, 8, dat);
++        dat = 64'hAA_BB_CC_DD_EE_FF_01_02; t_write(0, 17'h1FFFC, 8, dat);
++        dat = 64'h0F_1E_2D_3C_4B_5A_69_78; t_write(0, 17'h1FFFF, 5, dat);
++        t_verify(2, 0, 17'h1FFF8);
++        t_verify(2, 0, 17'h1FFFC);
++        t_verify(2, 0, 17'h1FFFF);
++        t_verify(2, 0, 17'h1FFFD);
++        t_verify(2, 0, 0);                 // spill lands at ring offset 0
++        dat = 64'hDE_AD_BE_EF_CA_FE_BA_BE; t_write(1, 17'h1FFFF, 8, dat);
++        t_verify(2, 1, 17'h1FFFF);
++        $display("GRP C (ring wrap 131071)          : PASS");
++
++        // ================= group D: two-conn interleave =================
+         dat = 64'h01_23_45_67_89_AB_CD_EF; t_write(3, 9, 4, dat);
+-        dat = 64'hFE_DC_BA_98_76_54_32_10; t_write(11, 65532, 8, dat);
++        dat = 64'hFE_DC_BA_98_76_54_32_10; t_write(11, 17'h1FFFC, 8, dat);
+         t_verify(3, 3, 9);
+-        t_verify(3, 11, 65532);
+-        dat = 64'h12_34_56_78_9A_BC_DE_F0; t_write(3, 65535, 6, dat);
++        t_verify(3, 11, 17'h1FFFC);
++        dat = 64'h12_34_56_78_9A_BC_DE_F0; t_write(3, 17'h1FFFF, 6, dat);
+         dat = 64'h0F_ED_CB_A9_87_65_43_21; t_write(11, 0, 7, dat);
+         t_verify(3, 11, 0);
+-        t_verify(3, 3, 65535);
+-        t_verify(3, 3, 9);               // 旧数据未受他 conn 干扰
+-        t_verify(3, 11, 65532);
+-        $display("GRP D (two-conn interleave)        : PASS");
+-
+-        // ================= 组 E: 读延迟恰 2 拍 + 空闲保持 =================
+-        // 语义 (P4c 步骤 3, 读地址入口寄存): rd_en + 稳定 r_seq 于拍内保持, 地址于
+-        // 该拍末入 ra_e_r、次拍读出 => 第 2 个 posedge 后 r_data 有效; 第 1 个沿后仍
+-        // 为旧读数 (延迟非 1), 撤销 rd_en 后保持读数 (非每拍重读)。
++        t_verify(3, 3, 17'h1FFFF);
++        t_verify(3, 3, 9);
++        t_verify(3, 11, 17'h1FFFC);
++        $display("GRP D (two-conn interleave)       : PASS");
++
++        // ================= group E: read latency exactly 2 cycles =================
+         t_write(0, 300, 8, 64'hA0_A1_A2_A3_A4_A5_A6_A7);
+         t_write(0, 400, 8, 64'hB0_B1_B2_B3_B4_B5_B6_B7);
+-        t_verify(4, 0, 300);                    // 预热读 A
+-        t_exp(0, 400, exp);                     // exp = B0..B7
++        t_verify(4, 0, 300);                    // warm-up
++        t_exp(0, 400, exp);
+         @(posedge clk); #1;
+         rd_en = 1; r_conn = 0; r_seq = 400;
+-        #2 v1 = r_data;                         // 采样沿前: 不得已是 B (0 延迟违例)
++        #2 v1 = r_data;
+         if (v1 === exp)
+             $fatal(1, "GRP4 FAIL: latency<1 (early=%016h)", v1);
+         @(posedge clk); #1;
+-        v1 = r_data;                            // 1 拍后: 仍非 B (延迟非 1)
++        v1 = r_data;
+         if (v1 === exp)
+-            $fatal(1, "GRP4 FAIL: latency<2 conn=0 seq=400 got=%016h", v1);
++            $fatal(1, "GRP4 FAIL: latency<2 got=%016h", v1);
+         @(posedge clk); #1;
+-        v1 = r_data;                            // 恰 2 拍后有效
++        v1 = r_data;
+         if (v1 !== exp)
+-            $fatal(1, "GRP4 FAIL: latency!=2 conn=0 seq=400 exp=%016h got=%016h", exp, v1);
++            $fatal(1, "GRP4 FAIL: latency!=2 exp=%016h got=%016h", exp, v1);
+         rd_en = 0; r_seq = 0;
+         @(posedge clk); #1;
+-        v1 = r_data;                            // rd 已撤: 保持上一读数 (无重读/漂移)
++        v1 = r_data;
+         if (v1 !== exp)
+             $fatal(1, "GRP4 FAIL: no-hold exp=%016h got=%016h", exp, v1);
+         @(posedge clk); #1;
+-        v1 = r_data;                            // 再 1 拍仍保持
++        v1 = r_data;
+         if (v1 !== exp)
+             $fatal(1, "GRP4 FAIL: drift exp=%016h got=%016h", exp, v1);
+-        $display("GRP E (latency exactly 2 cyc)      : PASS");
++        $display("GRP E (latency exactly 2 cyc)     : PASS");
+ 
+-        // ================= 组 F: 复位后一致性 =================
++        // ================= group F: reset consistency =================
+         dat = 64'hC0_C1_C2_C3_C4_C5_C6_C7; t_write(7, 123, 8, dat);
+-        dat = 64'hD0_D1_D2_D3_D4_D5_D6_D7; t_write(7, 65532, 8, dat);
+-        t_verify(5, 7, 123);                    // 复位前可读
++        dat = 64'hD0_D1_D2_D3_D4_D5_D6_D7; t_write(7, 17'h1FFFC, 8, dat);
++        t_verify(5, 7, 123);
+         @(posedge clk); #1;
+-        rd_en = 1;                              // 复位期间读口保持使能
++        rd_en = 1;
+         rst_n = 0;
+         repeat (3) @(posedge clk);
+         #1 rst_n = 1;
+         rd_en = 0;
+         @(posedge clk); #1;
+-        t_verify(5, 7, 123);                    // mem 不清零: 复位后仍一致
+-        t_verify(5, 7, 65532);
+-        t_verify(5, 7, 65535);
+-        dat = 64'hE0_E1_E2_E3_E4_E5_E6_E7; t_write(7, 124, 8, dat);   // 复位后继续写读
++        t_verify(5, 7, 123);
++        t_verify(5, 7, 17'h1FFFC);
++        t_verify(5, 7, 17'h1FFFF);
++        dat = 64'hE0_E1_E2_E3_E4_E5_E6_E7; t_write(7, 124, 8, dat);
+         t_verify(5, 7, 124);
+-        $display("GRP F (reset consistency)          : PASS");
+-
+-        // ================= 组 G: 流式连续读 (S_RING 用法) =================
+-        // 写 9 个模式于 conn2 seq=8k (k=0..8), 然后连续读 (rd_en 恒 1,
+-        // r_seq 每拍推进 8, 无空闲) — 正是 retx 回放 (S_RING) 的读模式:
+-        // S_RING 每拍发 rd_en+新地址 (预读), 但数据晚 2 拍出 (P4c 步骤 3 地址入口
+-        // 寄存), 故拍 C(j) 消费的是 C(j-2) 呈现地址的字 — 调用方写窗口整体后移
+-        // 1 拍。每拍两采样:
+-        // (a) 拍起点: 输出 = 2 拍前地址的字 — 延迟语义;
+-        // (b) 同拍 r_seq 已推进到下一字: 输出必须不变 (q/r_sel 均为寄存器) —
+-        //     组合 r_sel 时选择超前 q 1 拍 → 此处全错位 (静态读测不到)。
++        $display("GRP F (reset consistency)         : PASS");
++
++        // ================= group G: streaming back-to-back reads =================
+         for (k = 0; k < 9; k = k + 1) begin
+             dat = 64'h0;
+             for (i = 0; i < 8; i = i + 1)
+@@ -220,24 +258,24 @@ module tb_retx_ram;
+             t_write(2, 8 * k, 8, dat);
+         end
+         @(posedge clk); #1;
+-        rd_en = 1; r_conn = 2; r_seq = 0;   // C0: 呈现地址 0
++        rd_en = 1; r_conn = 2; r_seq = 0;
+         @(posedge clk); #1;
+-        r_seq = 8;                          // C1: 呈现地址 8 (C0 的 0 已入 ra_e_r)
++        r_seq = 8;
+         for (k = 0; k < 8; k = k + 1) begin
+-            @(posedge clk); #1;             // C(k+2) 起点: 输出 = C(k) 呈现地址 8k 的字
++            @(posedge clk); #1;
+             v1 = r_data;
+             t_exp(2, 8 * k, exp);
+             if (v1 !== exp)
+                 $fatal(1, "GRP6 FAIL: stream k=%0d addr=%0d exp=%016h got=%016h",
+                        k, 8 * k, exp, v1);
+-            r_seq = 8 * (k + 2);            // 同拍推进: 输出必须仍为 8k 的字
++            r_seq = 8 * (k + 2);
+             #1;
+             v1 = r_data;
+             if (v1 !== exp)
+-                $fatal(1, "GRP6 FAIL: select-race k=%0d addr=%0d exp=%016h got=%016h",
+-                       k, 8 * k, exp, v1);
++                $fatal(1, "GRP6 FAIL: select-race k=%0d exp=%016h got=%016h",
++                       k, exp, v1);
+         end
+-        rd_en = 0; r_seq = 0;               // 撤读: 末读数 (在飞地址 64) 须保持
++        rd_en = 0; r_seq = 0;
+         repeat (2) begin
+             @(posedge clk); #1;
+             v1 = r_data;
+@@ -247,7 +285,40 @@ module tb_retx_ram;
+         end
+         $display("GRP G (streaming back-to-back reads): PASS");
+ 
+-        $display("ALL 7 GROUPS PASS");
++        // ================= group H: R6 alias / wrap / equivalence =================
++        // H1: constant 64 KiB alias.  Both arms get the same two writes.
++        dat = 64'hA1_A2_A3_A4_A5_A6_A7_A8;
++        t_write(0, 17'h00000, 8, dat);
++        dat = 64'hB1_B2_B3_B4_B5_B6_B7_B8;
++        t_write(0, 17'h10000, 8, dat);
++        t_read(0, 17'h00000, v1);
++        if (v1 !== 64'hA1_A2_A3_A4_A5_A6_A7_A8)
++            $fatal(1, "GRP H1 FIX FAIL: seq0 aliased exp=A got=%016h", v1);
++        if (v_leg !== 64'hB1_B2_B3_B4_B5_B6_B7_B8)
++            $fatal(1, "GRP H1 NEGCTL FAIL: LEG must alias (exp=B) got=%016h", v_leg);
++        t_read(0, 17'h10000, v1);
++        if (v1 !== 64'hB1_B2_B3_B4_B5_B6_B7_B8)
++            $fatal(1, "GRP H1 FIX FAIL: seq 0x10000 exp=B got=%016h", v1);
++        $display("GRP H1 (64K alias: LEG aliases, FIX does not): PASS");
++
++        // H2: a write crossing 65,536 must NOT clobber ring offset 0 on FIX.
++        t_write(0, 17'h00000, 8, 64'h11_11_11_11_11_11_11_11);   // marker M
++        t_write(0, 17'h0FFFC, 8, 64'h22_33_44_55_66_77_88_99);   // W, crosses 0x10000
++        t_read(0, 17'h00000, v1);
++        if (v1 !== 64'h11_11_11_11_11_11_11_11)
++            $fatal(1, "GRP H2 FIX FAIL: offset0 clobbered exp=M got=%016h", v1);
++        if (v_leg !== 64'h66_77_88_99_11_11_11_11 && v_leg !== 64'h66_77_88_99_00_00_00_00)
++            $fatal(1, "GRP H2 NEGCTL FAIL: LEG must wrap W low half to 0, got=%016h", v_leg);
++        t_read(0, 17'h0FFFC, v1);
++        if (v1 !== 64'h22_33_44_55_66_77_88_99)
++            $fatal(1, "GRP H2 FIX FAIL: seq 0xFFFC exp=W got=%016h", v1);
++        // Re-sync both arms at ring offset 0..7 (H2 deliberately left LEG's
++        // offset 0 clobbered by its wrap).  From here on the two memories are
++        // identical in the low 64 KiB again (the H3 premise).
++        t_write(0, 17'h00000, 8, 64'h11_11_11_11_11_11_11_11);
++        $display("GRP H2 (cross-65K write: FIX keeps offset 0): PASS");
++
++        $display("ALL R6 GROUPS PASS");
+         $finish;
+     end
+ endmodule

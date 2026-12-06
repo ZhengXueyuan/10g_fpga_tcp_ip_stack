@@ -1,0 +1,87 @@
+SNAP_T 1796579833.789274212
+GEN_FAIL gen 不是恰好 +1 (0 -> 2) => 有并发写者, 本代读数不可归因
+SNAP_ABORT
+SNAP_T 1796579833.967057214
+SNAP_BEGIN A3E1 gen=3 status=0x00030056
+SNAP_STATUS gen=3 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00010001
+W73  0x144  app_stat_sw_apply      0x00000001
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579834.167902666
+SNAP_BEGIN A3E1 gen=4 status=0x00040056
+SNAP_STATUS gen=4 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00010001
+W73  0x144  app_stat_sw_apply      0x00000001
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579834.366523852
+SNAP_BEGIN A3E1 gen=5 status=0x00050056
+SNAP_STATUS gen=5 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00030001
+W73  0x144  app_stat_sw_apply      0x00000002
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579834.561822460
+SNAP_BEGIN A3E1 gen=6 status=0x00060056
+SNAP_STATUS gen=6 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00030001
+W73  0x144  app_stat_sw_apply      0x00000002
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579834.753502508
+SNAP_BEGIN A3E1 gen=7 status=0x00070056
+SNAP_STATUS gen=7 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00050001
+W73  0x144  app_stat_sw_apply      0x00000003
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579834.941049570
+SNAP_BEGIN A3E1 gen=8 status=0x00080056
+SNAP_STATUS gen=8 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00050001
+W73  0x144  app_stat_sw_apply      0x00000003
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579835.132188866
+SNAP_BEGIN A3E1 gen=9 status=0x00090056
+SNAP_STATUS gen=9 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00050001
+W73  0x144  app_stat_sw_apply      0x00000003
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579835.323773042
+SNAP_BEGIN A3E1 gen=10 status=0x000a0056
+SNAP_STATUS gen=10 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00070001
+W73  0x144  app_stat_sw_apply      0x00000004
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579835.518883554
+SNAP_BEGIN A3E1 gen=11 status=0x000b0056
+SNAP_STATUS gen=11 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00070001
+W73  0x144  app_stat_sw_apply      0x00000004
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579835.714097589
+SNAP_BEGIN A3E1 gen=12 status=0x000c0056
+SNAP_STATUS gen=12 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00090001
+W73  0x144  app_stat_sw_apply      0x00000005
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579835.907096149
+SNAP_BEGIN A3E1 gen=13 status=0x000d0056
+SNAP_STATUS gen=13 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00090001
+W73  0x144  app_stat_sw_apply      0x00000005
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579836.095428869
+SNAP_BEGIN A3E1 gen=14 status=0x000e0056
+SNAP_STATUS gen=14 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x00090001
+W73  0x144  app_stat_sw_apply      0x00000005
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579836.283096071
+SNAP_BEGIN A3E1 gen=15 status=0x000f0056
+SNAP_STATUS gen=15 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x000b0001
+W73  0x144  app_stat_sw_apply      0x00000006
+SNAP_END A3E1 nff=0 stale_words=0
+SNAP_T 1796579836.477985774
+SNAP_BEGIN A3E1 gen=16 status=0x00100056
+SNAP_STATUS gen=16 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W52  0xF0   app_tx_frames          0x000b0001
+W73  0x144  app_stat_sw_apply      0x00000006
+SNAP_END A3E1 nff=0 stale_words=0

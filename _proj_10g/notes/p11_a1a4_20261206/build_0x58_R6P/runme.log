@@ -1,0 +1,1872 @@
+
+*** Running vivado
+    with args -log wrapper_p4.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source wrapper_p4.tcl -notrace
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec  6 11:21:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source wrapper_p4.tcl -notrace
+create_project: Time (s): cpu = 00:00:38 ; elapsed = 00:00:06 . Memory (MB): peak = 538.246 ; gain = 225.590
+Command: link_design -top wrapper_p4 -part xcku5p-ffvb676-1-e
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xcku5p-ffvb676-1-e
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint 'd:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/xdma_0.dcp' for cell 'u_pcie_xdma'
+INFO: [Project 1-454] Reading design checkpoint 'd:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/pcs64.dcp' for cell 'u_pcs'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1948.777 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 15864 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 3 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/ip_0/synth/xdma_0_pcie4_ip_gt.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/ip_0/synth/xdma_0_pcie4_ip_gt.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/source/ip_pcie4_uscale_plus_impl_x0y0.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/source/ip_pcie4_uscale_plus_impl_x0y0.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/source/ip_pcie4_uscale_plus_x0y0.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/source/ip_pcie4_uscale_plus_x0y0.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/xdma_0_board.xdc] for cell 'u_pcie_xdma/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/xdma_0_board.xdc] for cell 'u_pcie_xdma/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/source/xdma_0_pcie4_uscaleplus_ip.xdc] for cell 'u_pcie_xdma/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/source/xdma_0_pcie4_uscaleplus_ip.xdc] for cell 'u_pcie_xdma/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/ip_1/synth/pcs64_gt_1.xdc] for cell 'u_pcs/inst/i_pcs64_gt_1/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/ip_1/synth/pcs64_gt_1.xdc] for cell 'u_pcs/inst/i_pcs64_gt_1/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/ip_0/synth/pcs64_gt.xdc] for cell 'u_pcs/inst/i_pcs64_gt/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/ip_0/synth/pcs64_gt.xdc] for cell 'u_pcs/inst/i_pcs64_gt/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64_board.xdc] for cell 'u_pcs/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64_board.xdc] for cell 'u_pcs/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc] for cell 'u_pcs/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:106]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:111]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:119]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:123]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:127]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:135]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:140]
+WARNING: [Vivado_Tcl 4-939] Waiver ID 'TIMING-11' object list should not be empty (perhaps an invalid wildcard was used or only unsupported objects). [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:145]
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-11' -from list should not be empty. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:163]
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc] for cell 'u_pcs/inst'
+Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_gt.xdc]
+CRITICAL WARNING: [Constraints 18-1056] Clock 'gtrefclk0' completely overrides clock 'gt_refclk_p'.
+New: create_clock -period 6.400 -name gtrefclk0 [get_ports gt_refclk_p], [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_gt.xdc:30]
+Previous: create_clock -period 6.400 [get_ports gt_refclk_p], [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/pcs64/synth/pcs64.xdc:65]
+Resolution: Review the constraint files and remove the redundant clock definition(s). If the clock constraints are not saved in a file, you can first save the constraints to an XDC file and reload the design once the constraints have been corrected.
+Finished Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_gt.xdc]
+Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p6e_pcie.xdc]
+Finished Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p6e_pcie.xdc]
+Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p6b_sysclk.xdc]
+Finished Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p6b_sysclk.xdc]
+Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_cdc.xdc]
+INFO: [Timing 38-2] Deriving generated clocks [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_cdc.xdc:36]
+Finished Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_cdc.xdc]
+Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_app8_cdc.xdc]
+Finished Parsing XDC File [D:/repo/XCKU5PMini/udp_hls_10g/board/ku5p_p7b_app8_cdc.xdc]
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/xdma_0_pcie4_ip_board.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/xdma_0_pcie4_ip_board.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/synth/xdma_0_pcie4_ip_late.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+INFO: [Vivado 12-626] No clocks found. Please use 'create_clock' or 'create_generated_clock' command to create clocks. [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/synth/xdma_0_pcie4_ip_late.xdc:73]
+WARNING: [Vivado_Tcl 4-939] Waiver ID 'TIMING-54' object list should not be empty (perhaps an invalid wildcard was used or only unsupported objects). [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/synth/xdma_0_pcie4_ip_late.xdc:73]
+Finished Parsing XDC File [d:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.gen/sources_1/ip/xdma_0/ip_0/synth/xdma_0_pcie4_ip_late.xdc] for cell 'u_pcie_xdma/inst/pcie4_ip_i/inst'
+INFO: [Project 1-1714] 13 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 52 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.080 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3643 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 3 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 35 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1232 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 9 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 49 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 200 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 15 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 649 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 1314 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 132 instances
+
+15 Infos, 11 Warnings, 1 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:02:01 ; elapsed = 00:01:18 . Memory (MB): peak = 4676.703 ; gain = 4032.406
+Command: opt_design -directive Explore
+INFO: [Vivado_Tcl 4-136] Directive used for opt_design is: Explore
+Attempting to get a license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku5p'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.871 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.146 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.274 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 1 Initialization | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.291 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.444 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 2.2 Timer Update
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 2.2 Timer Update | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:05 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:05 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 2a8a6a7a6
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:05 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 172 inverters resulting in an inversion of 2089 pins
+INFO: [Opt 31-138] Pushed 88 inverter(s) to 73294 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 29b381d3a
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Retarget | Checksum: 29b381d3a
+INFO: [Opt 31-389] Phase Retarget created 512 cells and removed 2359 cells
+INFO: [Opt 31-1021] In phase Retarget, 12 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 8 load pin(s).
+Phase 4 Constant propagation | Checksum: 2aab85949
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:13 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Constant propagation | Checksum: 2aab85949
+INFO: [Opt 31-389] Phase Constant propagation created 788 cells and removed 2458 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.132 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.129 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 5 Sweep | Checksum: 28fe88c8c
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:17 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Sweep | Checksum: 28fe88c8c
+INFO: [Opt 31-389] Phase Sweep created 2 cells and removed 6444 cells
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: u_clkgen/rel_sr[3]_BUFG_inst, Net: u_clkgen/rel_sr[3]
+Phase 6 BUFG optimization | Checksum: 255811218
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:19 . Memory (MB): peak = 4676.703 ; gain = 0.000
+BUFG optimization | Checksum: 255811218
+INFO: [Opt 31-662] Phase BUFG optimization created 1 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 255811218
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:19 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Shift Register Optimization | Checksum: 255811218
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+INFO: [Opt 31-1555] control_set_opt supports Versal devices only, and device xcku5p is unsupported
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 33db810d4
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:20 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Post Processing Netlist | Checksum: 33db810d4
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 26ac92552
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:23 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.300 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 26ac92552
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:23 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 9 Finalization | Checksum: 26ac92552
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:23 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |             512  |            2359  |                                             12  |
+|  Constant propagation         |             788  |            2458  |                                              0  |
+|  Sweep                        |               2  |            6444  |                                              0  |
+|  BUFG optimization            |               1  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 26ac92552
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:23 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.072 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+41 Infos, 11 Warnings, 1 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:43 ; elapsed = 00:00:26 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_drc -file wrapper_p4_drc_opted.rpt -pb wrapper_p4_drc_opted.pb -rpx wrapper_p4_drc_opted.rpx
+Command: report_drc -file wrapper_p4_drc_opted.rpt -pb wrapper_p4_drc_opted.pb -rpx wrapper_p4_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:16 ; elapsed = 00:00:07 . Memory (MB): peak = 4676.703 ; gain = 0.000
+generate_parallel_reports: Time (s): cpu = 00:00:16 ; elapsed = 00:00:07 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.171 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.206 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.261 . Memory (MB): peak = 4676.703 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Command: place_design -directive Auto_1
+Attempting to get a license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Vivado_Tcl 4-2302] The placer was invoked with the 'Auto_1' directive.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.074 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 26272e709
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.107 . Memory (MB): peak = 4676.703 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.073 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 172c6ccb1
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:09 . Memory (MB): peak = 4676.703 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1b50c7d6d
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:42 . Memory (MB): peak = 5778.344 ; gain = 1101.641
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1b50c7d6d
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:42 . Memory (MB): peak = 5778.344 ; gain = 1101.641
+Phase 1 Placer Initialization | Checksum: 1b50c7d6d
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:43 . Memory (MB): peak = 5778.344 ; gain = 1101.641
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+INFO: [Place 30-1947] Predicted directive using ML models is: ExtraNetDelay_high
+
+Phase 2.1.1 Partition Driven Placement
+
+Phase 2.1.1.1 PBP: Partition Driven Placement
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 1c44c6693
+
+Time (s): cpu = 00:03:47 ; elapsed = 00:01:39 . Memory (MB): peak = 5948.250 ; gain = 1271.547
+
+Phase 2.1.1.2 PBP: Clock Region Placement
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 21ec001f7
+
+Time (s): cpu = 00:03:51 ; elapsed = 00:01:44 . Memory (MB): peak = 5948.250 ; gain = 1271.547
+
+Phase 2.1.1.3 PBP: Compute Congestion
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 21ec001f7
+
+Time (s): cpu = 00:04:12 ; elapsed = 00:01:49 . Memory (MB): peak = 6174.566 ; gain = 1497.863
+
+Phase 2.1.1.4 PBP: UpdateTiming
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 1e26602c6
+
+Time (s): cpu = 00:04:33 ; elapsed = 00:01:59 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+
+Phase 2.1.1.5 PBP: Add part constraints
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 1e26602c6
+
+Time (s): cpu = 00:04:33 ; elapsed = 00:01:59 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+Phase 2.1.1 Partition Driven Placement | Checksum: 1e26602c6
+
+Time (s): cpu = 00:04:33 ; elapsed = 00:01:59 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+Phase 2.1 Floorplanning | Checksum: 183c6d0c6
+
+Time (s): cpu = 00:04:33 ; elapsed = 00:01:59 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 183c6d0c6
+
+Time (s): cpu = 00:04:34 ; elapsed = 00:01:59 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 1813740b1
+
+Time (s): cpu = 00:04:35 ; elapsed = 00:02:00 . Memory (MB): peak = 6222.277 ; gain = 1545.574
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 2f59bbfca
+
+Time (s): cpu = 00:17:53 ; elapsed = 00:06:19 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 2d45b86aa
+
+Time (s): cpu = 00:18:22 ; elapsed = 00:06:29 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 47 LUTNM shape to break, 19922 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 7, two critical 40, total 47, new lutff created 4
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 7822 nets or LUTs. Breaked 47 LUTs, combined 7775 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-1030] Pass 1. Identified 354 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 123 nets.  Re-placed 647 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 123 nets or cells. Created 67 new cells, deleted 88 existing cells and moved 647 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.505 . Memory (MB): peak = 6885.836 ; gain = 0.000
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1080 to 121 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 121.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1088 to 129 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 129.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1098 to 139 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 139.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1081 to 130 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 130.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1071 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-76] Pass 1. Identified 3 candidate nets for fanout optimization.
+INFO: [Physopt 32-81] Processed net u_tcp_echo/u_fifo/wptr_reg[4]_rep__0_n_52. Replicated 8 times.
+INFO: [Physopt 32-81] Processed net u_tcp_echo/u_fifo/wptr_reg[3]_rep__0_n_52. Replicated 8 times.
+INFO: [Physopt 32-232] Optimized 2 nets. Created 16 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 16 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.110 . Memory (MB): peak = 6885.836 ; gain = 0.000
+INFO: [Physopt 32-46] Identified 3 candidate nets for critical-cell optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.075 . Memory (MB): peak = 6885.836 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |           47  |           7775  |                  7822  |           0  |           1  |  00:00:07  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |           67  |             88  |                   123  |           0  |           1  |  00:00:14  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Fanout                                           |           16  |              0  |                     2  |           0  |           1  |  00:00:01  |
+|  Critical Cell                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |          130  |           7863  |                  7947  |           0  |          12  |  00:00:24  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 2a0d6de86
+
+Time (s): cpu = 00:19:05 ; elapsed = 00:07:02 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+Phase 2.5 Global Place Phase2 | Checksum: 1aae23d3f
+
+Time (s): cpu = 00:20:11 ; elapsed = 00:07:25 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+Phase 2 Global Placement | Checksum: 1aae23d3f
+
+Time (s): cpu = 00:20:11 ; elapsed = 00:07:25 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 2767fba8f
+
+Time (s): cpu = 00:20:48 ; elapsed = 00:07:39 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 24e526e40
+
+Time (s): cpu = 00:21:14 ; elapsed = 00:07:50 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 26531799d
+
+Time (s): cpu = 00:22:49 ; elapsed = 00:08:25 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.3.2 Slice Area Swap
+
+Phase 3.3.2.1 Slice Area Swap Initial
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 2488ecaae
+
+Time (s): cpu = 00:23:38 ; elapsed = 00:09:03 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+Phase 3.3.2 Slice Area Swap | Checksum: 2488ecaae
+
+Time (s): cpu = 00:23:38 ; elapsed = 00:09:03 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+Phase 3.3 Small Shape DP | Checksum: 216ec0a9b
+
+Time (s): cpu = 00:24:50 ; elapsed = 00:09:23 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 240ef0617
+
+Time (s): cpu = 00:25:01 ; elapsed = 00:09:33 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 29e2895c4
+
+Time (s): cpu = 00:25:03 ; elapsed = 00:09:34 . Memory (MB): peak = 6885.836 ; gain = 2209.133
+
+Phase 3.6 Fast Optimization
+Phase 3.6 Fast Optimization | Checksum: 2240e7e9a
+
+Time (s): cpu = 00:26:56 ; elapsed = 00:10:17 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Phase 3 Detail Placement | Checksum: 2240e7e9a
+
+Time (s): cpu = 00:26:58 ; elapsed = 00:10:17 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 2c2c99f4c
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.974 | TNS=-390.869 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1f158231c
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:01 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Place 46-35] Processed net u_clkgen/rel_sr_reg[3]_0, inserted BUFG to drive 22162 loads.
+INFO: [Place 46-34] Processed net u_pcie_xdma/inst/pcie4_ip_i/inst/user_reset, BUFG insertion was skipped due to possible timing degradation.
+INFO: [Place 46-35] Processed net u_appclkgen/rel_sr[3], inserted BUFG to drive 5613 loads.
+INFO: [Place 46-34] Processed net u_pcie_regs/snap_valid_all, BUFG insertion was skipped due to possible timing degradation.
+INFO: [Place 46-35] Processed net u_snap_p7bdp/rstb_sync[1], inserted BUFG to drive 1434 loads.
+INFO: [Place 46-35] Processed net u_snap_p7bdp/update_b, inserted BUFG to drive 1431 loads.
+INFO: [Place 46-35] Processed net u_slow_rx/hls_rst_n_r_reg_0, inserted BUFG to drive 1296 loads.
+INFO: [Place 46-34] Processed net u_snap_seq/dout[1151]_i_1_n_52, BUFG insertion was skipped due to possible timing degradation.
+INFO: [Place 46-56] BUFG insertion identified 8 candidate nets. Inserted BUFG: 5, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 3, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 229250bf5
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:09 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 29412e2b9
+
+Time (s): cpu = 00:28:46 ; elapsed = 00:10:57 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-0.065. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 2a9dee81f
+
+Time (s): cpu = 00:44:02 ; elapsed = 00:26:08 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+
+Time (s): cpu = 00:44:02 ; elapsed = 00:26:08 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Phase 4.1 Post Commit Optimization | Checksum: 2a9dee81f
+
+Time (s): cpu = 00:44:03 ; elapsed = 00:26:08 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.381 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 264f7e20e
+
+Time (s): cpu = 00:44:35 ; elapsed = 00:26:20 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                8x8|                8x8|                8x8|
+|___________|___________________|___________________|___________________|
+|      South|                4x4|                2x2|                8x8|
+|___________|___________________|___________________|___________________|
+|       East|                4x4|                2x2|              16x16|
+|___________|___________________|___________________|___________________|
+|       West|                8x8|                4x4|              16x16|
+|___________|___________________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 264f7e20e
+
+Time (s): cpu = 00:44:37 ; elapsed = 00:26:21 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Phase 4.3 Placer Reporting | Checksum: 264f7e20e
+
+Time (s): cpu = 00:44:38 ; elapsed = 00:26:21 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.095 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Time (s): cpu = 00:44:38 ; elapsed = 00:26:21 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 263b73847
+
+Time (s): cpu = 00:44:40 ; elapsed = 00:26:22 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+Ending Placer Task | Checksum: 23a7236a8
+
+Time (s): cpu = 00:44:41 ; elapsed = 00:26:22 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+111 Infos, 11 Warnings, 1 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:45:04 ; elapsed = 00:26:30 . Memory (MB): peak = 6956.727 ; gain = 2280.023
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_io -file wrapper_p4_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.153 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file wrapper_p4_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.675 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_utilization -file wrapper_p4_utilization_placed.rpt -pb wrapper_p4_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.355 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:21 ; elapsed = 00:00:09 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.187 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.261 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:22 ; elapsed = 00:00:09 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:27 ; elapsed = 00:00:15 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Command: phys_opt_design -directive AggressiveExplore
+Attempting to get a license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: AggressiveExplore
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:20 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 80.00s |  WALL: 20.86s
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.105 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.059 | TNS=-0.059 |
+Phase 1 Physical Synthesis Initialization | Checksum: 157c7f950
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:17 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 2 SLR Crossing Optimization
+Phase 2 SLR Crossing Optimization | Checksum: 157c7f950
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.059 | TNS=-0.059 |
+
+Phase 3 Fanout Optimization
+INFO: [Physopt 32-76] Pass 1. Identified 50 candidate nets for fanout optimization.
+INFO: [Physopt 32-81] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[1]_2. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net u_tcp_tx/u_ackq/retx_id_r_reg[2]_2. Replicated 1 times.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/wptr_reg[5]_1[3] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/dout_reg[38]_0[4] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx2/u_fifo_b/win_open_reg was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx2/tx2_ext_r_seq[4] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_6 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx2/u_ackq/retx_id_r_reg[2]_5 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_3 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/ps_stage_conn_reg[0]_4 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx/u_ackq/cam_rd_id[3] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_tx2/u_ackq/ps_stage_conn_reg[0]_7 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-81] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[0]_3. Replicated 1 times.
+INFO: [Physopt 32-572] Net u_tcp_tx2/u_ackq/ps_stage_conn_reg[1]_4 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-232] Optimized 3 nets. Created 3 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 3 nets or cells. Created 3 new cells, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.059 | TNS=-0.059 |
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.206 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 3 Fanout Optimization | Checksum: e12d3d30
+
+Time (s): cpu = 00:01:19 ; elapsed = 00:00:32 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 4 Single Cell Placement Optimization
+INFO: [Physopt 32-660] Identified 250 candidate nets for placement-based optimization.
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/retx_id_r_reg[2]_2.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_6.  Did not re-place instance u_tcp_tx/u_ackq/f_ack[1][28]_i_8
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/wptr_reg[5]_1[3].  Re-placed instance u_tcp_tx/u_ackq/ctrl_doff[3]_i_1
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/dout_reg[38]_0[4].  Re-placed instance u_tcp_tx/u_ackq/hold_b[1009]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/rd0_ok_d1_i_3_n_52.  Did not re-place instance u_tcp_tx/rd0_ok_d1_i_3
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/dout_reg[38]_0[2].  Re-placed instance u_tcp_tx/u_ackq/hold_b[1007]_i_1
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_12_n_52.  Re-placed instance u_tcp_tx/u_ackq/f_seq[1][31]_i_12
+INFO: [Physopt 32-662] Processed net u_tcp_tx/tx_ext_r_conn[0].  Did not re-place instance u_tcp_tx/rd0_slot_d1[0]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/grant_port_reg[0].  Did not re-place instance u_tcp_tx/rd_d1_i_2__3
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[4].  Did not re-place instance u_tcb/f_seq[1][4]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_10_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_10
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/FSM_onehot_rx_state_reg[0]_rep__4.  Did not re-place instance u_tcp_tx/u_ackq/hold_b[1008]_i_3
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ctrl_doff[3]_i_3_n_52.  Did not re-place instance u_tcp_tx/u_ackq/ctrl_doff[3]_i_3
+INFO: [Physopt 32-662] Processed net u_tcp_tx/g_e1a.max_total_reg[31]_0[162].  Did not re-place instance u_tcp_tx/recv_first_reg
+INFO: [Physopt 32-663] Processed net u_tcp_tx/ra_nxt_r[3]_i_2__4_n_52.  Re-placed instance u_tcp_tx/ra_nxt_r[3]_i_2__4
+INFO: [Physopt 32-663] Processed net u_tcp_tx/ra_nxt_r[5]_i_2__4_n_52.  Re-placed instance u_tcp_tx/ra_nxt_r[5]_i_2__4
+INFO: [Physopt 32-663] Processed net u_tcp_tx/ra_nxt_r[7]_i_2__4_n_52.  Re-placed instance u_tcp_tx/ra_nxt_r[7]_i_2__4
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_fifo_a/rx_bank_reg_rep.  Did not re-place instance u_tcp_tx/u_fifo_a/f_seq[1][31]_i_17
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][4]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][4]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx_reg[31]_i_3_0.  Did not re-place instance u_tcb/rd0_ok_d1_i_8
+INFO: [Physopt 32-662] Processed net u_tcp_tx/g_slot[0].rseq_s[4].  Did not re-place instance u_tcp_tx/ra_cur_r[0]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_14_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_14
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_9_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_9
+INFO: [Physopt 32-662] Processed net u_tcp_tx/ra_nxt_r[9]_i_2__4_n_52.  Did not re-place instance u_tcp_tx/ra_nxt_r[9]_i_2__4
+INFO: [Physopt 32-662] Processed net u_tcp_tx/ring_seq_reg[14]_5[9].  Did not re-place instance u_tcp_tx/ra_nxt_r[9]_i_1__4
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/hold_b[1009]_i_5_n_52.  Did not re-place instance u_tcp_tx/u_ackq/hold_b[1009]_i_5
+INFO: [Physopt 32-662] Processed net u_retx_pool/g_slot[0].u_ram/ra_nxt_r[9].  Did not re-place instance u_retx_pool/g_slot[0].u_ram/ra_nxt_r_reg[9]
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/win_open_reg.  Did not re-place instance u_tcp_tx2/u_fifo_b/ctrl_doff[3]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/tx2_ext_r_seq[4].  Did not re-place instance u_tcp_tx2/ra_nxt_r[1]_i_3
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/ring_start.  Did not re-place instance u_tcp_tx2/rd1_ok_d1_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/retx_id_r_reg[3]_35.  Did not re-place instance u_tcp_tx2/u_ackq/f_ack[1][31]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[0].  Did not re-place instance u_tcb2/f_seq[1][0]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/f_ack[1][31]_i_7__0_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/f_ack[1][31]_i_7__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/dwpr_b[2].  Did not re-place instance u_tcp_tx2/u_fifo_b/wptr_reg[2]
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/rx_bank_reg.  Did not re-place instance u_tcp_tx2/u_fifo_b/plen[11]_i_8__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/wptr_reg[8]_0.  Did not re-place instance u_tcp_tx2/u_fifo_b/dout[72]_i_7__8
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/wptr[8]_i_9__0_n_52.  Did not re-place instance u_tcp_tx2/u_fifo_b/wptr[8]_i_9__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_222_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_222
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/ra_nxt_r[1]_i_4_n_52.  Did not re-place instance u_tcp_tx2/ra_nxt_r[1]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb2/p_46_in.  Did not re-place instance u_tcb2/rd1_ok_d1_i_4
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[5].  Did not re-place instance u_tcb2/f_seq[1][5]_i_1__0
+INFO: [Physopt 32-663] Processed net u_tcb2/fc_rr[3]_i_23__0_n_52.  Re-placed instance u_tcb2/fc_rr[3]_i_23__0
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_10_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_10
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[14].  Did not re-place instance u_tcb/f_seq[1][14]_i_1
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][14]_i_5_n_52.  Re-placed instance u_tcb/f_seq[1][14]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_11_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_11
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_217_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_217
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/rd1_ok_d1_i_123_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/rd1_ok_d1_i_123
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/retx_id_r_reg[2]_1.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][25]_i_5
+INFO: [Physopt 32-663] Processed net u_tcb/stat_retx[31]_i_6_n_52.  Re-placed instance u_tcb/stat_retx[31]_i_6
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/retx_id_r_reg[2]_5.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][31]_i_6__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/f_seq[1][31]_i_13__0_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][31]_i_13__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/retx_id_r_reg[2]_2_repN.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_5_replica
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][4]_i_3_n_52.  Did not re-place instance u_tcb/f_seq[1][4]_i_3
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_15_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_15
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_8_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[2].  Did not re-place instance u_tcb/f_seq[1][2]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/retx_id_r_reg[2].  Did not re-place instance u_tcp_tx/u_ackq/f_ack[1][31]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[2].  Did not re-place instance u_tcb2/f_seq[1][2]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_220_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_220
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_24__0_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_24__0
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_3.  Re-placed instance u_tcp_tx/u_ackq/f_seq[1][31]_i_7
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[3].  Did not re-place instance u_tcb2/f_seq[1][3]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[23]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[23]_i_7
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_12_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_12
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_219_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_219
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[0].  Did not re-place instance u_tcb/f_seq[1][0]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[6].  Did not re-place instance u_tcb/f_seq[1][6]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][6]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][6]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_13_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_13
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/cam_rd_id[3].  Did not re-place instance u_tcp_tx/u_ackq/hold_b[1006]_i_4
+INFO: [Physopt 32-662] Processed net u_tcp_tx/tx_ext_r_conn[1].  Did not re-place instance u_tcp_tx/rd0_slot_d1[1]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1].  Did not re-place instance u_tcp_tx/u_ackq/f_dmac[1][47]_i_9
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][2]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][2]_i_4
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/hold_b[1006]_i_12_n_52.  Re-placed instance u_tcp_tx/u_ackq/hold_b[1006]_i_12
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[23]_i_8_n_52.  Did not re-place instance u_tcb/ctrl_seq[23]_i_8
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][0]_i_4_n_52.  Re-placed instance u_tcb/f_seq[1][0]_i_4
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[0]_4.  Did not re-place instance u_tcp_tx/u_ackq/ctrl_seq[22]_i_10
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[16]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[16]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[23]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[23]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[2]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[2]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[0]_7.  Did not re-place instance u_tcp_tx2/u_ackq/f_ack[1][31]_i_14
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[7].  Did not re-place instance u_tcb/f_seq[1][7]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][7]_i_3_n_52.  Did not re-place instance u_tcb/f_seq[1][7]_i_3
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][0]_i_2__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][0]_i_2__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[1]_4.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][31]_i_8__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[16]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[16]_i_6
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][0]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][0]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][4]_i_2_n_52.  Did not re-place instance u_tcb/f_seq[1][4]_i_2
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[8]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[8]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[23]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[23]_i_6
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[0]_3.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][8]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_b/dwpr_b[5].  Did not re-place instance u_tcp_tx2/u_fifo_b/wptr_reg[5]
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[16]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[16]_i_7
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[29]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[29]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_1.  Did not re-place instance u_tcp_tx/u_ackq/ctrl_dip[25]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[16].  Did not re-place instance u_tcb/f_seq[1][16]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][16]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][16]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[8]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[8]_i_6
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_4.  Did not re-place instance u_tcp_tx/u_ackq/ctrl_seq[22]_i_9
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[5]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[5]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[8]_i_8_n_52.  Did not re-place instance u_tcb/ctrl_seq[8]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[8]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[8]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[0]_2.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][18]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_7.  Did not re-place instance u_tcp_tx/u_ackq/f_ack[1][18]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][6]_i_5_n_52.  Did not re-place instance u_tcb/f_seq[1][6]_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[1]_0.  Did not re-place instance u_tcp_tx/u_ackq/f_wnd[1][15]_i_11
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[1].  Did not re-place instance u_tcb2/f_seq[1][1]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][6]_i_3_n_52.  Did not re-place instance u_tcb/f_seq[1][6]_i_3
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][1]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][1]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[16]_i_8_n_52.  Did not re-place instance u_tcb/ctrl_seq[16]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_221_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_221
+INFO: [Physopt 32-663] Processed net u_tcp_tx2/u_ackq/cam2_rd_id[2].  Re-placed instance u_tcp_tx2/u_ackq/ctrl_dip[31]_i_5__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_11_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_11
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[13].  Did not re-place instance u_tcb2/f_seq[1][13]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[5]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[5]_i_6
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/rd1_ok_d1_i_120_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/rd1_ok_d1_i_120
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[4].  Did not re-place instance u_tcb2/f_seq[1][4]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_16_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_16
+INFO: [Physopt 32-663] Processed net u_tcp_tx2/u_fifo_b/rptr_reg_n_52_[2].  Re-placed instance u_tcp_tx2/u_fifo_b/rptr_reg[2]
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][4]_i_3__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][4]_i_3__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[29]_i_8_n_52.  Did not re-place instance u_tcb/ctrl_seq[29]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_218_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_218
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/retx_id_r_reg[2]_4.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][25]_i_5__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[10].  Did not re-place instance u_tcb2/f_seq[1][10]_i_1__0
+INFO: [Physopt 32-663] Processed net u_tcb2/rd1_ok_d1_i_164_n_52.  Re-placed instance u_tcb2/rd1_ok_d1_i_164
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[19].  Did not re-place instance u_tcb/f_seq[1][19]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][19]_i_2_n_52.  Did not re-place instance u_tcb/f_seq[1][19]_i_2
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[0]_4.  Did not re-place instance u_tcp_tx2/u_ackq/f_seq[1][31]_i_9__0
+INFO: [Physopt 32-663] Processed net u_tcb2/rb2_snd_nxt[17].  Re-placed instance u_tcb2/f_seq[1][17]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][17]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][17]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_132_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_132
+INFO: [Physopt 32-662] Processed net u_tcp_tx/ring_start.  Did not re-place instance u_tcp_tx/rd0_ok_d1_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx/tx_ext_rd_en.  Did not re-place instance u_tcp_tx/rd0_ok_d1_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[12].  Did not re-place instance u_tcb/f_seq[1][12]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[5].  Did not re-place instance u_tcb/f_seq[1][5]_i_1
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][12]_i_5_n_52.  Re-placed instance u_tcb/f_seq[1][12]_i_5
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][5]_i_4_n_52.  Re-placed instance u_tcb/f_seq[1][5]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/stat_wu[31]_i_294_n_52.  Did not re-place instance u_tcb/stat_wu[31]_i_294
+INFO: [Physopt 32-662] Processed net u_tcp_tx/p_96_in.  Did not re-place instance u_tcp_tx/rd0_ok_d1_i_17
+INFO: [Physopt 32-663] Processed net u_tcp_tx/g_e1a.max_total_reg[31]_0[163].  Re-placed instance u_tcp_tx/FSM_onehot_rx_state_reg[3]
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_161_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_161
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[8].  Did not re-place instance u_tcb/f_seq[1][8]_i_1
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_14_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_14
+INFO: [Physopt 32-663] Processed net u_tcp_tx/u_ackq/ps_stage_conn_reg[0]_3_repN.  Re-placed instance u_tcp_tx/u_ackq/f_seq[1][31]_i_8_replica
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][8]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][8]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[2]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[2]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/stat_wu[31]_i_195_n_52.  Did not re-place instance u_tcb/stat_wu[31]_i_195
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_19__0_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_19__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[9].  Did not re-place instance u_tcb2/f_seq[1][9]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][9]_i_2__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][9]_i_2__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_165_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_165
+INFO: [Physopt 32-662] Processed net u_app2/tx_lfsr[63]_i_1__7_n_52.  Did not re-place instance u_app2/tx_lfsr[63]_i_1__7
+INFO: [Physopt 32-662] Processed net u_app2/stg[63]_i_1__7_n_52.  Did not re-place instance u_app2/stg[63]_i_1__7
+INFO: [Physopt 32-662] Processed net u_app2/seg_sent[10]_i_2_n_52.  Did not re-place instance u_app2/seg_sent[10]_i_2
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_a/q1_app_tready.  Did not re-place instance u_tcp_tx2/u_fifo_a/remain[31]_i_3__7
+INFO: [Physopt 32-662] Processed net u_app2/tx_lfsr[63]_i_9__7_n_52.  Did not re-place instance u_app2/tx_lfsr[63]_i_9__7
+INFO: [Physopt 32-662] Processed net u_tcb2/retx_id_r_reg[3].  Did not re-place instance u_tcb2/plen[11]_i_4__1
+INFO: [Physopt 32-662] Processed net u_app2/tx_lfsr[63]_i_4__7_n_52.  Did not re-place instance u_app2/tx_lfsr[63]_i_4__7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/FSM_onehot_rx_state_reg[0]_1.  Did not re-place instance u_tcp_tx2/u_ackq/f_totlen[1][12]_i_6
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_fifo_a/q1_app2_tready.  Did not re-place instance u_tcp_tx2/u_fifo_a/m_data_r[76]_i_3
+INFO: [Physopt 32-662] Processed net u_app2/bcnt[3]_i_13_n_52.  Did not re-place instance u_app2/bcnt[3]_i_13
+INFO: [Physopt 32-662] Processed net u_app2/bcnt[3]_i_32_n_52.  Did not re-place instance u_app2/bcnt[3]_i_32
+INFO: [Physopt 32-662] Processed net u_app2/tx_lfsr[63]_i_11__7_n_52.  Did not re-place instance u_app2/tx_lfsr[63]_i_11__7
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[40].  Re-placed instance u_app2/stg_reg[40]
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][2]_i_2_n_52.  Did not re-place instance u_tcb/f_seq[1][2]_i_2
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[2]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[2]_i_6
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][1]_i_2__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][1]_i_2__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[1]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[1]_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_15_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_15
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[6].  Did not re-place instance u_tcb2/f_seq[1][6]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[18].  Did not re-place instance u_tcb2/f_seq[1][18]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/retx_id_r_reg[2]_6.  Did not re-place instance u_tcp_tx2/u_ackq/f_dmac[1][31]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[17]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[17]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_18__0_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_18__0
+INFO: [Physopt 32-663] Processed net u_tcp_tx2/u_ackq/rd1_ok_d1_i_122_n_52.  Re-placed instance u_tcp_tx2/u_ackq/rd1_ok_d1_i_122
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[1].  Did not re-place instance u_tcb/f_seq[1][1]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][5]_i_3_n_52.  Did not re-place instance u_tcb/f_seq[1][5]_i_3
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][1]_i_2_n_52.  Did not re-place instance u_tcb/f_seq[1][1]_i_2
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[0]_2.  Did not re-place instance u_tcp_tx2/u_ackq/snd_una_prev[2][18]_i_10
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_37_0.  Did not re-place instance u_tcb2/rd1_ok_d1_i_13
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_22__0_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_22__0
+INFO: [Physopt 32-663] Processed net u_tcb2/rd1_ok_d1_i_34_n_52.  Re-placed instance u_tcb2/rd1_ok_d1_i_34
+INFO: [Physopt 32-662] Processed net u_tcb2/snd_una_prev[2][7]_i_5_n_52.  Did not re-place instance u_tcb2/snd_una_prev[2][7]_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/rd1_ok_d1_i_118_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/rd1_ok_d1_i_118
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[32].  Re-placed instance u_app2/stg_reg[32]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[56].  Did not re-place instance u_app2/stg_reg[56]
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][6]_i_2_n_52.  Re-placed instance u_tcb/f_seq[1][6]_i_2
+INFO: [Physopt 32-662] Processed net u_tcb/stat_retx[31]_i_5_n_52.  Did not re-place instance u_tcb/stat_retx[31]_i_5
+INFO: [Physopt 32-662] Processed net u_tcp_tx/u_ackq/f_seq[1][31]_i_13_n_52.  Did not re-place instance u_tcp_tx/u_ackq/f_seq[1][31]_i_13
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_21_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_21
+INFO: [Physopt 32-662] Processed net u_tcp_tx/tx_ext_r_conn[3].  Did not re-place instance u_tcp_tx/rd0_slot_d1[3]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[17]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[17]_i_6
+INFO: [Physopt 32-662] Processed net u_app2/bcnt[3]_i_16_n_52.  Did not re-place instance u_app2/bcnt[3]_i_16
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[9].  Re-placed instance u_app2/stg_reg[9]
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][3]_i_3__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][3]_i_3__0
+INFO: [Physopt 32-662] Processed net u_tcb2/snd_una_prev[2][7]_i_6_n_52.  Did not re-place instance u_tcb2/snd_una_prev[2][7]_i_6
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[7].  Re-placed instance u_app2/stg_reg[7]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[47].  Did not re-place instance u_app2/stg_reg[47]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[55].  Did not re-place instance u_app2/stg_reg[55]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[63].  Did not re-place instance u_app2/stg_reg[63]
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[14].  Did not re-place instance u_tcb2/f_seq[1][14]_i_1__0
+INFO: [Physopt 32-663] Processed net u_tcb2/f_seq[1][14]_i_4__0_n_52.  Re-placed instance u_tcb2/f_seq[1][14]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb2/fc_rr[3]_i_20_n_52.  Did not re-place instance u_tcb2/fc_rr[3]_i_20
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/rd1_ok_d1_i_121_n_52.  Did not re-place instance u_tcp_tx2/u_ackq/rd1_ok_d1_i_121
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[8].  Re-placed instance u_app2/stg_reg[8]
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[16].  Re-placed instance u_app2/stg_reg[16]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[23].  Did not re-place instance u_app2/stg_reg[23]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[24].  Did not re-place instance u_app2/stg_reg[24]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[25].  Did not re-place instance u_app2/stg_reg[25]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[33].  Did not re-place instance u_app2/stg_reg[33]
+INFO: [Physopt 32-662] Processed net u_app2/stg_reg_n_52_[49].  Did not re-place instance u_app2/stg_reg[49]
+INFO: [Physopt 32-662] Processed net u_tcb2/snd_una_prev[2][7]_i_7_n_52.  Did not re-place instance u_tcb2/snd_una_prev[2][7]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/cam2_rd_id[0].  Did not re-place instance u_tcp_tx2/u_ackq/win_open_i_104
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][10]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][10]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[17]_i_7_n_52.  Did not re-place instance u_tcb/ctrl_seq[17]_i_7
+INFO: [Physopt 32-662] Processed net u_tcp_tx2/u_ackq/cam2_rd_id[1].  Did not re-place instance u_tcp_tx2/u_ackq/win_open_i_103
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[10].  Did not re-place instance u_tcb/f_seq[1][10]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb/rb_snd_nxt[9].  Did not re-place instance u_tcb/f_seq[1][9]_i_1
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[16].  Did not re-place instance u_tcb2/f_seq[1][16]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][10]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][10]_i_4
+INFO: [Physopt 32-663] Processed net u_tcb/f_seq[1][9]_i_4_n_52.  Re-placed instance u_tcb/f_seq[1][9]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][16]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][16]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][5]_i_2__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][5]_i_2__0
+INFO: [Physopt 32-663] Processed net u_tcb2/rd1_ok_d1_i_133_n_52.  Re-placed instance u_tcb2/rd1_ok_d1_i_133
+INFO: [Physopt 32-663] Processed net u_tcp_tx2/u_ackq/ps_stage_conn_reg[1]_2.  Re-placed instance u_tcp_tx2/u_ackq/snd_una_prev[2][18]_i_9
+INFO: [Physopt 32-662] Processed net u_tcb2/plen[11]_i_46_n_52.  Did not re-place instance u_tcb2/plen[11]_i_46
+INFO: [Physopt 32-663] Processed net u_tcb2/f_seq[1][16]_i_3__0_n_52.  Re-placed instance u_tcb2/f_seq[1][16]_i_3__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[17]_i_8_n_52.  Did not re-place instance u_tcb/ctrl_seq[17]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb2/snd_una_prev[2][7]_i_8_n_52.  Did not re-place instance u_tcb2/snd_una_prev[2][7]_i_8
+INFO: [Physopt 32-663] Processed net u_app2/stg_reg_n_52_[29].  Re-placed instance u_app2/stg_reg[29]
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[8].  Did not re-place instance u_tcb2/f_seq[1][8]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][8]_i_4__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][8]_i_4__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][9]_i_5__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][9]_i_5__0
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[29]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[29]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_166_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_166
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][14]_i_4_n_52.  Did not re-place instance u_tcb/f_seq[1][14]_i_4
+INFO: [Physopt 32-662] Processed net u_tcb/f_seq[1][8]_i_2_n_52.  Did not re-place instance u_tcb/f_seq[1][8]_i_2
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[20]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[20]_i_5
+INFO: [Physopt 32-662] Processed net u_app2/pw_n[3]_i_7_n_52.  Did not re-place instance u_app2/pw_n[3]_i_7
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[29]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[29]_i_6
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[3]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[3]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[9]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[9]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb2/rb2_snd_nxt[21].  Did not re-place instance u_tcb2/f_seq[1][21]_i_1__0
+INFO: [Physopt 32-662] Processed net u_tcb2/f_seq[1][10]_i_3__0_n_52.  Did not re-place instance u_tcb2/f_seq[1][10]_i_3__0
+INFO: [Physopt 32-663] Processed net u_tcb2/f_seq[1][21]_i_2__0_n_52.  Re-placed instance u_tcb2/f_seq[1][21]_i_2__0
+INFO: [Physopt 32-662] Processed net u_tcb2/rd1_ok_d1_i_128_n_52.  Did not re-place instance u_tcb2/rd1_ok_d1_i_128
+INFO: [Physopt 32-662] Processed net u_tcb2/snd_una_prev[2][2]_i_8_n_52.  Did not re-place instance u_tcb2/snd_una_prev[2][2]_i_8
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[14]_i_5_n_52.  Did not re-place instance u_tcb/ctrl_seq[14]_i_5
+INFO: [Physopt 32-662] Processed net u_tcb/ctrl_seq[20]_i_6_n_52.  Did not re-place instance u_tcb/ctrl_seq[20]_i_6
+INFO: [Physopt 32-661] Optimized 37 nets.  Re-placed 37 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 37 nets or cells. Created 0 new cell, deleted 0 existing cell and moved 37 existing cells
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.014 | TNS=0.000 |
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.120 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 4 Single Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:57 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 5 Multi Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Multi Cell Placement Optimization was not performed.
+Phase 5 Multi Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:57 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 6 Rewire
+INFO: [Physopt 32-670] No setup violation found.  Rewire was not performed.
+Phase 6 Rewire | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:57 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 7 Critical Cell Optimization
+INFO: [Physopt 32-670] No setup violation found.  Critical Cell Optimization was not performed.
+Phase 7 Critical Cell Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:57 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 8 Fanout Optimization
+INFO: [Physopt 32-670] No setup violation found.  Fanout Optimization was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.094 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 8 Fanout Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:57 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 9 Single Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Single Cell Placement Optimization was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.093 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 9 Single Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 10 Multi Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Multi Cell Placement Optimization was not performed.
+Phase 10 Multi Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 11 Rewire
+INFO: [Physopt 32-670] No setup violation found.  Rewire was not performed.
+Phase 11 Rewire | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 12 Critical Cell Optimization
+INFO: [Physopt 32-670] No setup violation found.  Critical Cell Optimization was not performed.
+Phase 12 Critical Cell Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 13 SLR Crossing Optimization
+Phase 13 SLR Crossing Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 14 Fanout Optimization
+INFO: [Physopt 32-670] No setup violation found.  Fanout Optimization was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.094 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 14 Fanout Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 15 Single Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Single Cell Placement Optimization was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.094 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 15 Single Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 16 Multi Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Multi Cell Placement Optimization was not performed.
+Phase 16 Multi Cell Placement Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 17 Rewire
+INFO: [Physopt 32-670] No setup violation found.  Rewire was not performed.
+Phase 17 Rewire | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 18 Critical Cell Optimization
+INFO: [Physopt 32-670] No setup violation found.  Critical Cell Optimization was not performed.
+Phase 18 Critical Cell Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 19 DSP Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+Phase 19 DSP Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 20 BRAM Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+Phase 20 BRAM Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 21 URAM Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+Phase 21 URAM Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 22 Shift Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+Phase 22 Shift Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 23 DSP Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+Phase 23 DSP Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 24 BRAM Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+Phase 24 BRAM Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 25 URAM Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+Phase 25 URAM Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 26 Shift Register Optimization
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+Phase 26 Shift Register Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 27 Critical Pin Optimization
+INFO: [Physopt 32-670] No setup violation found.  Critical Pin Optimization was not performed.
+Phase 27 Critical Pin Optimization | Checksum: 17fcce845
+
+Time (s): cpu = 00:02:58 ; elapsed = 00:00:52 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 28 Very High Fanout Optimization
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 406 to 55 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 55.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 403 to 52 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 52.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 410 to 59 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 59.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_rx/wbin_r_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 405 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 408 to 57 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 57.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 405 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 402 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 408 to 57 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 57.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app/u_tx/wbin_r_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 406 to 55 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 55.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 396 to 61 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 61.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 393 to 58 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 58.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 393 to 58 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 58.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 391 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 389 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp/u_txf/wptr_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 387 to 52 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 52.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 394 to 59 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 59.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 392 to 57 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 57.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 391 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 389 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 387 to 52 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 52.
+INFO: [Physopt 32-1132] Very high fanout net 'u_app_udp2/u_txf/wptr_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 386 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 350 to 55 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 55.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 349 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 346 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 344 to 49 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 49.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 342 to 47 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 47.
+INFO: [Physopt 32-1132] Very high fanout net 'u_mir/u_fifo/wbin_r_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 347 to 52 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 52.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 406 to 55 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 55.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 404 to 53 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 53.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 402 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 409 to 58 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 58.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc/wbin_r_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/Q[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 408 to 57 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 57.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/wbin_r_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 56 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 56.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/wbin_r_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 405 to 54 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 54.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/wbin_r_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 402 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/wbin_r_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 400 to 49 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 49.
+INFO: [Physopt 32-1132] Very high fanout net 'u_rxcdc_ch0/wbin_r_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 404 to 53 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 53.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 457 to 74 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 74.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 455 to 72 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 72.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 454 to 71 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 71.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 454 to 71 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 71.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 453 to 70 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 70.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_rx/u_ofifo/wptr_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 456 to 73 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 73.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 452 to 69 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 69.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 451 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[2]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 451 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[3]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 451 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 451 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_slow_tx/u_ififo/wptr_reg_n_52_[5]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 451 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 420 to 61 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 61.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1080 to 121 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 121.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 906 to 121 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 121.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__3_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 402 to 121 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 121.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__4_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 600 to 121 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 121.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[0]_rep__5_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 576 to 117 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 117.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 402 to 51 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 51.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1088 to 129 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 129.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 918 to 127 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 127.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__3_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 408 to 129 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 129.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__4_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 609 to 130 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 130.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[1]_rep__5_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 588 to 125 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 125.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 412 to 53 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 53.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1098 to 139 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 139.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 910 to 125 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 125.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 407 to 126 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 126.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[2]_rep__3_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 605 to 126 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 126.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/ADDRD[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 577 to 118 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 118.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1081 to 130 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 130.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 919 to 124 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 124.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__3_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 396 to 125 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 125.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__4_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 599 to 124 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 124.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[3]_rep__5_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 600 to 125 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 125.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 1071 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 921 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__3_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 389 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__4_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 595 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[4]_rep__5_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 595 to 120 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 120.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[12]_0[4]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 330 to 75 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 75.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 320 to 65 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 65.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 324 to 69 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 69.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 323 to 68 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 68.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__4_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 580 to 69 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 69.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__5_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 581 to 70 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 70.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__6_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 583 to 72 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 72.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo/u_fifo/wptr_reg[5]_rep__7_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 578 to 67 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 67.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/e2b_wptr[0]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 877 to 110 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 110.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[0]_rep_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 694 to 111 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 111.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[0]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 743 to 112 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 112.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[0]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 672 to 109 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 109.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[0]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 623 to 100 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 100.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/e2b_wptr[1]' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 844 to 101 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 101.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[1]_rep_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 687 to 108 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 108.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[1]_rep__0_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 725 to 106 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 106.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[1]_rep__1_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 667 to 108 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 108.
+INFO: [Physopt 32-1132] Very high fanout net 'u_tcp_echo2/u_fifo/wptr_reg[1]_rep__2_n_52' is not considered as a candidate in VHFN optimization. The fanout considered for this optimization is changed from 651 to 108 due to a timing constraint or macro primitives that prevent optimization on all of the loads. To force replication, set the FORCE_MAX_FANOUT property on the net to a number less than 108.
+INFO: [Common 17-14] Message 'Physopt 32-1132' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Physopt 32-1408] Pass 1. Identified 41 candidate nets for high-fanout optimization.
+INFO: [Physopt 32-81] Processed net u_pcie_regs/Q[0]. Replicated 2 times.
+INFO: [Physopt 32-572] Net u_tcp_tx2/u_ackq/tick_cnt_reg[2]_0 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-81] Processed net u_tcp_tx2/FSM_onehot_rx_state_reg[0]_1[0]. Replicated 2 times.
+INFO: [Physopt 32-572] Net u_snap_p7bdp/dout_a[1725]_i_1_n_52 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-81] Processed net u_pcie_regs/snap_valid_all. Replicated 8 times.
+INFO: [Physopt 32-572] Net u_tcp_tx2/svc_id[2] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-81] Processed net u_hls/tcp_retrans_buf_U/udp_echo_tcp_send_bufs_RAM_2P_BRAM_1R1W_ram_u/ap_CS_fsm_reg[73]. Replicated 4 times.
+INFO: [Physopt 32-572] Net u_snap_dp/dout_a0 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_snap_seq/dout[1151]_i_1_n_52 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-572] Net u_tcp_echo2/u_fifo/r_ad[4] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-81] Processed net u_tcp_echo/u_fifo/r_ad[2]. Replicated 7 times.
+INFO: [Physopt 32-81] Processed net u_tcp_echo/u_fifo/r_ad[1]. Replicated 8 times.
+INFO: [Physopt 32-81] Processed net u_tcp_echo/u_fifo/r_ad[3]. Replicated 7 times.
+INFO: [Physopt 32-232] Optimized 7 nets. Created 38 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 7 nets or cells. Created 38 new cells, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.014 | TNS=0.000 |
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.411 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 28 Very High Fanout Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:31 ; elapsed = 00:01:22 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 29 Single Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Single Cell Placement Optimization was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.096 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 29 Single Cell Placement Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:31 ; elapsed = 00:01:22 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 30 Multi Cell Placement Optimization
+INFO: [Physopt 32-670] No setup violation found.  Multi Cell Placement Optimization was not performed.
+Phase 30 Multi Cell Placement Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:31 ; elapsed = 00:01:22 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 31 SLR Crossing Optimization
+Phase 31 SLR Crossing Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:31 ; elapsed = 00:01:22 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 32 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.014 | TNS=0.000 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.014 | TNS=0.000 |
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.110 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Phase 32 Critical Path Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:34 ; elapsed = 00:01:23 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 33 BRAM Enable Optimization
+Phase 33 BRAM Enable Optimization | Checksum: 136c329af
+
+Time (s): cpu = 00:04:34 ; elapsed = 00:01:23 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 34 Hold Fix Optimization
+INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.014 | TNS=0.000 | WHS=-0.566 | THS=-463.453 |
+INFO: [Physopt 32-45] Identified 636 candidate nets for hold slack optimization.
+INFO: [Physopt 32-234] Optimized 635 nets. Inserted 0 new ZHOLD_DELAYs. Calibrated 0 existing ZHOLD_DELAYs. Inserted 635 buffers.
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.209 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Physopt 32-668] Estimated Timing Summary | WNS=0.014 | TNS=0.000 | WHS=-0.283 | THS=-233.712 |
+Phase 34 Hold Fix Optimization | Checksum: d4bb4fb0
+
+Time (s): cpu = 00:05:32 ; elapsed = 00:01:57 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.090 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.100 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.014 | TNS=0.000 | WHS=-0.283 | THS=-233.712 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization            |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Fanout                  |          0.000  |          0.000  |            3  |              0  |                     3  |           0  |           1  |  00:00:14  |
+|  Single Cell Placement   |          0.073  |          0.059  |            0  |              0  |                    37  |           0  |           1  |  00:00:20  |
+|  Multi Cell Placement    |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Rewire                  |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Critical Cell           |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  SLR Crossing            |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           3  |  00:00:00  |
+|  DSP Register            |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register           |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register           |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register          |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Critical Pin            |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Very High Fanout        |          0.000  |          0.000  |           38  |              0  |                     7  |           0  |           1  |  00:00:30  |
+|  BRAM Enable             |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Critical Path           |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                   |          0.073  |          0.059  |           41  |              0  |                    47  |           0  |           8  |  00:01:04  |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Summary of Hold Fix Optimizations
+=================================
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization               |  WHS Gain (ns)  |  THS Gain (ns)  |  Added LUTs  |  Added FFs  |  Optimized Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT1 and ZHOLD Insertion   |          0.283  |        229.741  |         635  |          0  |             635  |           0  |           1  |  00:00:31  |
+|  Total                      |          0.283  |        229.741  |         635  |          0  |             635  |           0  |           1  |  00:00:31  |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.094 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Ending Physical Synthesis Task | Checksum: 2f68f0b78
+
+Time (s): cpu = 00:05:47 ; elapsed = 00:02:07 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+546 Infos, 11 Warnings, 1 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:07:07 ; elapsed = 00:02:28 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.332 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:21 ; elapsed = 00:00:09 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.193 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.272 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:21 ; elapsed = 00:00:09 . Memory (MB): peak = 6956.727 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:27 ; elapsed = 00:00:14 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Command: route_design -directive NoTimingRelaxation
+Attempting to get a license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-270] Using Router directive 'NoTimingRelaxation'.
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: e7b98832 ConstDB: 0 ShapeSum: ae6fd9e1 RouteDB: fe26b3c1
+Nodegraph reading from file.  Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.474 . Memory (MB): peak = 6956.727 ; gain = 0.000
+Post Restoration Checksum: NetGraph: 98489cf7 | NumContArr: 2d53305 | Constraints: d4bae8e | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 16b127927
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:21 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 16b127927
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:21 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 16b127927
+
+Time (s): cpu = 00:01:31 ; elapsed = 00:00:21 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 22e690199
+
+Time (s): cpu = 00:01:47 ; elapsed = 00:00:33 . Memory (MB): peak = 6956.727 ; gain = 0.000
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 16dd438e5
+
+Time (s): cpu = 00:02:38 ; elapsed = 00:00:49 . Memory (MB): peak = 6964.809 ; gain = 8.082
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.321  | TNS=0.000  | WHS=-0.265 | THS=-96.638|
+
+
+Phase 2.5 Soft Constraint Pins - Fast Budgeting
+Phase 2.5 Soft Constraint Pins - Fast Budgeting | Checksum: 1eb69b906
+
+Time (s): cpu = 00:03:39 ; elapsed = 00:01:08 . Memory (MB): peak = 7278.816 ; gain = 322.090
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.00582069 %
+  Global Horizontal Routing Utilization  = 0.000510621 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 220475
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 154375
+  Number of Partially Routed Nets     = 66100
+  Number of Node Overlaps             = 2
+
+Phase 2 Router Initialization | Checksum: 2c467aae5
+
+Time (s): cpu = 00:03:46 ; elapsed = 00:01:10 . Memory (MB): peak = 7278.816 ; gain = 322.090
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 2c467aae5
+
+Time (s): cpu = 00:03:46 ; elapsed = 00:01:10 . Memory (MB): peak = 7278.816 ; gain = 322.090
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 1e39533a0
+
+Time (s): cpu = 00:05:11 ; elapsed = 00:01:47 . Memory (MB): peak = 7536.020 ; gain = 579.293
+Phase 4 Initial Routing | Checksum: 200f9ed81
+
+Time (s): cpu = 00:05:16 ; elapsed = 00:01:48 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+INFO: [Route 35-449] Initial Estimated Congestion
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size   | % Tiles  | Size   | % Tiles  | Size   | % Tiles  |
+|___________|________|__________|________|__________|________|__________|
+|      NORTH|   16x16|      0.95|     4x4|      1.51|   16x16|      2.97|
+|___________|________|__________|________|__________|________|__________|
+|      SOUTH|   16x16|      1.56|     4x4|      1.46|   16x16|      3.73|
+|___________|________|__________|________|__________|________|__________|
+|       EAST|   16x16|      2.25|     8x8|      1.77|   16x16|      5.08|
+|___________|________|__________|________|__________|________|__________|
+|       WEST|   16x16|      1.70|   16x16|      1.88|   16x16|      3.43|
+|___________|________|__________|________|__________|________|__________|
+Congestion Report
+GLOBAL Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+NORTH
+	INT_X19Y85->INT_X26Y100 (CLEM_X19Y85->CLEL_R_X26Y100)
+	INT_X40Y144->INT_X47Y151 (CLEM_X40Y144->CLEL_R_X47Y151)
+	INT_X40Y143->INT_X47Y150 (CLEM_X40Y143->CLEL_R_X47Y150)
+	INT_X40Y142->INT_X47Y149 (CLEM_X40Y142->CLEL_R_X47Y149)
+	INT_X40Y141->INT_X47Y148 (CLEM_X40Y141->CLEL_R_X47Y148)
+SOUTH
+	INT_X40Y138->INT_X47Y161 (CLEM_X40Y138->CLEL_R_X47Y161)
+	INT_X40Y152->INT_X47Y159 (CLEM_X40Y152->CLEL_R_X47Y159)
+	INT_X40Y144->INT_X47Y151 (CLEM_X40Y144->CLEL_R_X47Y151)
+	INT_X72Y120->INT_X74Y127 (CLEM_R_X72Y120->GTY_R_X74Y120)
+	INT_X72Y112->INT_X74Y119 (CLEM_R_X72Y112->GTY_R_X74Y60)
+EAST
+	INT_X53Y223->INT_X60Y238 (CLEM_X53Y223->DSP_X60Y235)
+	INT_X56Y224->INT_X63Y231 (CLEM_X56Y224->CLEL_R_X63Y231)
+	INT_X56Y230->INT_X63Y237 (CLEM_X56Y230->CLEL_R_X63Y237)
+	INT_X56Y229->INT_X63Y236 (CLEM_X56Y229->CLEL_R_X63Y236)
+	INT_X56Y228->INT_X63Y235 (CLEM_X56Y228->CLEL_R_X63Y235)
+WEST
+	INT_X16Y80->INT_X31Y95 (CLEM_X16Y80->CLEL_R_X31Y95)
+	INT_X16Y79->INT_X31Y94 (CLEM_X16Y79->CLEL_R_X31Y94)
+	INT_X16Y89->INT_X31Y104 (CLEM_X16Y89->CLEL_R_X31Y104)
+	INT_X16Y88->INT_X31Y103 (CLEM_X16Y88->CLEL_R_X31Y103)
+LONG Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+WEST
+	INT_X16Y80->INT_X31Y95 (CLEM_X16Y80->CLEL_R_X31Y95)
+	INT_X16Y79->INT_X31Y94 (CLEM_X16Y79->CLEL_R_X31Y94)
+	INT_X16Y89->INT_X31Y104 (CLEM_X16Y89->CLEL_R_X31Y104)
+	INT_X16Y88->INT_X31Y103 (CLEM_X16Y88->CLEL_R_X31Y103)
+SHORT Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+NORTH
+	INT_X40Y136->INT_X47Y151 (CLEM_X40Y136->CLEL_R_X47Y151)
+	INT_X40Y144->INT_X47Y151 (CLEM_X40Y144->CLEL_R_X47Y151)
+	INT_X40Y136->INT_X47Y143 (CLEM_X40Y136->CLEL_R_X47Y143)
+	INT_X16Y88->INT_X23Y95 (CLEM_X16Y88->CLEL_R_X23Y95)
+	INT_X16Y87->INT_X23Y94 (CLEM_X16Y87->CLEL_R_X23Y94)
+SOUTH
+	INT_X35Y142->INT_X50Y157 (CLEM_X35Y142->CLEL_R_X50Y157)
+	INT_X35Y141->INT_X50Y156 (CLEM_X35Y141->CLEL_R_X50Y156)
+	INT_X35Y140->INT_X50Y155 (CLEM_X35Y140->CLEL_R_X50Y155)
+	INT_X36Y143->INT_X51Y158 (CLEM_X36Y143->URAM_URAM_FT_X51Y150)
+EAST
+	INT_X57Y206->INT_X64Y237 (BRAM_X57Y205->CLEL_R_X64Y237)
+	INT_X48Y223->INT_X63Y238 (CLEM_X48Y223->CLEL_R_X63Y238)
+	INT_X48Y222->INT_X63Y237 (CLEM_X48Y222->CLEL_R_X63Y237)
+	INT_X48Y221->INT_X63Y236 (CLEM_X48Y221->CLEL_R_X63Y236)
+	INT_X48Y220->INT_X63Y235 (CLEM_X48Y220->CLEL_R_X63Y235)
+WEST
+	INT_X16Y80->INT_X31Y95 (CLEM_X16Y80->CLEL_R_X31Y95)
+	INT_X16Y79->INT_X31Y94 (CLEM_X16Y79->CLEL_R_X31Y94)
+	INT_X32Y142->INT_X47Y157 (CLEM_X32Y142->CLEL_R_X47Y157)
+	INT_X32Y141->INT_X47Y156 (CLEM_X32Y141->CLEL_R_X47Y156)
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 93529
+ Number of Nodes with overlaps = 15155
+ Number of Nodes with overlaps = 4685
+ Number of Nodes with overlaps = 2258
+ Number of Nodes with overlaps = 1293
+ Number of Nodes with overlaps = 772
+ Number of Nodes with overlaps = 373
+ Number of Nodes with overlaps = 250
+ Number of Nodes with overlaps = 157
+ Number of Nodes with overlaps = 84
+ Number of Nodes with overlaps = 66
+ Number of Nodes with overlaps = 39
+ Number of Nodes with overlaps = 25
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 17
+ Number of Nodes with overlaps = 9
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.905 | TNS=-427.584| WHS=-0.065 | THS=-1.958 |
+
+Phase 5.1 Global Iteration 0 | Checksum: 2c5d59a12
+
+Time (s): cpu = 00:22:16 ; elapsed = 00:08:32 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 2916
+ Number of Nodes with overlaps = 765
+ Number of Nodes with overlaps = 434
+ Number of Nodes with overlaps = 340
+ Number of Nodes with overlaps = 189
+ Number of Nodes with overlaps = 160
+ Number of Nodes with overlaps = 104
+ Number of Nodes with overlaps = 73
+ Number of Nodes with overlaps = 59
+ Number of Nodes with overlaps = 42
+ Number of Nodes with overlaps = 23
+ Number of Nodes with overlaps = 21
+ Number of Nodes with overlaps = 17
+ Number of Nodes with overlaps = 12
+ Number of Nodes with overlaps = 14
+ Number of Nodes with overlaps = 7
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.581 | TNS=-117.399| WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 187fb7f71
+
+Time (s): cpu = 00:28:40 ; elapsed = 00:12:04 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 5.3 Global Iteration 2
+ Number of Nodes with overlaps = 4366
+ Number of Nodes with overlaps = 1231
+ Number of Nodes with overlaps = 685
+ Number of Nodes with overlaps = 457
+ Number of Nodes with overlaps = 285
+ Number of Nodes with overlaps = 159
+ Number of Nodes with overlaps = 106
+ Number of Nodes with overlaps = 64
+ Number of Nodes with overlaps = 36
+ Number of Nodes with overlaps = 26
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.223 | TNS=-11.547| WHS=N/A    | THS=N/A    |
+
+Phase 5.3 Global Iteration 2 | Checksum: 1a2a08737
+
+Time (s): cpu = 00:34:17 ; elapsed = 00:14:51 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 5.4 Global Iteration 3
+ Number of Nodes with overlaps = 5531
+ Number of Nodes with overlaps = 1503
+ Number of Nodes with overlaps = 871
+ Number of Nodes with overlaps = 557
+ Number of Nodes with overlaps = 301
+ Number of Nodes with overlaps = 193
+ Number of Nodes with overlaps = 131
+ Number of Nodes with overlaps = 67
+ Number of Nodes with overlaps = 43
+ Number of Nodes with overlaps = 32
+ Number of Nodes with overlaps = 22
+ Number of Nodes with overlaps = 19
+ Number of Nodes with overlaps = 11
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.192 | TNS=-25.014| WHS=N/A    | THS=N/A    |
+
+Phase 5.4 Global Iteration 3 | Checksum: 19ebf3a0b
+
+Time (s): cpu = 00:41:35 ; elapsed = 00:18:44 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 5.5 Global Iteration 4
+ Number of Nodes with overlaps = 3440
+ Number of Nodes with overlaps = 770
+ Number of Nodes with overlaps = 417
+ Number of Nodes with overlaps = 182
+ Number of Nodes with overlaps = 115
+ Number of Nodes with overlaps = 64
+ Number of Nodes with overlaps = 41
+ Number of Nodes with overlaps = 38
+ Number of Nodes with overlaps = 15
+ Number of Nodes with overlaps = 7
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.222 | TNS=-2.386 | WHS=N/A    | THS=N/A    |
+
+Phase 5.5 Global Iteration 4 | Checksum: 116015b83
+
+Time (s): cpu = 00:46:09 ; elapsed = 00:21:20 . Memory (MB): peak = 7536.020 ; gain = 579.293
+Phase 5 Rip-up And Reroute | Checksum: 116015b83
+
+Time (s): cpu = 00:46:10 ; elapsed = 00:21:20 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.192 | TNS=-25.014| WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.192 | TNS=-25.014| WHS=0.010  | THS=0.000  |
+
+ Number of Nodes with overlaps = 0
+Phase 6.1 Delay CleanUp | Checksum: 20722cfd0
+
+Time (s): cpu = 00:47:04 ; elapsed = 00:21:32 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 20722cfd0
+
+Time (s): cpu = 00:47:05 ; elapsed = 00:21:32 . Memory (MB): peak = 7536.020 ; gain = 579.293
+Phase 6 Delay and Skew Optimization | Checksum: 20722cfd0
+
+Time (s): cpu = 00:47:06 ; elapsed = 00:21:32 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.184 | TNS=-23.110| WHS=0.010  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 1fa34114f
+
+Time (s): cpu = 00:47:38 ; elapsed = 00:21:40 . Memory (MB): peak = 7536.020 ; gain = 579.293
+Phase 7 Post Hold Fix | Checksum: 1fa34114f
+
+Time (s): cpu = 00:47:39 ; elapsed = 00:21:40 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 26.0075 %
+  Global Horizontal Routing Utilization  = 28.5983 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+--GLOBAL Congestion:
+Utilization threshold used for congestion level computation: 0.85
+Congestion Report
+North Dir 4x4 Area, Max Cong = 86.8545%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X20Y92 -> INT_X23Y95
+South Dir 2x2 Area, Max Cong = 87.0853%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X72Y120 -> INT_X73Y121
+East Dir 2x2 Area, Max Cong = 86.2981%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X42Y140 -> INT_X43Y141
+West Dir 4x4 Area, Max Cong = 90.2043%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X20Y100 -> INT_X23Y103
+   INT_X20Y96 -> INT_X23Y99
+   INT_X20Y92 -> INT_X23Y95
+
+------------------------------
+Reporting congestion hotspots
+------------------------------
+Direction: North
+----------------
+Congested clusters found at Level 1
+Effective congestion level: 3 Aspect Ratio: 1 Sparse Ratio: 0.5625
+Direction: South
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 2 Aspect Ratio: 0.5 Sparse Ratio: 1.1875
+Direction: East
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 2 Aspect Ratio: 0.333333 Sparse Ratio: 1
+Direction: West
+----------------
+Congested clusters found at Level 2
+Effective congestion level: 4 Aspect Ratio: 0.4 Sparse Ratio: 0.5
+
+Phase 8 Route finalize | Checksum: 1fa34114f
+
+Time (s): cpu = 00:47:43 ; elapsed = 00:21:41 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 1fa34114f
+
+Time (s): cpu = 00:47:43 ; elapsed = 00:21:41 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 1fa34114f
+
+Time (s): cpu = 00:48:03 ; elapsed = 00:21:54 . Memory (MB): peak = 7536.020 ; gain = 579.293
+
+Phase 11 Leaf Clock Prog Delay Opt
+
+Phase 11.1 Optimize Skews
+
+Phase 11.1.1 Leaf ClockOpt Init
+Phase 11.1.1 Leaf ClockOpt Init | Checksum: 1d8cab6db
+
+Time (s): cpu = 00:52:34 ; elapsed = 00:22:37 . Memory (MB): peak = 7605.133 ; gain = 648.406
+Phase 11.1 Optimize Skews | Checksum: b142ead9
+
+Time (s): cpu = 00:52:42 ; elapsed = 00:22:45 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 11.2 Post SkewOpt Delay Cleanup
+
+Phase 11.2.1 Delay CleanUp
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.031  | TNS=0.000  | WHS=0.009  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.031  | TNS=0.000  | WHS=0.009  | THS=0.000  |
+
+Phase 11.2.1 Delay CleanUp | Checksum: 13d7a5cc9
+
+Time (s): cpu = 00:53:31 ; elapsed = 00:22:55 . Memory (MB): peak = 7901.000 ; gain = 944.273
+Phase 11.2 Post SkewOpt Delay Cleanup | Checksum: 13d7a5cc9
+
+Time (s): cpu = 00:53:32 ; elapsed = 00:22:55 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 11.3 Post SkewOpt Hold Fix
+
+Phase 11.3.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.031  | TNS=0.000  | WHS=0.009  | THS=0.000  |
+
+Phase 11.3.1 Hold Fix Iter | Checksum: e14a4af5
+
+Time (s): cpu = 00:54:38 ; elapsed = 00:23:11 . Memory (MB): peak = 7901.000 ; gain = 944.273
+Phase 11.3 Post SkewOpt Hold Fix | Checksum: 12776fda1
+
+Time (s): cpu = 00:55:12 ; elapsed = 00:23:20 . Memory (MB): peak = 7901.000 ; gain = 944.273
+Phase 11 Leaf Clock Prog Delay Opt | Checksum: 12c0a4008
+
+Time (s): cpu = 00:55:48 ; elapsed = 00:23:28 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 12 Depositing Routes
+Phase 12 Depositing Routes | Checksum: 12c0a4008
+
+Time (s): cpu = 00:56:07 ; elapsed = 00:23:42 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 13 Resolve XTalk
+Phase 13 Resolve XTalk | Checksum: 12c0a4008
+
+Time (s): cpu = 00:56:08 ; elapsed = 00:23:42 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 14 Post Process Routing
+Phase 14 Post Process Routing | Checksum: 12c0a4008
+
+Time (s): cpu = 00:56:11 ; elapsed = 00:23:44 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Phase 15 Post Router Timing
+INFO: [Route 35-20] Post Routing Timing Summary | WNS=0.040  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+Phase 15 Post Router Timing | Checksum: a7d49cf5
+
+Time (s): cpu = 00:58:08 ; elapsed = 00:24:02 . Memory (MB): peak = 7901.000 ; gain = 944.273
+Time taken to check if laguna hold fix is required (in secs): 0.001
+Skip PhysOpt in Router because non-negative WNS value: 3.97629e-11 .
+
+Phase 16 Route finalize
+Phase 16 Route finalize | Checksum: a7d49cf5
+
+Time (s): cpu = 00:58:09 ; elapsed = 00:24:02 . Memory (MB): peak = 7901.000 ; gain = 944.273
+INFO: [Route 35-61] The design met the timing requirement.
+Total Elapsed time in route_design: 1442.7 secs
+
+Phase 17 Post-Route Event Processing
+Phase 17 Post-Route Event Processing | Checksum: 14c12813d
+
+Time (s): cpu = 00:58:11 ; elapsed = 00:24:03 . Memory (MB): peak = 7901.000 ; gain = 944.273
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 14c12813d
+
+Time (s): cpu = 00:58:14 ; elapsed = 00:24:04 . Memory (MB): peak = 7901.000 ; gain = 944.273
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+571 Infos, 11 Warnings, 1 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:58:28 ; elapsed = 00:24:08 . Memory (MB): peak = 7901.000 ; gain = 944.273
+INFO: [Vivado 12-24828] Executing command : report_drc -file wrapper_p4_drc_routed.rpt -pb wrapper_p4_drc_routed.pb -rpx wrapper_p4_drc_routed.rpx
+Command: report_drc -file wrapper_p4_drc_routed.rpt -pb wrapper_p4_drc_routed.pb -rpx wrapper_p4_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_drc_routed.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:28 ; elapsed = 00:00:07 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_methodology -file wrapper_p4_methodology_drc_routed.rpt -pb wrapper_p4_methodology_drc_routed.pb -rpx wrapper_p4_methodology_drc_routed.rpx
+Command: report_methodology -file wrapper_p4_methodology_drc_routed.rpt -pb wrapper_p4_methodology_drc_routed.pb -rpx wrapper_p4_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_methodology_drc_routed.rpt.
+report_methodology completed successfully
+report_drc: Time (s): cpu = 00:01:17 ; elapsed = 00:00:15 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file wrapper_p4_timing_summary_routed.rpt -pb wrapper_p4_timing_summary_routed.pb -rpx wrapper_p4_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+report_timing_summary: Time (s): cpu = 00:00:39 ; elapsed = 00:00:13 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Vivado 12-24838] Running report commands "report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file wrapper_p4_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file wrapper_p4_route_status.rpt -pb wrapper_p4_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file wrapper_p4_power_routed.rpt -pb wrapper_p4_power_summary_routed.pb -rpx wrapper_p4_power_routed.rpx
+Command: report_power -file wrapper_p4_power_routed.rpt -pb wrapper_p4_power_summary_routed.pb -rpx wrapper_p4_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+588 Infos, 12 Warnings, 1 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:01:02 ; elapsed = 00:00:32 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file wrapper_p4_clock_utilization_routed.rpt
+report_clock_utilization: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file wrapper_p4_bus_skew_routed.rpt -pb wrapper_p4_bus_skew_routed.pb -rpx wrapper_p4_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+generate_parallel_reports: Time (s): cpu = 00:03:33 ; elapsed = 00:01:14 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.281 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:20 ; elapsed = 00:00:08 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.211 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 7901.000 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:24 ; elapsed = 00:00:10 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/repo/XCKU5PMini/udp_hls_10g/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:29 ; elapsed = 00:00:15 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Memdata 28-208] The XPM instance: <u_pcie_xdma/inst/ram_top/mas_bridge_ram_write_512.MASTER_WRITE_FIFO/xpm_memory_sdpram_inst_loop[0].xpm_memory_sdpram_inst/xpm_memory_base_inst> is part of IP: <u_pcie_xdma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-208] The XPM instance: <u_pcie_xdma/inst/ram_top/gen_c2h_bram.C2H_DAT0_FIFO/xpm_memory_sdpram_inst_loop[1].xpm_memory_sdpram_inst/xpm_memory_base_inst> is part of IP: <u_pcie_xdma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-208] The XPM instance: <u_pcie_xdma/inst/ram_top/gen_c2h_bram.C2H_DAT0_FIFO/xpm_memory_sdpram_inst_loop[0].xpm_memory_sdpram_inst/xpm_memory_base_inst> is part of IP: <u_pcie_xdma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-208] The XPM instance: <u_pcie_xdma/inst/ram_top/MASTER_READ_BRAM/xpm_memory_sdpram_inst_loop[0].xpm_memory_sdpram_inst/xpm_memory_base_inst> is part of IP: <u_pcie_xdma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-167] Found XPM memory block u_mir_buf/u_ram/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to ultra. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the u_mir_buf/u_ram/xpm_memory_base_inst block.
+Command: write_bitstream -force wrapper_p4.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xcku5p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcku5p'
+CRITICAL WARNING: [Vivado 12-1790] Evaluation License Warning: This design contains one or more IP cores that use separately licensed features. If the design has been configured to make use of evaluation features, please note that these features will cease to function after a certain period of time. Please consult the core datasheet to determine whether the core which you have configured will be affected. Evaluation features should NOT be used in production systems.
+
+Evaluation cores found in this design:
+    IP core 'pcs64' (xxv_ethernet_v5_0_2) was generated with multiple features:
+        IP feature 'xxv_eth_basekr@2025.05' was enabled using a design_linking license.
+        IP feature 'xxv_eth_mac_pcs@2025.05' was enabled using a design_linking license.
+        IP feature 'xxv_tsn_802d1cm@2025.05' was enabled using a design_linking license.
+
+Resolution: If a new IP Core license was added, in order for the new license to be picked up, the current netlist needs to be updated by resetting and re-generating the IP output products before bitstream generation.
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./wrapper_p4.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+607 Infos, 12 Warnings, 2 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:01:55 ; elapsed = 00:00:30 . Memory (MB): peak = 7901.000 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 12:19:06 2026...

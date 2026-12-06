@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec  6 22:45:33 2026
+| Host         : xyz-intel running 64-bit major release  (build 9200)
+| Command      : report_high_fanout_nets -max_nets 60 -fanout_greater_than 40 -file _proj_10g/notes/p11_a1a4_20261206/sta0x5C_hifanout.rpt
+| Design       : wrapper_p4
+| Device       : xcku5p
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++---------------------------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                                          | Fanout | Driver Type |
++---------------------------------------------------------------------------------------------------+--------+-------------+
+| u_clkgen/rel_sr_BUFG[3]                                                                           |  36641 | BUFGCE      |
+| u_clkgen/rel_sr_reg[3]_0                                                                          |  22230 | BUFGCE      |
+| u_pcie_xdma/inst/pcie4_ip_i/inst/user_reset                                                       |   7459 | FDPE        |
+| u_appclkgen/rel_sr[3]                                                                             |   5621 | BUFGCE      |
+| u_tcp_echo/u_fifo/r_ad[2]                                                                         |   2593 | LUT4        |
+| u_tcp_rx/rx_trace_mem1[3]                                                                         |   1599 | CARRY8      |
+| u_snap_p7bdp/rstb_sync[1]                                                                         |   1434 | BUFGCE      |
+| u_snap_p7bdp/update_b                                                                             |   1431 | BUFGCE      |
+| u_snap_p7bdp/dout_a0                                                                              |   1430 | BUFGCE      |
+| u_clkgen/rel_sr[3]                                                                                |   1090 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[1]_rep__1_n_52                                                         |   1087 | FDCE        |
+| u_tcp_rx/rx_trace_mem1[5]                                                                         |   1087 | CARRY8      |
+| u_tcp_rx/rx_trace_mem1[6]                                                                         |   1087 | CARRY8      |
+| u_tcp_rx/rx_trace_mem1[7]                                                                         |   1087 | CARRY8      |
+| u_tcp_echo/u_fifo/wptr_reg[0]_rep__1_n_52                                                         |   1086 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[2]_rep__0_n_52                                                         |   1084 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[4]_rep__1_n_52                                                         |   1073 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[3]_rep__1_n_52                                                         |   1071 | FDCE        |
+| u_snap_seq/dout[1151]_i_1_n_52                                                                    |   1056 | BUFGCE      |
+| u_hls/tcp_retrans_buf_U/ap_CS_fsm_reg[73]                                                         |   1046 | LUT6        |
+| u_hls/tcp_retrans_buf_U/ap_CS_fsm_reg[73]_0                                                       |   1046 | LUT6        |
+| u_hls/tcp_retrans_buf_U/ap_CS_fsm_reg[73]_1                                                       |   1046 | LUT6        |
+| u_hls/tcp_retrans_buf_U/udp_echo_tcp_send_bufs_RAM_2P_BRAM_1R1W_ram_u/tcp_conn_local_ip_address01 |   1046 | LUT6        |
+| u_tcp_echo/u_fifo/wptr_reg[4]_rep__2_n_52                                                         |    934 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[3]_rep__2_n_52                                                         |    915 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[1]_rep__2_n_52                                                         |    914 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[2]_rep__1_n_52                                                         |    911 | FDCE        |
+| u_tcp_echo/u_fifo/wptr_reg[0]_rep__2_n_52                                                         |    910 | FDCE        |
+| u_tcp_echo2/u_fifo/e2b_wptr[0]                                                                    |    878 | FDCE        |
+| u_tcp_echo2/u_fifo/e2b_wptr[1]                                                                    |    847 | FDCE        |
+| u_slow_rx/hls_rst_n_r_reg_0                                                                       |    812 | LUT2        |
+| u_tcp_rx/rx_trace_mem1[4]                                                                         |    783 | CARRY8      |
+| u_tcp_echo2/u_fifo/wptr_reg[5]_rep__1_n_52                                                        |    778 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[2]_rep_n_52                                                           |    777 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[4]_rep__2_n_52                                                        |    773 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[5]_rep__2_n_52                                                        |    773 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[3]_rep__2_n_52                                                        |    772 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[4]_rep__3_n_52                                                        |    763 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[3]_rep__3_n_52                                                        |    761 | FDCE        |
+| u_tcp_echo2/u_fifo/e2b_wptr[2]                                                                    |    760 | FDCE        |
+| u_pcie_regs/snap_valid_all                                                                        |    759 | LUT4        |
+| u_tcp_echo2/u_fifo/wptr_reg[5]_rep__0_n_52                                                        |    741 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[3]_rep__1_n_52                                                        |    740 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[0]_rep__0_n_52                                                        |    738 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[4]_rep__1_n_52                                                        |    736 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[2]_rep__0_n_52                                                        |    730 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[1]_rep__0_n_52                                                        |    726 | FDCE        |
+| u_dbg_line/acc_l                                                                                  |    720 | LUT2        |
+| u_mac_rx/u_fifo/rstn_rx_sr_reg[2]                                                                 |    714 | LUT2        |
+| u_tcp_echo2/u_fifo/wptr_reg[0]_rep_n_52                                                           |    691 | FDCE        |
+| trace_waddr[1]                                                                                    |    690 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[1]_rep_n_52                                                           |    687 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[5]_rep_n_52                                                           |    687 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[2]_rep__1_n_52                                                        |    682 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[3]_rep__0_n_52                                                        |    674 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[0]_rep__1_n_52                                                        |    673 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[4]_rep__0_n_52                                                        |    673 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[1]_rep__1_n_52                                                        |    664 | FDCE        |
+| u_snap_dp/rstb_sync[1]                                                                            |    651 | FDCE        |
+| u_tcp_echo2/u_fifo/wptr_reg[1]_rep__2_n_52                                                        |    650 | FDCE        |
++---------------------------------------------------------------------------------------------------+--------+-------------+
+
+

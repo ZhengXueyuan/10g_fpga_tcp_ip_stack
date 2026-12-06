@@ -1610,6 +1610,17 @@ module wrapper_p4 #(
     wire [7:0]  txin_tkeep;
     wire        txin_tvalid, txin_tready, txin_tlast;
     wire [3:0]  txin_tid;
+    // ⭐ A3-F7-v2 (2026-12-06): app 字的每槽会话 epoch（P11_APP8 = app_multi8 两位宽）。
+    //   `app_epoch_en` = 该构建的 app 是否真的逐字携带 epoch：只有 P11_APP8（CDC 或
+    //   同域）的 app_multi8 有；单实例 app_pattern 分支没有 ⇒ EPOCH_EN=0（门恒开）。
+    //   声明放在 APP_MODE 宏**外**（u_tcp_tx 两种构建都例化，端口必须有驱动）。
+    wire        txin_ep;
+    //   ⚠️ 必须是 **localparam**（模块例化的参数覆盖要常量表达式；wire 会 10-2951）。
+`ifdef P11_APP8
+    localparam  APP_EPOCH_EN = 1'b1;
+`else
+    localparam  APP_EPOCH_EN = 1'b0;
+`endif
 `ifdef APP_MODE
     wire [63:0] app_rx_tdata  = eco2_tdata;
     wire [7:0]  app_rx_tkeep  = eco2_tkeep;
@@ -1636,13 +1647,15 @@ module wrapper_p4 #(
     wire        app_tx_tvalid, app_tx_tready, app_tx_tlast;
     wire        app2_tvalid, app2_tready, app2_tlast;
     wire [3:0]  app_tx_tid, app2_tid;
-    wire [76:0] app2_pack;
-    assign {app2_tkeep, app2_tlast, app2_tdata, app2_tid} = app2_pack;
+    wire        app_tx_epoch, app2_ep;         // ⭐ A3-F7-v2
+    wire [77:0] app2_pack;                     // 77 → 78: MSB = epoch
+    assign {app2_ep, app2_tkeep, app2_tlast, app2_tdata, app2_tid} = app2_pack;
     assign txin_tdata  = app2_tdata;
     assign txin_tkeep  = app2_tkeep;
     assign txin_tvalid = app2_tvalid;
     assign txin_tlast  = app2_tlast;
     assign txin_tid    = app2_tid;
+    assign txin_ep     = app2_ep;
     // u_app_pipe 的 m_ready = tcp_tx_frame.s_axis_tready (= txin_tready):
     // 必须由此处驱动 (P5a 复核 W1 — 原先误写成 assign app_tx_tready =
     // app2_tready, 既与 u_app_pipe.s_ready 抢同一根线 (组合自环 DRC),
@@ -1844,6 +1857,7 @@ module wrapper_p4 #(
         .m_tready       (app_tx_tready),
         .m_tlast        (app_tx_tlast),
         .m_tid          (app_tx_tid),
+        .m_epoch        (app_tx_epoch),
         .app_tx_ready   (app_tx_ready),
         .close_req      (app_close_req),
         .close_id       (app_close_id),
@@ -1885,6 +1899,7 @@ module wrapper_p4 #(
         .m_tready       (app_tx_tready),
         .m_tlast        (app_tx_tlast),
         .m_tid          (app_tx_tid),
+        .m_epoch        (app_tx_epoch),
         .app_tx_ready   (app_tx_ready),
         .close_req      (app_close_req),
         .close_id       (app_close_id),
@@ -1977,12 +1992,15 @@ module wrapper_p4 #(
         .stat_sw_apply    (app_sw_apply),      // W73: 换流应用数 (sw_apply)
         .stat_up_pend     (app_up_pend)        // W74: A3 登记数 (ev_other_act)
     );
+    // ⭐ A3-F7-v2: 单实例 app_pattern 不携带 epoch（EPOCH_EN=0 ⇒ 门恒开）
+    assign app_tx_epoch = 1'b0;
 `endif
 
-    axis_pipe #(.W(77)) u_app_pipe (
+    axis_pipe #(.W(78)) u_app_pipe (
         .clk            (dp_clk),
         .rst_n          (dp_rst_n),
-        .s_data         ({app_tx_tkeep, app_tx_tlast, app_tx_tdata, app_tx_tid}),
+        .s_data         ({app_tx_epoch, app_tx_tkeep, app_tx_tlast,
+                          app_tx_tdata, app_tx_tid}),
         .s_valid        (app_tx_tvalid),
         .s_ready        (app_tx_tready),
         .m_data         (app2_pack),
@@ -2319,6 +2337,7 @@ module wrapper_p4 #(
     assign txin_tvalid = eco2_tvalid;
     assign txin_tlast  = eco2_tlast;
     assign txin_tid    = eco2_tid;
+    assign txin_ep     = 1'b0;      // ⭐ A3-F7-v2: 非 APP_MODE 无 epoch（app_epoch_en=0 ⇒ 门恒开）
     assign eco2_tready = txin_tready;
 `endif
 `ifndef APP_MODE
@@ -3126,6 +3145,8 @@ module wrapper_p4 #(
                    .PER_CONN_SRC_IP(P11_DUAL_DEF ? 1'b0 : DUAL_SFP_A_DEF),
                    .EXTERNAL_RETX(P11_DUAL_DEF),
                    .E1A_EN(P11_DUAL_DEF),
+                   // ⭐ A3-F7-v2: P11_APP8 = app_multi8 逐字携带每槽会话 epoch
+                   .EPOCH_EN(APP_EPOCH_EN),
                    .DRAIN_EN(1'b1)) u_tcp_tx (
         .clk            (dp_clk),
         .rst_n          (dp_rst_n),
@@ -3135,6 +3156,7 @@ module wrapper_p4 #(
         .s_axis_tready  (txin_tready),
         .s_axis_tlast   (txin_tlast),
         .s_axis_tid     (txin_tid),
+        .s_axis_ep      (txin_ep),
         .ack_req        (tx_ack_req),
         .ack_id         (tx_ack_id),
         .ack_val        (tx_ack_val),
@@ -3632,11 +3654,14 @@ module wrapper_p4 #(
     end
     tcp_tx_frame #(.RING_CAP(WIN_CAP_5), .PERSIST_EN(1'b1),
                    .PER_CONN_SRC_IP(1'b0), .EXTERNAL_RETX(1'b1),
+                   // ⭐ A3-F7-v2: port1 的 app 是单实例 app_pattern（不携带 epoch）⇒ 门关。
+                   .EPOCH_EN(1'b0),
                    .DRAIN_EN(1'b0)) u_tcp_tx2 (
         .clk(dp_clk), .rst_n(dp_rst_n),
         .s_axis_tdata(q1_app2_tdata), .s_axis_tkeep(q1_app2_tkeep),
         .s_axis_tvalid(q1_app2_tvalid), .s_axis_tready(q1_app2_tready),
         .s_axis_tlast(q1_app2_tlast), .s_axis_tid(q1_app2_tid),
+        .s_axis_ep(1'b0),
         .ack_req(rx2_ack_req), .ack_id(rx2_ack_id), .ack_val(rx2_ack_val),
         .ack_syn(1'b0), .ack_seen_i(ack_seen2),
         .ack_fin(1'b0), .ack_rst(1'b0),
@@ -6757,7 +6782,7 @@ module wrapper_p4 #(
 
     axi_regs #(
         .MAGIC_V    (32'h50360001),
-        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+        .BUILD_ID_V (32'h0000005C),   // 0x5C = 0x4C + A3-F7-v2（每槽会话 epoch：app_multi8 逐字携带、帧器按字丢弃旧会话残余 + cfg_up 冲洗进行中旧帧；设计件 A3_FIX_F7_V2_DESIGN_20261206.md）   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`

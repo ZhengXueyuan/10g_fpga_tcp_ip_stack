@@ -551,6 +551,29 @@ if {$P11_APP8_CDC_ON} {
 } else {
     puts "P11_APP8_CDC_XDC = 0"
 }
+# ---- A2 L1-1 (2026-12-06): DP 簇硬放置 pblock (env 门控; 预注册件 = A2_L1_20261206 §3/§5) ----
+#   背景: 0x58/0x59 两代 TIMING_FAIL 的最差族都是 TCB 写口族
+#   (`u_tcp_tx2/u_{ackq,fifo_b}/* → u_tcb2/*/CE`, −0.236 时 72% 为布线)。
+#   本 pblock 把 9 个 DP 主实例硬放进 CLOCKREGION_X0Y2:X1Y3 (无 CONTAIN_ROUTING)。
+#   主判据 DP 组 WNS ≥ +0.150; 回退 = DP<+0.10 或 WHS≤0 或任一既有族降>0.10。
+if {[info exists ::env(P11_A2_PBLOCK)] && ($::env(P11_A2_PBLOCK) eq "1")} {
+    add_files -fileset constrs_1 ${script_dir}/ku5p_p11_a2pblock.xdc
+    set_property used_in_synthesis false [get_files ${script_dir}/ku5p_p11_a2pblock.xdc]
+    puts "P11_A2_PBLOCK = 1 (L1-1 hard placement experiment)"
+} else {
+    puts "P11_A2_PBLOCK = 0"
+}
+# ---- L2-C-lite (2026-12-06): TCB 写口族宽网 MAX_FANOUT (env 门控; 预注册见 A3-F7 件) ----
+#   0x59 的 10 个违例端点全在 "ackq 指针 → TCB/retx 写使能" 16 级深链 (route 72%)。
+#   本件只对两条最差路径上的宽扇出网设 MAX_FANOUT (零语义, 驱动复制缩布线)。
+#   ⚠️ 只允许与 F7 树一起用 (网名是 0x59 网表的实现名; 名字缺失会硬失败)。
+if {[info exists ::env(P11_TCB_FANOUT)] && ($::env(P11_TCB_FANOUT) eq "1")} {
+    add_files -fileset constrs_1 ${script_dir}/ku5p_p11_tcbfanout.xdc
+    set_property used_in_synthesis false [get_files ${script_dir}/ku5p_p11_tcbfanout.xdc]
+    puts "P11_TCB_FANOUT = 1 (MAX_FANOUT on the failing TCB-write nets)"
+} else {
+    puts "P11_TCB_FANOUT = 0"
+}
 
 # ⚠️ 这一版是为了**线速测量**而打开 `UDP_TX_OVL`（组帧器乒乓重叠）：
 #   `rtl/udp_tx_frame.v` 的 body 一分为二，`ifdef UDP_TX_OVL` = 乒乓双 bank 版（343 insertion / 0 deletion），

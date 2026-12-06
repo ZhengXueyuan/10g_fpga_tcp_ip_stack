@@ -1,0 +1,87 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec  6 10:47:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\l1_0_util.tcl}
+# open_checkpoint {D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p7b_build_archive/20261201_041917/wrapper_p4_routed.dcp}
+Command: open_checkpoint D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p7b_build_archive/20261201_041917/wrapper_p4_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 327.316 ; gain = 4.750
+INFO: [Device 21-403] Loading part xcku5p-ffvb676-1-e
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1812.164 ; gain = 1.945
+INFO: [Netlist 29-17] Analyzing 14495 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 3 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.290 . Memory (MB): peak = 2090.871 ; gain = 46.141
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.160 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Restored from archive | CPU: 9.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4517.402 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.074 . Memory (MB): peak = 4517.402 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3626 instances were transformed.
+  BUFG => BUFGCE: 1 instance 
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 3 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 35 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1232 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 8 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 49 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 185 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 13 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 649 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 1314 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 132 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+WARNING: [Vivado 12-23575] Critical violations of the methodology design rules detected. Critical violations may contribute to timing failures or cause functional issues in hardware. Run report_methodology for more information.
+open_checkpoint: Time (s): cpu = 00:01:31 ; elapsed = 00:01:16 . Memory (MB): peak = 4517.402 ; gain = 4202.512
+# report_utilization -hierarchical -hierarchical_depth 1 \
+#   -file {D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/L1_0_util_hier_0x4C.rpt}
+report_utilization: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 4517.402 ; gain = 0.000
+# puts "L10_HIER_DONE"
+L10_HIER_DONE
+# foreach c {u_tcb u_tcb2 u_tcp_tx u_tcp_tx2 u_app_ctrl u_app_ctrl2 u_slow_cfg u_slow_cfg2 u_win_pool u_retx_pool u_app u_app2} {
+#     set cc [get_cells -quiet $c]
+#     if {[llength $cc] == 0} { puts "L10_MISSING $c" ; continue }
+#     set n [llength [get_cells -quiet -hier -filter "NAME =~ \"$c/*\""]]
+#     puts "L10_CELL $c descendants=$n"
+# }
+L10_CELL u_tcb descendants=5403
+L10_CELL u_tcb2 descendants=5510
+L10_CELL u_tcp_tx descendants=15643
+L10_CELL u_tcp_tx2 descendants=12200
+L10_CELL u_app_ctrl descendants=7610
+L10_CELL u_app_ctrl2 descendants=7718
+L10_CELL u_slow_cfg descendants=1296
+L10_CELL u_slow_cfg2 descendants=1141
+L10_CELL u_win_pool descendants=1877
+L10_CELL u_retx_pool descendants=4469
+L10_CELL u_app descendants=25900
+L10_CELL u_app2 descendants=1558
+# puts "L10_DONE"
+L10_DONE
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 10:48:32 2026...

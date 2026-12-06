@@ -1,0 +1,7 @@
+A3_SESSIONS=6 (expect 6) OK
+A3_C1_BAD=0 []
+A3_C1_NO_PLUS1=0 []
+A3_C2_STALE_HITS=6 [(0, 50000621, 'af481ed4'), (1, 50000621, 'af481ed4'), (2, 50000621, 'af481ed4'), (3, 50000621, 'af481ed4'), (4, 50000621, 'af481ed4'), (5, 50000621, 'af481ed4')] (informational)
+A3_SINK bad_conns=0 fail_conns=0
+A3_SINK_SUM_LINE SINK_SUM conns=6 fail_conns=0 bytes=300003720 clean_conns=6 bad_conns=0 mismatch_bytes=0 stall_conns=0 err_conns=0 poll_tmo=0 wall_s=2.861 net_s=2.860 agg_Mbps=839.042 THREADED=on full_push=205476 full_pop=205476 free_push=205572 free_pop=205476 slot_wait_spins=0 checked_bytes=300003720 threads=12 check=lane8
+A3_VERDICT PASS

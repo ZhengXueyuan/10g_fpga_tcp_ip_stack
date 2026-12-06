@@ -1,0 +1,60 @@
+
+=== MEAS_0x57_BEGIN 20261206_040441 dir=/home/a/p11_bench/meas0x57_20261206_040441 ===
+--- identity ---
+bash: /tmp/p7b_biz/p7b_snap.sh: No such file or directory
+ID_RC=127
+BID_0x04=0x00000057
+SCRATCH_0x08=0x00000000
+CARRIER_NSA=1
+CARRIER_NSB=1
+--- (b) soak: 8 conns x 12 GiB, lane8 ---
+SOAK_RC=1
+MULTI_LIMITS conns=8 maxbytes=12884901888 rcvbuf=1048576 poll_ms=1000 stall_n=2 check=lane8 send_conns=0 send_bytes=0 send_pattern=xorshift
+MULTI_SUM conns=8 ok=0 eof_short=0 stall=0 err=8 bytes=103079315441 mism=0 wall=89.154 agg_Mbps=9249.6 check=lane8 sent=0 unsent=0
+  MULTI_CONN id=0 status=0 err=0 got=12884950001 want=12884901888 mism=0 first=-1 wall=83.868 Mbps=1229.1 lport=48948 sent=0 unsent=0
+  MULTI_CONN id=1 status=0 err=0 got=12884903300 want=12884901888 mism=0 first=-1 wall=82.268 Mbps=1253.0 lport=48960 sent=0 unsent=0
+  MULTI_CONN id=2 status=0 err=0 got=12884904760 want=12884901888 mism=0 first=-1 wall=82.127 Mbps=1255.1 lport=48976 sent=0 unsent=0
+  MULTI_CONN id=3 status=0 err=0 got=12884929580 want=12884901888 mism=0 first=-1 wall=89.153 Mbps=1156.2 lport=48988 sent=0 unsent=0
+  MULTI_CONN id=4 status=0 err=0 got=12884903300 want=12884901888 mism=0 first=-1 wall=77.941 Mbps=1322.5 lport=49002 sent=0 unsent=0
+  MULTI_CONN id=5 status=0 err=0 got=12884903300 want=12884901888 mism=0 first=-1 wall=79.711 Mbps=1293.2 lport=49014 sent=0 unsent=0
+  MULTI_CONN id=6 status=0 err=0 got=12884903300 want=12884901888 mism=0 first=-1 wall=70.750 Mbps=1456.9 lport=49030 sent=0 unsent=0
+  MULTI_CONN id=7 status=0 err=0 got=12884917900 want=12884901888 mism=0 first=-1 wall=85.907 Mbps=1199.9 lport=49046 sent=0 unsent=0
+--- (c1) bad_dump x12 rcvbuf=1MiB ---
+  BD1M k=1 hit=0 BADDMP_END got=134243884 mism=0 first=-1 sent=16777216 wall=0.328
+  BD1M k=2 hit=0 BADDMP_END got=134246036 mism=0 first=-1 sent=16777216 wall=0.328
+  BD1M k=3 hit=0 BADDMP_END got=134265372 mism=0 first=-1 sent=16777216 wall=0.345
+  BD1M k=4 hit=0 BADDMP_END got=134241920 mism=0 first=-1 sent=16777216 wall=0.447
+  BD1M k=5 hit=0 BADDMP_END got=134246648 mism=0 first=-1 sent=16777216 wall=0.323
+  BD1M k=6 hit=0 BADDMP_END got=134265100 mism=0 first=-1 sent=16777216 wall=0.305
+  BD1M k=7 hit=0 BADDMP_END got=134250560 mism=0 first=-1 sent=16777216 wall=0.318
+  BD1M k=8 hit=0 BADDMP_END got=134220612 mism=0 first=-1 sent=16777216 wall=0.307
+  BD1M k=9 hit=0 BADDMP_END got=134252908 mism=0 first=-1 sent=16777216 wall=0.333
+  BD1M k=10 hit=0 BADDMP_END got=134241312 mism=0 first=-1 sent=16777216 wall=0.306
+  BD1M k=11 hit=0 BADDMP_END got=134230472 mism=0 first=-1 sent=16777216 wall=0.304
+  BD1M k=12 hit=0 BADDMP_END got=134250248 mism=0 first=-1 sent=16777216 wall=0.459
+BAD_DUMP_SUM rcvbuf=1048576 hits=0/12
+--- (c2) bad_dump x12 rcvbuf=128KiB ---
+  BD128K k=1 hit=0 BADDMP_END got=134256892 mism=0 first=-1 sent=16777216 wall=14.150
+  BD128K k=2 hit=0 BADDMP_END got=134226396 mism=0 first=-1 sent=16777216 wall=16.161
+  BD128K k=3 hit=0 BADDMP_END got=134258516 mism=0 first=-1 sent=16777216 wall=14.523
+  BD128K k=4 hit=0 BADDMP_END got=134244080 mism=0 first=-1 sent=16777216 wall=15.855
+  BD128K k=5 hit=0 BADDMP_END got=134262896 mism=0 first=-1 sent=16777216 wall=13.929
+  BD128K k=6 hit=0 BADDMP_END got=134237912 mism=0 first=-1 sent=16777216 wall=14.293
+  BD128K k=7 hit=0 BADDMP_END got=134226560 mism=0 first=-1 sent=16777216 wall=18.115
+  BD128K k=8 hit=0 BADDMP_END got=134257220 mism=0 first=-1 sent=16777216 wall=19.277
+  BD128K k=9 hit=0 BADDMP_END got=134262896 mism=0 first=-1 sent=16777216 wall=16.154
+  BD128K k=10 hit=0 BADDMP_END got=134251380 mism=0 first=-1 sent=16777216 wall=15.063
+  BD128K k=11 hit=0 BADDMP_END got=134242620 mism=0 first=-1 sent=16777216 wall=19.126
+  BD128K k=12 hit=0 BADDMP_END got=134273116 mism=0 first=-1 sent=16777216 wall=15.517
+BAD_DUMP_SUM rcvbuf=131072 hits=0/12
+--- (d) 300-round uplink endurance ---
+UP300_RC=0
+R250 ok=8 bad=0 sent=0 unsent=0 W97=0x00000023
+R300 ok=8 bad=0 sent=0 unsent=0 W97=0x00000020
+=== UP_LOOP_END bad_rounds=0 N=300 20261206_041444
+--- final product-semantics words (W55 retx / W57 retx_hi / W58 active / W97) ---
+W55=0x00018496 W57=0x18974255 W58=0x00000000 W97=0x00000020
+--- state ---
+SCRATCH_0x08=0x00000000
+CARRIER_NSA=1
+=== MEAS_0x57_END 20261206_040441 dir=/home/a/p11_bench/meas0x57_20261206_040441 ===

@@ -5,7 +5,7 @@
 // 设计件 = _proj_10g/notes/p11_app8_cdc_20261029/DESIGN.md v4。
 //
 // 结构:
-//   app_multi8 (clk_app)  ── TX 77b FIFO ──> DP (tcp_echo)
+//   app_multi8 (clk_app)  ── TX 78b FIFO ──> DP (tcp_echo)   (A3-F7-v2: +ep)
 //                         <─ RX 77b FIFO ──  DP (tcp_echo / eco2)
 //                         <─ ev  6b FIFO ──  DP (app_ctrl 事件)
 //                         ── close 5b FIFO ─> DP (app_ctrl)
@@ -53,6 +53,7 @@ module app_multi8_cdc #(
     input  wire        m_tready,
     output wire        m_tlast,
     output wire [3:0]  m_tid,
+    output wire        m_epoch,       // A3-F7-v2: 随字走的每槽会话 epoch（DP 侧引出）
     // TCP ready (DP -> app)
     input  wire [15:0] app_tx_ready,
     // close (app -> DP)
@@ -93,6 +94,7 @@ module app_multi8_cdc #(
     wire        core_m_tready;
     wire        core_m_tlast;
     wire [3:0]  core_m_tid;
+    wire        core_m_epoch;
     wire        core_close_req;
     wire [3:0]  core_close_id;
     wire [63:0] core_rx_tdata;
@@ -132,6 +134,7 @@ module app_multi8_cdc #(
         .m_tready       (core_m_tready),
         .m_tlast        (core_m_tlast),
         .m_tid          (core_m_tid),
+        .m_epoch        (core_m_epoch),
         .app_tx_ready   (core_app_tx_ready),
         .close_req      (core_close_req),
         .close_id       (core_close_id),
@@ -176,20 +179,21 @@ module app_multi8_cdc #(
     localparam integer DEPTH_SMALL = 16;
     wire [8:0] rx_occ_w;   // RX FIFO 写域占用（W97[31:21]）
 
-    wire [76:0] tx_din = {core_m_tkeep, core_m_tlast, core_m_tdata, core_m_tid};
-    wire [76:0] tx_dout;
+    // ⭐ A3-F7-v2: 77 → 78 位 = {ep, keep, last, data, tid}（ep 随字跨 CDC，原样保序）。
+    wire [77:0] tx_din = {core_m_epoch, core_m_tkeep, core_m_tlast, core_m_tdata, core_m_tid};
+    wire [77:0] tx_dout;
     wire        tx_full, tx_empty;
     wire        tx_wr = core_m_tvalid && !tx_full;
     wire        tx_rd = m_tready && dp_rst_n && !tx_empty;
 
-    fifo_async #(.WIDTH(77), .DEPTH(DEPTH_AXIS), .FWFT(1)) u_tx (
+    fifo_async #(.WIDTH(78), .DEPTH(DEPTH_AXIS), .FWFT(1)) u_tx (
         .wr_clk(app_clk), .wr_rst_n(reset_n), .wr_en(tx_wr), .din(tx_din), .full(tx_full),
         .rd_clk(dp_clk),  .rd_rst_n(reset_n), .rd_en(tx_rd),  .dout(tx_dout), .empty(tx_empty),
         .dbg_wbin(), .dbg_rbin(), .dbg_wgray(), .dbg_rgray(),
         .dbg_occ_w(), .dbg_occ_r(), .ovf_pulse(), .ovf_cnt()
     );
     assign core_m_tready = !tx_full;
-    assign {m_tkeep, m_tlast, m_tdata, m_tid} = tx_dout;
+    assign {m_epoch, m_tkeep, m_tlast, m_tdata, m_tid} = tx_dout;
     assign m_tvalid = !tx_empty;
 
     wire [76:0] rx_din = {rx_tkeep, rx_tlast, rx_tdata, rx_tid};

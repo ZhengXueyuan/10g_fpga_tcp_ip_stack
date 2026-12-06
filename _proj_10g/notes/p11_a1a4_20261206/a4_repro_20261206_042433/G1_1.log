@@ -1,0 +1,130 @@
+
+--- leftover precheck (must be empty) ---
+LEFTOVER_CLEAN
+### K0M_BEGIN tag=G1_1 nsinks=2 stagger=0.4 rcvbuf=2920 conns=6 secs=120 maxbytes=50000000 ring=32MBx2 sink_extra='--poll-ms 1000 --stall-n 3' sink_bin=/tmp/p7b_biz/p7b_tcp_sink_multi 1796502437.690897816
+### SNAP_MD5 3ea51a9b4fea7c581b66e3576455d186
+### SINK_PATH /tmp/p7b_biz/p7b_tcp_sink_multi
+### SINK_MD5 4a972aa194b08e50026bc6c580c3c7d8
+### SINK_SIZE 63824
+### SNAP_ARGS NW=98 EXPECT_BID=0x4C KW='5 20 43 51 52 55 66 67 68 69' KW2='5 20 43 51 52 55 66 67 68 69 63 64 65 71 72 73 74' RUN_TIMEOUT=240
+### SS_SAMPLER cmd="ss -tinH state established (dport = :8080)" every 1s -> /tmp/basin_G1_1_ss.log
+--- board identity gate (before run) ---
+ID_MAGIC 0x50360001   (want 0x50360001)
+ID_BID   0x0000004c   (want 0x4C = 本构建的 BUILD_ID)
+ID_MARKER 0xdeadbeef  (want 0xdeadbeef)
+ID_UNIMPL 0xffffffff  (want 0xffffffff: 未实现地址必须走 SLVERR)
+ID_FAIL 身份不符 (烧了别的位流? 期望 BID=0x4C, 实测 BID=0x0000004c)
+ID_RC=1
+BID_0x04=Read 32-bit value at address 0x4 (0x7ab9017c0004): 0x0000004c
+SCRATCH_0x08=Read 32-bit value at address 0x8 (0x776d8ae1a008): 0x00000000
+CARRIER=1
+ROUTE_GET=192.168.100.2 dev enp1s0f1np1 src 192.168.100.1 uid 0 
+--- pcap (single, 'ctl'): full 'tcp port 8080', snaplen 128, 32MBx2 ring ---
+TCPDUMP_ARMED /tmp/basin_G1_1_ctl.err (waited ~0s)
+CTL_PID=447377
+--- board snapshot ring (background; one point per ~0.15 s) ---
+SNAP_PID=447381
+--- ss sampler (background; per-second per-socket kernel byte counters) ---
+SS_PID=447382
+--- peer kernel counters (before) ---
+TcpInSegs                       529264027          0.0
+TcpOutSegs                      257842278          0.0
+TcpRetransSegs                  468                0.0
+TcpExtDelayedACKs               783                0.0
+TcpExtDelayedACKLocked          13                 0.0
+TcpExtDelayedACKLost            330691             0.0
+TcpExtTCPPureAcks               20024192           0.0
+TcpExtTCPHPAcks                 4619022            0.0
+TcpExtTCPFastRetrans            0                  0.0
+TcpExtTCPOFOQueue               858657             0.0
+TcpExtTCPACKSkippedSeq          176978             0.0
+--- SNAP_PRE (explicit) 1796502437.847482176 ---
+SNAP_BEGIN G1_1_PRE gen=2 status=0x00020056
+SNAP_STATUS gen=2 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W5   0x34   gmii_free_FE           0xf1710c7b
+W20  0x70   mac_tx_frames          0x00000003
+W43  0xCC   mtx_stat_tx_words      0xf1717c75
+W51  0xEC   app_tx_bytes           0x00000000
+W52  0xF0   app_tx_frames          0x00000000
+W55  0xFC   tx_stat_retx           0x00000000
+W66  0x128  tx_stat_winstall       0x00000000
+W67  0x12C  tx_winstall_cap        0x00000000
+W68  0x130  rx_stat_ack_adv        0x00000000
+W69  0x134  tx_win_at_winstall     0x00000000
+W63  0x11C  app_frmwait_cyc        0x00000000
+W64  0x120  app_bp_cyc             0x00000000
+W65  0x124  mac_tx_idle            0xf1717beb
+W71  0x13C  app_stat_up_ev         0x80101004
+W72  0x140  app_stat_sw_req        0x00000000
+W73  0x144  app_stat_sw_apply      0x00000000
+W74  0x148  app_stat_up_pend       0x00000000
+SNAP_END G1_1_PRE nff=0 stale_words=0
+--- main run: 2 sinks in parallel (staggered 0.4s), timeout 240s ---
+SINK1_START pid=447611 t=1796502437.986200237
+SINK2_START pid=447867 t=1796502438.392812574
+SINK1_RC=1
+SINK2_RC=1
+### SINK_RC_SUM=2 T0=1796502437.981056872 T1=1796502558.411662800 T1-T0=120.431
+SINK1_SUM_MISSING
+SINK2_SUM_MISSING
+--- SNAP_POST (explicit) 1796502558.420814461 ---
+SNAP_BEGIN G1_1_POST gen=502 status=0x01f60056
+SNAP_STATUS gen=502 busy=0 done=1 seen=1 locked_axi=1 ch0_stale=0
+W5   0x34   gmii_free_FE           0x5453e01a
+W20  0x70   mac_tx_frames          0x001ab59b
+W43  0xCC   mtx_stat_tx_words      0x5451b3b3
+W51  0xEC   app_tx_bytes           0x00000000
+W52  0xF0   app_tx_frames          0x00220000
+W55  0xFC   tx_stat_retx           0x00008077
+W66  0x128  tx_stat_winstall       0x23051b05
+W67  0x12C  tx_winstall_cap        0x00000000
+W68  0x130  rx_stat_ack_adv        0x00058239
+W69  0x134  tx_win_at_winstall     0x623c05b4
+W63  0x11C  app_frmwait_cyc        0x53c5b132
+W64  0x120  app_bp_cyc             0x24f5414f
+W65  0x124  mac_tx_idle            0x4032b302
+W71  0x13C  app_stat_up_ev         0x98103004
+W72  0x140  app_stat_sw_req        0x00000000
+W73  0x144  app_stat_sw_apply      0x0000000b
+W74  0x148  app_stat_up_pend       0x00000000
+SNAP_END G1_1_POST nff=0 stale_words=0
+--- peer kernel counters (after) ---
+TcpInSegs                       531014446          0.0
+TcpOutSegs                      259502273          0.0
+TcpRetransSegs                  499                0.0
+TcpExtDelayedACKs               783                0.0
+TcpExtDelayedACKLocked          13                 0.0
+TcpExtDelayedACKLost            330968             0.0
+TcpExtTCPPureAcks               20024192           0.0
+TcpExtTCPHPAcks                 4619022            0.0
+TcpExtTCPFastRetrans            0                  0.0
+TcpExtTCPOFOQueue               858657             0.0
+TcpExtTCPACKSkippedSeq          176978             0.0
+--- teardown: stop ss sampler + snapshot ring + pcap ---
+ctl STOPPED_GRACEFULLY (~0s)
+--- pcap stats (tcpdump self-report) ---
+3410448 packets captured
+3410448 packets received by filter
+0 packets dropped by kernel
+-rw-r--r-- 1 tcpdump tcpdump 32000010 Dec  6 04:29 /tmp/basin_G1_1_ctl.pcap0
+-rw-r--r-- 1 tcpdump tcpdump 16167180 Dec  6 04:29 /tmp/basin_G1_1_ctl.pcap1
+b1096561d439ac1d8a99f456f31a0618effb7f1491f24134e6665382503d20a7  /tmp/basin_G1_1_ctl.pcap0
+062ce400cdb0565da59f8794c83dcefa29a02c173720ff986d5cb02ddb919c7b  /tmp/basin_G1_1_ctl.pcap1
+--- ss log tail witness ---
+953 /tmp/basin_G1_1_ss.log
+0      0      192.168.100.1:36188 192.168.100.2:8080
+	 cubic rto:201 rtt:0.108/0.054 ato:40 mss:1460 pmtu:1500 rcvmss:1460 advmss:1460 cwnd:10 bytes_acked:1 bytes_received:43782480 segs_out:512256 segs_in:541907 data_segs_in:541906 send 1081481481bps lastsnd:119904 lastrcv:10 lastack:10 pacing_rate 2145185184bps delivered:1 app_limited rcv_rtt:0.005 rcv_space:4380 rcv_ssthresh:2920 minrtt:0.108 snd_wnd:12288 rcv_wnd:1460 
+0      0      192.168.100.1:36206 192.168.100.2:8080
+	 cubic rto:201 rtt:0.045/0.022 ato:40 mss:1460 pmtu:1500 rcvmss:1460 advmss:1460 cwnd:10 bytes_acked:1 bytes_received:41519480 segs_out:290075 segs_in:317048 data_segs_in:317047 send 2595555556bps lastsnd:119499 lastrcv:16 lastack:16 pacing_rate 5148444440bps delivered:1 app_limited rcv_rtt:0.004 rcv_space:8760 rcv_ssthresh:2920 minrtt:0.045 snd_wnd:12288 rcv_wnd:1460 
+--- SINK_OPTS witness (new binary prints it; old binary => MISSING) ---
+### SINK_OPTS_WITNESS sink1 MISSING
+### SINK_OPTS_WITNESS sink2 MISSING
+--- sink summary (verbatim) ---
+== SINK 1 ==
+== SINK 2 ==
+--- board state (after) ---
+BID_0x04=Read 32-bit value at address 0x4 (0x7e5703ad8004): 0x0000004c
+SCRATCH_0x08=Read 32-bit value at address 0x8 (0x72daa5835008): 0x00000000
+CARRIER=1
+(empty = no leftover processes)
+### K0M_END tag=G1_1 1796502559.262663371

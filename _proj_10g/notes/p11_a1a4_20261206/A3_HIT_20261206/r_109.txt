@@ -1,0 +1,18 @@
+
+MULTI_BEGIN conns=8 host=192.168.100.2 port=8080 maxbytes=16777216 seconds=20
+MULTI_LIMITS conns=8 maxbytes=16777216 rcvbuf=1048576 poll_ms=1000 stall_n=2 check=lane8 send_conns=0 send_bytes=0 send_pattern=xorshift dump_mism=1 dump_len=256 win_shift=20971520
+PIN_RULE=none UNPINNED=1 ALLOWED_MASK=0xff
+SDMP_BEGIN id=6 at=0 len=512 dl=256 win_shift=20971520
+SDMP_ACTUAL 38541d1ae7dc3d501d23461f1cdbaa12b8dae100436d0099217917dba743026887bab2babc6f810f1fdc68c1d64d183dfc98aade93e0b7edccdfdaa3fc188cde55cdb887b14a020b475d179a77cbd0e84d02daeff323de01b268573b2d283039459e63c0c53de150a52cbc0c3eda7b9d6b0f45fd6ea2a36f2f47f318041edaedab67db5d2229f5e7e304ce98d96b5011d9c88419be0b507dab207e0f67d2ede13e3f4561f6c377d17ae7e5c80c5644e26f02fe5830bbf1eacd8b63f61d483ec63c9d6b8eb4ba2c1ad87de2e923f529f3c1893ee74150fc6bec0fb5bfd98b5b585438f13001b8b6c9bbc4184e39e54dd427586a4cbe540d78da951a7c89187fbb
+SDMP_EXPECT 7f0b02e536a14ed61ab049b856add63ffc7d556bc86d9a9c82edc1cd6969986c34787fd0c073e7260c564894e02f9ac4ed41a81ee038492a4efd2a10306d86a02e633279d2fa78fb9c9e87ffc2adb31833d935355b2dc8f4718623a771b764ce50bb85371ff65aebe97b77c3bb76f5390653f3ded05e6f214442be06d8e66cbeb3fe07b842b791fd4823bdee93b036dd38e73284772d83e535335575ac537be75f419b15c5351810ebaab376fada0fed9ba9db677896bf3b09ade8ba41673983d991e133ca7d9ebb12f2d3b043c096d79782d437ff01e935130d2f64040996a61c81202a8d43dd555726a69eb7a70b7df5f18991b18a9e66e7d0fe734606c31c
+SDMP_SHIFT base=0 best_off=16798760 best_len=24 delta=16798760 (win=20971520)
+SDMP_END id=6
+MULTI_CONN id=0 status=0 err=0 got=16779780 want=16777216 mism=0 first=-1 wall=0.081 Mbps=1661.0 lport=48958 sent=0 unsent=0
+MULTI_CONN id=1 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.081 Mbps=1662.8 lport=48966 sent=0 unsent=0
+MULTI_CONN id=2 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.081 Mbps=1662.4 lport=48978 sent=0 unsent=0
+MULTI_CONN id=3 status=0 err=0 got=16778320 want=16777216 mism=0 first=-1 wall=0.087 Mbps=1539.7 lport=48992 sent=0 unsent=0
+MULTI_CONN id=4 status=0 err=0 got=16779780 want=16777216 mism=0 first=-1 wall=0.081 Mbps=1657.7 lport=49008 sent=0 unsent=0
+MULTI_CONN id=5 status=0 err=0 got=16784160 want=16777216 mism=0 first=-1 wall=0.107 Mbps=1259.4 lport=49014 sent=0 unsent=0
+MULTI_CONN id=6 status=0 err=0 got=16791460 want=16777216 mism=16725363 first=0 wall=0.035 Mbps=3813.4 lport=49030 sent=0 unsent=0
+MULTI_CONN id=7 status=0 err=0 got=16779780 want=16777216 mism=0 first=-1 wall=0.032 Mbps=4235.0 lport=49038 sent=0 unsent=0
+MULTI_SUM conns=8 ok=0 eof_short=0 stall=0 err=8 bytes=134249920 mism=16725363 wall=0.188 agg_Mbps=5710.4 check=lane8 sent=0 unsent=0

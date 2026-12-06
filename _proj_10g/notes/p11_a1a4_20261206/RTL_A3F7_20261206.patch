@@ -1,0 +1,202 @@
+diff --git a/board/wrapper_p4.v b/board/wrapper_p4.v
+index 6b56e4f3..91517597 100644
+--- a/board/wrapper_p4.v
++++ b/board/wrapper_p4.v
+@@ -1597,6 +1597,9 @@ module wrapper_p4 #(
+     // slow_cfg_adp 连接事件源 (ADD 收尾 / DEL state=0 授权拍脉冲 + 保持字段)
+     wire        scfg_ev_up, scfg_ev_down;
+     wire [3:0]  scfg_ev_slot;
++    // ⭐ A3-F7 (2026-12-06): ADD 记录开始脉冲 (S_CAM 拍; 早于 snd_nxt 写)
++    wire        scfg_cfg_new;
++    wire [3:0]  scfg_cfg_new_slot;
+     wire [31:0] scfg_ev_peer_ip;
+     wire [15:0] scfg_ev_peer_port;
+     wire [47:0] scfg_ev_peer_mac;
+@@ -3023,6 +3026,8 @@ module wrapper_p4 #(
+         .stat_add       (scfg_stat_add),
+         .stat_del       (scfg_stat_del),
+         .o_busy         (scfg_busy),      // p9: 记录进行中 (CAM 清 issue 门)
++        .o_cfg_new      (scfg_cfg_new),   // ⭐ A3-F7: ADD 记录 S_CAM 脉冲
++        .o_cfg_new_slot (scfg_cfg_new_slot),
+         // P5: 连接事件源 (纯加输出; 默认模式无消费者)
+         .ev_up          (scfg_ev_up),
+         .ev_down        (scfg_ev_down),
+@@ -3150,6 +3155,8 @@ module wrapper_p4 #(
+         // (背靠背 DEL→ADD 同槽重连时, 扫描路径采不到 state=0, 会永久卡死连接)
+         .cfg_up         (scfg_ev_up),
+         .cfg_up_id      (scfg_ev_slot),
++        .cfg_new        (scfg_cfg_new),        // ⭐ A3-F7
++        .cfg_new_id     (scfg_cfg_new_slot),
+         // P5b: 窗口更新 (wu) 条目通道 (app_ctrl; 默认模式无此模块 ⇒ 见 `else)
+         .wu_req         (app_wu_req_t),
+         .wu_id          (app_wu_id_t),
+@@ -3461,6 +3468,8 @@ module wrapper_p4 #(
+     wire        scfg2_busy;
+     wire        scfg2_ev_up, scfg2_ev_down;
+     wire [3:0]  scfg2_ev_slot;
++    wire        scfg2_cfg_new;          // ⭐ A3-F7 (port1; DRAIN_EN=0 时无效果)
++    wire [3:0]  scfg2_cfg_new_slot;
+     wire [31:0] scfg2_ev_peer_ip;
+     wire [15:0] scfg2_ev_peer_port;
+     wire [47:0] scfg2_ev_peer_mac;
+@@ -3642,6 +3651,7 @@ module wrapper_p4 #(
+         .ack_fin(1'b0), .ack_rst(1'b0),
+         .fin_req(a2_fin_req), .rst_req(a2_rst_req),
+         .cfg_up(scfg2_ev_up), .cfg_up_id(scfg2_ev_slot),
++        .cfg_new(scfg2_cfg_new), .cfg_new_id(scfg2_cfg_new_slot),
+         .o_fin_sent(a2_fin_sent), .o_rst_sent(a2_rst_sent),
+         .wu_req(a2_wu_req), .wu_id(a2_wu_id), .wu_val(a2_wu_val), .wu_gnt(a2_wu_gnt),
+         .rb_id(rb2_id), .rb_snd_nxt(rb2_snd_nxt), .rb_rcv_nxt(rb2_rcv_nxt),
+@@ -4057,6 +4067,7 @@ module wrapper_p4 #(
+         .cfg_gnt(scfg2_gnt),
+         .stat_add(scfg2_stat_add_unused), .stat_del(scfg2_stat_del_unused),
+         .o_busy(scfg2_busy),
++        .o_cfg_new(scfg2_cfg_new), .o_cfg_new_slot(scfg2_cfg_new_slot),
+         .ev_up(scfg2_ev_up), .ev_down(scfg2_ev_down), .ev_slot(scfg2_ev_slot),
+         .ev_peer_ip(scfg2_ev_peer_ip), .ev_peer_port(scfg2_ev_peer_port),
+         .ev_peer_mac(scfg2_ev_peer_mac)
+@@ -6757,7 +6768,7 @@ module wrapper_p4 #(
+ 
+     axi_regs #(
+         .MAGIC_V    (32'h50360001),
+-        .BUILD_ID_V (32'h0000004C),   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
++        .BUILD_ID_V (32'h00000059),   // 0x59 = 0x4C + A3-F7（会话边界帧中止；A3_FINDINGS §2e / A3_FIX_F7_DESIGN）   // 0x4C = 0x4B + WIN_CAP_5 0xF000→0x8000（TX 重传环别名数据完整性修复；§0-100 预注册阶梯 rung3 —— rung1 C000 −0.958/10,226、rung2 A000 −0.469 均违例后取首档合格者）   // 0x4B = 0x4A 产品 RTL + P11_APP8_OCC=1（OCC A/B 上臂；§0-82 新输入）   // 0x4A = 0x49 + HLS 变体 p11fix_fin_r1_r3b2（+ FIN 精确 seq 校验 R3-2b）   // 0x49 = 0x46 产品 + HLS 变体 p11fix_fin_r1_r3b（2 深 pending 队列 R3-1a + pending 前移/互斥门 R3-1b）   // 0x46 = PROD lane: 0x45 fix WITHOUT P11_DIAG_SLOT (production mapping)   // 0x45 = 0x43 映射(LEAN) + cfg adp0 add/del(W56) + slow_cfg_adp FIELD-HOLD 修复；0x44 全量 DIAG_PORT 两次 TIMING_FAIL 已弃 // ⚠️ 每次改动自增
+                                         //   ⭐ 本轮构建 (2026-10-15): **0x27 → 0x28** = **E12 观测计数器**
+                                         //      (换流门四计数器: `stat_up_ev` / `stat_sw_req` /
+                                         //       `stat_sw_apply` / `stat_up_pend` —— `rtl/app_pattern.v`
+diff --git a/rtl/slow_cfg_adp.v b/rtl/slow_cfg_adp.v
+index 9d9cc762..edbeb3c7 100644
+--- a/rtl/slow_cfg_adp.v
++++ b/rtl/slow_cfg_adp.v
+@@ -49,6 +49,13 @@ module slow_cfg_adp #(
+     //   app_ctrl 的 CAM 清 issue 门用它 (scfg 优先: 记录期间绝不清 CAM)。
+     //   纯组合输出, 无新状态、无行为改动。
+     output wire        o_busy,
++    // ---- ⭐ A3-F7 (2026-12-06): 新会话记录开始脉冲 (ADD 记录 S_CAM 拍) ----------
++    //   给 tcp_tx_frame 的"会话边界帧中止"提供**早于任何 TCB 字段写**的触发:
++    //   ADD 的 snd_nxt 在第 2 个授权落地, 而本脉冲在 S_CAM (8 词收全后的第一拍) 已断言
++    //   ⇒ 覆盖 [snd_nxt 写, cfg_up] 整个危险窗 (机理 = A3_FINDINGS_20261206 §2e)。
++    //   DEL 记录不产生本脉冲。默认构建 (TCP_TX_OVL 未开) 时无负载 ⇒ 综合删除。
++    output reg         o_cfg_new,
++    output reg  [3:0]  o_cfg_new_slot,
+     // ---- P5: 连接事件源 (app_ctrl 消费) ----
+     // ev_up/ev_down = 1 拍脉冲 (ADD 收尾授权拍 / DEL state=0 授权拍);
+     // ev_slot/peer_ip/peer_port/peer_mac 在 S_CAM 锁存 (w1/w3/w4 下条记录即被
+@@ -112,11 +119,13 @@ module slow_cfg_adp #(
+             stat_add <= 0; stat_del <= 0;
+             ev_up <= 1'b0; ev_down <= 1'b0; ev_slot <= 4'd0;
+             ev_peer_ip <= 32'd0; ev_peer_port <= 16'd0; ev_peer_mac <= 48'd0;
++            o_cfg_new <= 1'b0; o_cfg_new_slot <= 4'd0;   // A3-F7
+             w0 <= 0; w1 <= 0; w2 <= 0; w3 <= 0; w4 <= 0; w5 <= 0; w6 <= 0; w7 <= 0;
+         end else begin
+             // 脉冲型寄存器每拍默认清零 (工程铁律)
+             ev_up   <= 1'b0;
+             ev_down <= 1'b0;
++            o_cfg_new <= 1'b0;
+             case (state)
+                 S_RECV: begin
+                     cam_cfg_wr <= 1'b0;
+@@ -155,6 +164,9 @@ module slow_cfg_adp #(
+                         cam_cfg_dport <= w3[15:0];
+                         cam_cfg_dmac  <= {w4, w5[31:16]};
+                         stat_add <= stat_add + 1;
++                        // ⭐ A3-F7: 新会话记录开始脉冲 (早于任何 TCB 字段写)
++                        o_cfg_new      <= 1'b1;
++                        o_cfg_new_slot <= slot;
+                     end else begin
+                         cam_cfg_sip   <= 32'd0;    // 清零槽位 (永不匹配)
+                         cam_cfg_dip   <= 32'd0;
+diff --git a/rtl/tcp_tx_frame.v b/rtl/tcp_tx_frame.v
+index 7fc1576b..3dd7b595 100644
+--- a/rtl/tcp_tx_frame.v
++++ b/rtl/tcp_tx_frame.v
+@@ -63,6 +63,12 @@ module tcp_tx_frame (
+     // + FSM 卡 S_IDLE = 数据面死锁 (测试 agent 实测, gap≈70 拍即现 / 4000 拍正常)。
+     input  wire        cfg_up,
+     input  wire [3:0]  cfg_up_id,
++    // ---- ⭐ A3-F7 (2026-12-06): 新会话记录开始脉冲 (slow_cfg_adp S_CAM 拍) -------
++    //   cfg_up (上) = ADD 最后一个字段(wscale)授权拍; cfg_new = ADD 记录收全后的
++    //   第一拍 ⇒ cfg_new 严格早于任何 TCB 字段写。仅 `ifdef TCP_TX_OVL` 体内消费,
++    //   且仅在 DRAIN_EN=1 的实例 (port0) 上生效; 其它实例/构建 IO 无负载 (综合删除)。
++    input  wire        cfg_new,
++    input  wire [3:0]  cfg_new_id,
+     output wire [15:0] o_fin_sent,     // 每连接 FIN 已发出 (纯线束, app_ctrl 用)
+     // ---- P5c-T3 G3: abort 硬化 (TX fence) ----
+     // RST 已发出 (每连接) ⇒ 该连接不再接受 app 数据帧 (abort 后不得再发数据)。
+@@ -781,6 +787,43 @@ module tcp_tx_frame (
+     wire       frame_live = DRAIN_EN && (rx_state == RX_IDLE) && recv_first &&
+                             s_axis_tvalid;
+     wire       rb_is_tid  = !svc && !ring_eval && !scan_now && !probe_sel && !ack_pend_r;
++    // ================= ⭐ A3-F7 (2026-12-06): 会话边界帧中止 =================
++    //   证据/机理 = _proj_10g/notes/p11_a1a4_20261206/A3_FINDINGS_20261206 §2e
++    //   + A3_FIX_F7_DESIGN_20261206。问题: 同槽快速重连时, 旧会话尚未被帧器消费
++    //   的载荷字 (滞留 app→DP CDC TX FIFO, 256 深) 会在新 ADD 之后被接收 ——
++    //   帧首字接收拍锁存 `f_seq[rx_bank] <= rb_snd_nxt` (已是新 ISS+1) ⇒ 旧 LFSR
++    //   内容以新连接 seq 上线 ⇒ 对端期望指针在连接首段滑移, 整条流失配。
++    //   修法: cfg_new (ADD 记录 S_CAM 拍, 早于 snd_nxt 写) 起、cfg_up (同槽 ADD
++    //   收尾拍) 止, 对该槽**在手未完成的帧**复用 DRAIN 机制 (消费到 tlast,
++    //   不写 FIFO/ring/seq); 帧已开始 (recv_first=0) 另加 RX_FLUSH 冲已写前缀。
++    //   窗口内该槽的帧必为旧会话 (app 在 cfg_up/ev_up 才重播种) ⇒ 丢弃正确;
++    //   cfg_up 后到达的帧 (新会话) 不受影响。
++    //   ⚠️ DRAIN_EN=0 (port1) ⇒ 本段整条折叠; 默认构建 (无 TCP_TX_OVL) 无本段。
++    reg        ab_arm;
++    reg  [3:0] ab_slot;
++    reg [15:0] ab_to;
++    wire       ab_hit_first = ab_arm && (rx_state == RX_IDLE) &&  recv_first &&
++                              s_axis_tvalid && (s_axis_tid == ab_slot);
++    wire       ab_hit_mid   = ab_arm && (rx_state == RX_IDLE) && !recv_first &&
++                              (f_conn[rx_bank] == ab_slot);
++    always @(posedge clk or negedge rst_n) begin
++        if (!rst_n) begin
++            ab_arm <= 1'b0; ab_slot <= 4'd0; ab_to <= 16'd0;
++        end else if (!DRAIN_EN) begin
++            ab_arm <= 1'b0; ab_slot <= 4'd0; ab_to <= 16'd0;
++        end else if (cfg_new) begin
++            ab_arm  <= 1'b1;                       // ADD 记录开始 ⇒ 臂住该槽
++            ab_slot <= cfg_new_id;
++            ab_to   <= 16'd0;
++        end else if (ab_arm) begin
++            if (cfg_up && (cfg_up_id == ab_slot))
++                ab_arm <= 1'b0;                    // 新会话收尾 ⇒ 不再中止
++            else if (ab_to == 16'hFFFF)
++                ab_arm <= 1'b0;                    // 兜底 (≈419 µs): cfg_up 缺失防挂
++            else
++                ab_to <= ab_to + 16'd1;
++        end
++    end
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+             drain_r <= 1'b0; drain_cnt <= 16'd0;
+@@ -788,6 +831,8 @@ module tcp_tx_frame (
+             drain_r <= 1'b0; drain_cnt <= 16'd0;
+         end else if (drain_r) begin
+             if (accept && s_axis_tlast) drain_r <= 1'b0;   // 排水完成 (recv_first 未动)
++        end else if (ab_hit_first || ab_hit_mid) begin
++            drain_r <= 1'b1;                               // ⭐ A3-F7: 会话边界中止
+         end else if (!frame_live) begin
+             drain_cnt <= 16'd0;                            // 帧已不在 ⇒ 清
+         end else if (rb_is_tid && st_ok) begin
+@@ -1327,6 +1372,12 @@ module tcp_tx_frame (
+             // ==================== RX 引擎 ====================
+             case (rx_state)
+             RX_IDLE: begin
++                // ⭐ A3-F7: 会话边界中止 —— 帧已开始且属被中止槽 ⇒ 冲掉已写前缀
++                //   (drain_r 由上面的中止块同沿置 1, 把本帧剩余字消费到 tlast 不写;
++                //    RX_FLUSH 的退出条件已加 !drain_r, 两者收尾后才回 IDLE)。
++                //   ⚠️ 同拍 tlast 到达时本支与下方 accept 支同写 rx_state ——
++                //   非阻塞"后写赢" ⇒ 帧正常收尾 (RX_FIN), f_seq 是旧值 (对端丢), 无害。
++                if (ab_hit_mid && !drain_r) rx_state <= RX_FLUSH;
+                 // ---- 回卷服务拍 (svc_x: 控制槽在飞 SYN/FIN/RST 时推迟) ----
+                 if (svc_x) begin
+                     if (rb_snd_una == snd_una_prev[svc_id]) begin
+@@ -1569,7 +1620,9 @@ module tcp_tx_frame (
+                 end
+             end
+             default: begin   // RX_FLUSH: 冲洗本 bank 的残留字 (排空才清守卫)
+-                if (fifo_empty_rx) begin
++                // ⭐ A3-F7: 中止帧的剩余字由 drain 消费; FIFO 排空与 drain 收尾
++                //   都完成才回 IDLE (否则会把旧帧的剩余字当成新帧首字收下)。
++                if (fifo_empty_rx && !drain_r) begin
+                     len_bad    <= 1'b0;
+                     rx_state   <= RX_IDLE;
+                     recv_first <= 1'b1;

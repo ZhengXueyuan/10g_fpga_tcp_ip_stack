@@ -1,0 +1,91 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec  6 10:48:25 2026
+| Host         : xyz-intel running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 1 -file D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/L1_0_util_hier_0x4C.rpt
+| Design       : wrapper_p4
+| Device       : xcku5p-ffvb676-1-e
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+-------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+|     Instance    |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |   FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------+-------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+| wrapper_p4      |                         (top) |     146499 |     130704 |   15752 |   43 | 108793 |     82 |     54 |   17 |          4 |
+|   (wrapper_p4)  |                         (top) |        276 |        180 |      96 |    0 |   4319 |      0 |      0 |    0 |          0 |
+|   u_app         |                app_multi8_cdc |      15448 |      14740 |     708 |    0 |   6478 |      0 |      0 |    0 |          0 |
+|   u_app2        |                   app_pattern |       1167 |       1167 |       0 |    0 |    293 |      0 |      0 |    0 |          0 |
+|   u_app_ctrl    |                      app_ctrl |       3526 |       3526 |       0 |    0 |   3409 |      0 |      0 |    0 |          0 |
+|   u_app_ctrl2   |                    app_ctrl_0 |       3878 |       3878 |       0 |    0 |   3215 |      0 |      0 |    0 |          0 |
+|   u_app_pipe    |                     axis_pipe |         15 |         15 |       0 |    0 |     78 |      0 |      0 |    0 |          0 |
+|   u_app_pipe2   |                   axis_pipe_1 |        769 |        769 |       0 |    0 |     78 |      0 |      0 |    0 |          0 |
+|   u_app_status  |               app_status_uart |       1148 |       1148 |       0 |    0 |    906 |      0 |      0 |    0 |          0 |
+|   u_app_udp     |               app_udp_pattern |       1699 |       1363 |     336 |    0 |    753 |      0 |      0 |    0 |          0 |
+|   u_app_udp2    |             app_udp_pattern_2 |       1168 |        832 |     336 |    0 |    321 |      0 |      0 |    0 |          0 |
+|   u_cam         |                       tcp_cam |       1093 |       1093 |       0 |    0 |   2304 |      0 |      0 |    0 |          0 |
+|   u_cam2        |                     tcp_cam_3 |       1108 |       1108 |       0 |    0 |   2304 |      0 |      0 |    0 |          0 |
+|   u_cfg_demux   |                slow_cfg_demux |        245 |        225 |      20 |    0 |    322 |      0 |      0 |    0 |          0 |
+|   u_classify    |                   rx_classify |        472 |        428 |      44 |    0 |    246 |      0 |      0 |    0 |          0 |
+|   u_classify2   |                 rx_classify_4 |        373 |        329 |      44 |    0 |    118 |      0 |      0 |    0 |          0 |
+|   u_clkgen      |                   clk_gen_p6b |       1334 |       1334 |       0 |    0 |      4 |      0 |      0 |    0 |          0 |
+|   u_dbg_line    |                   dbg_line_tx |       3394 |       3394 |       0 |    0 |    954 |      0 |      0 |    0 |          0 |
+|   u_eco_pipe    |                   axis_pipe_5 |         42 |         42 |       0 |    0 |     78 |      0 |      0 |    0 |          0 |
+|   u_hls         |                      udp_echo |      31985 |      31354 |     616 |   15 |  24638 |     11 |     54 |    0 |          4 |
+|   u_mac_rx      |                    mac_rx_10g |       1451 |       1407 |      44 |    0 |    714 |      0 |      0 |    0 |          0 |
+|   u_mac_rx_ch0  |                  mac_rx_10g_7 |       1560 |       1516 |      44 |    0 |    410 |      0 |      0 |    0 |          0 |
+|   u_mac_tx      |                    mac_tx_10g |       1897 |       1853 |      44 |    0 |    497 |      0 |      0 |    0 |          0 |
+|   u_mac_tx_ch0  |                  mac_tx_10g_8 |       1909 |       1865 |      44 |    0 |    273 |      0 |      0 |    0 |          0 |
+|   u_mir         |                 app_rx_mirror |       1281 |        985 |     296 |    0 |    364 |      0 |      0 |    0 |          0 |
+|   u_mir_axis    |               axis_c2h_stream |        118 |        118 |       0 |    0 |    313 |      0 |      0 |    0 |          0 |
+|   u_mir_buf     |                 mir_uram_fifo |        132 |        132 |       0 |    0 |    356 |      0 |      0 |    1 |          0 |
+|   u_pcie_regs   |                      axi_regs |       1113 |       1113 |       0 |    0 |   3068 |      0 |      0 |    0 |          0 |
+|   u_pcie_xdma   |                        xdma_0 |      12904 |      11632 |    1244 |   28 |  16781 |     36 |      0 |    0 |          0 |
+|   u_pcs         |                         pcs64 |       3381 |       3285 |      96 |    0 |   4914 |      0 |      0 |    0 |          0 |
+|   u_retx_pool   |              retx_pool_shared |       2472 |       2472 |       0 |    0 |   1652 |      0 |      0 |   16 |          0 |
+|   u_rxcdc       |                    fifo_async |        577 |        225 |     352 |    0 |    118 |      0 |      0 |    0 |          0 |
+|   u_rxcdc_ch0   |                  fifo_async_9 |        546 |        194 |     352 |    0 |     86 |      0 |      0 |    0 |          0 |
+|   u_slow_cfg    |                  slow_cfg_adp |        668 |        648 |      20 |    0 |    491 |      0 |      0 |    0 |          0 |
+|   u_slow_cfg2   |               slow_cfg_adp_10 |        522 |        502 |      20 |    0 |    489 |      0 |      0 |    0 |          0 |
+|   u_slow_rx     |                   slow_rx_adp |        960 |        480 |     480 |    0 |    386 |      1 |      0 |    0 |          0 |
+|   u_slow_tx     |                   slow_tx_adp |       1050 |        666 |     384 |    0 |    664 |      1 |      0 |    0 |          0 |
+|   u_snap_ch0    |      snap_cdc__parameterized2 |         11 |         11 |       0 |    0 |    268 |      0 |      0 |    0 |          0 |
+|   u_snap_dp     |      snap_cdc__parameterized4 |          5 |          5 |       0 |    0 |   1306 |      0 |      0 |    0 |          0 |
+|   u_snap_fe     |      snap_cdc__parameterized3 |          6 |          6 |       0 |    0 |    830 |      0 |      0 |    0 |          0 |
+|   u_snap_p7bdp  |      snap_cdc__parameterized0 |          9 |          9 |       0 |    0 |   2872 |      0 |      0 |    0 |          0 |
+|   u_snap_p7bfe  |                      snap_cdc |          5 |          5 |       0 |    0 |    204 |      0 |      0 |    0 |          0 |
+|   u_snap_seq    |                      snap_seq |          5 |          5 |       0 |    0 |   1064 |      0 |      0 |    0 |          0 |
+|   u_snap_tx     |      snap_cdc__parameterized1 |          6 |          6 |       0 |    0 |    332 |      0 |      0 |    0 |          0 |
+|   u_tcb         |                           tcb |       2028 |       2028 |       0 |    0 |   2209 |      0 |      0 |    0 |          0 |
+|   u_tcb2        |                        tcb_11 |       2114 |       2114 |       0 |    0 |   2177 |      0 |      0 |    0 |          0 |
+|   u_tcp_echo    |                      tcp_echo |       6957 |       3613 |    3344 |    0 |    644 |     32 |      0 |    0 |          0 |
+|   u_tcp_echo2   |                   tcp_echo_12 |       5246 |       2158 |    3088 |    0 |    475 |      0 |      0 |    0 |          0 |
+|   u_tcp_rx      |                        tcp_rx |       3399 |       3399 |       0 |    0 |    915 |      0 |      0 |    0 |          0 |
+|   u_tcp_rx2     |                     tcp_rx_13 |        713 |        713 |       0 |    0 |    503 |      0 |      0 |    0 |          0 |
+|   u_tcp_tx      |                  tcp_tx_frame |       9820 |       9124 |     696 |    0 |   4936 |      0 |      0 |    0 |          0 |
+|   u_tcp_tx2     |  tcp_tx_frame__parameterized0 |       7424 |       6728 |     696 |    0 |   4134 |      0 |      0 |    0 |          0 |
+|   u_txcdc       |    fifo_async__parameterized3 |        468 |        132 |     336 |    0 |    124 |      0 |      0 |    0 |          0 |
+|   u_txcdc_ch0   | fifo_async__parameterized3_17 |        449 |        113 |     336 |    0 |     92 |      0 |      0 |    0 |          0 |
+|   u_udp_split   |                     udp_split |       1162 |        958 |     204 |    0 |    668 |      1 |      0 |    0 |          0 |
+|   u_udp_split2  |                  udp_split_18 |        515 |        427 |      88 |    0 |    276 |      0 |      0 |    0 |          0 |
+|   u_udp_tx      |                  udp_tx_frame |       1547 |        875 |     672 |    0 |    557 |      0 |      0 |    0 |          0 |
+|   u_udp_tx2     |               udp_tx_frame_19 |       1569 |        897 |     672 |    0 |    556 |      0 |      0 |    0 |          0 |
+|   u_udp_tx_cfg  |                    udp_tx_cfg |        152 |        152 |       0 |    0 |    197 |      0 |      0 |    0 |          0 |
+|   u_udp_tx_cfg2 |                 udp_tx_cfg_20 |        155 |        155 |       0 |    0 |    197 |      0 |      0 |    0 |          0 |
+|   u_vlan_strip  |                    vlan_strip |         58 |         58 |       0 |    0 |    120 |      0 |      0 |    0 |          0 |
+|   u_vlan_strip2 |                 vlan_strip_21 |         60 |         60 |       0 |    0 |    120 |      0 |      0 |    0 |          0 |
+|   u_win_pool    |                  win_pool_mgr |       1104 |       1104 |       0 |    0 |    585 |      0 |      0 |    0 |          0 |
++-----------------+-------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
