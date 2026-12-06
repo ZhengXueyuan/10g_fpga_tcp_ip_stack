@@ -44,8 +44,9 @@
 | 未解决项总表 | `_proj_10g/notes/P7B_OPEN_ITEMS.md`（§0 一张表；每条四格：现状 / 依据 / 为什么没解决 / 下一步） |
 | 观测窗现役表（**98 字**，W0..W97） | 权威源 = `board/wrapper_p4.v` 装配段 / `_proj_10g/notes/P7B_BIZ_WINDOW.md` §1（2026-10-18 更新块含逐字表与逐代回溯；W97 = 8×app 跨域健康字〔0x36 起〕见 `p11_app8_cdc_20261029/README_FOR_TL.md`） |
 | 下一轮开工入口（对端/板卡环境） | `_proj_10g/notes/P7B_LOOP_HANDOFF.md` §6（恢复清单）；板级现场交接见 `p11_synfix_20261105/WAKEUP_20261130.md`（最新交班，0x4C 现役轮）+ `occ_ab_20261130/TX_RING_ALIAS_20261130.md`（TX 环别名全档）+ `occ_ab_20261130/OCC_AB_0X4A_0X4B_20261130.md`（OCC A/B）+ `CFG_FIELD_HOLD_FIX_20261129.md`（0x46 轮） |
-| A1–A4 修复/研究指导（kimi-tl 2026-12-06） | `_proj_10g/notes/KIMI_A1_A4_GUIDE_20261206.md`（环别名 R6 扩环路线 / DP 时序分层加固 / 相位错假设树 / 慢盆复现优先；建议件非授权） |
+| A1–A4 修复/研究指导（kimi-tl 2026-12-06） | `_proj_10g/notes/KIMI_A1_A4_GUIDE_20261206.md`（环别名 R6 扩环路线 / DP 时序分层加固 / 相位错假设树 / 慢态复现优先；建议件非授权） |
 | DP 域时序改进分层指导（kimi-tl 2026-12-06） | `_proj_10g/notes/KIMI_DP_TIMING_GUIDE_20261206.md`（物理层约束 → 产品剖面拆分 → 慢路径移出数据面时钟域 → TCB 结构改造 → 加宽降频，五层递进；含四产品形态对照；建议件非授权） |
+| 基准仓+产品仓拆分结构指导（kimi-tl 2026-12-06） | `_proj_10g/notes/KIMI_REPO_SPLIT_GUIDE_20261206.md`（三层结构：基准仓 / 共享件 / 产品仓；血缘不断、门禁随行走、A1/A2 先在基准仓修复再分发；建议件非授权） |
 | 里程碑落库件（措辞权威） | `P7B_STAGE{A,B,C}_MILESTONE.md` · `P7B_WU_MILESTONE.md` · `P11_LATENCY_RESEARCH_20261026.md`（延迟研究主线） |
 | 独立验收原件 | `P7B_BOARD_STAGEA_ACCEPT.md` · `P7B_BOARD_STAGEB_ACCEPT.md` · `P7B_WU_ACCEPT.md` · `P7B_GATE4_ACCEPT3.md` · `P7B_LONGSEND_ACCEPT.md` |
 | 资源研究 | `P7B_BRAM_REPORT.md` · `P7B_BRAM_INVENTORY.md` · `P7B_BRAM_URAM_FEASIBILITY.md` · `P7B_BRAM_TIMING_LATENCY.md` |
