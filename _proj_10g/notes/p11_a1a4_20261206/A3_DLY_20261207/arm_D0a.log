@@ -1,0 +1,15 @@
+
+PIN_RULE=avoid-nic PIN_DEGRADED=none PIN_CPU=2 PIN_CORES_ONLINE=0-7 PIN_NIC_IFACE=enp1s0f0np0 PIN_NIC_CPUS=0,1,2,3,4,5 PIN_NIC_EXCLUDED=none PIN_CORE_LOAD=4301 PIN_ALLOWED_MASK=4 PIN_GETCPU_START=2 PIN_FREQ_START_KHZ=3701910 PIN_GOV=schedutil PIN_NIC_IRQLINES=6 PIN_NIC_IFACE_SRC=auto PIN_TUPLE_ORDER=own_sib_t PIN_PAIR_RULE=load-only PIN_PAIR_DEGRADED=nic0-0 PIN_CPU_IO=0 PIN_CPU_WORK=7 PIN_PC_IO=0 PIN_PC_WORK=3 PIN_PAIR_EXCL=2 PIN_PAIR_REQ=want
+SINK_CHECK check=lane8
+SINK_LIMITS maxbytes=5000000 poll_ms=1000 stall_n=3 rcvbuf=2920 conns=6 secs=60
+SINK_RCVBUF_ORDER RCVBUF_ORDER=before_connect rcvbuf=2920
+SINK_OPTS abort_rst=0 local_port=0 reconnect_delay_ms=0 reconnect_delay_us=0
+SINK_CONN 0 FAIL_CONNECT why=110 (Connection timed out) (t=5.005085)
+SINK_CONN 1 FAIL_CONNECT why=110 (Connection timed out) (t=10.009506)
+SINK_CONN 2 FAIL_CONNECT why=110 (Connection timed out) (t=15.014656)
+SINK_CONN 3 FAIL_CONNECT why=110 (Connection timed out) (t=20.017462)
+SINK_CONN 4 FAIL_CONNECT why=110 (Connection timed out) (t=25.022599)
+SINK_CONN 5 FAIL_CONNECT why=110 (Connection timed out) (t=30.027739)
+SINK_SUM conns=0 fail_conns=6 bytes=0 clean_conns=0 bad_conns=0 mismatch_bytes=0 stall_conns=0 err_conns=0 poll_tmo=0 wall_s=30.028 net_s=0.000 agg_Mbps=0.000 THREADED=on full_push=0 full_pop=0 free_push=0 free_pop=0 slot_wait_spins=0 checked_bytes=0 threads=0 check=lane8
+SINK_DONE
+PIN_GETCPU_END=2 PIN_FREQ_END_KHZ=800000

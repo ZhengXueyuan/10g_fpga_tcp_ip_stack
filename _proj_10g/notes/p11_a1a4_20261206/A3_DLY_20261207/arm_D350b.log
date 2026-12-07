@@ -1,0 +1,17 @@
+
+PIN_RULE=avoid-nic PIN_DEGRADED=none PIN_CPU=4 PIN_CORES_ONLINE=0-7 PIN_NIC_IFACE=enp1s0f1np1 PIN_NIC_CPUS=0,1,2,3,4,5 PIN_NIC_EXCLUDED=none PIN_CORE_LOAD=47011 PIN_ALLOWED_MASK=10 PIN_GETCPU_START=4 PIN_FREQ_START_KHZ=3729739 PIN_GOV=schedutil PIN_NIC_IRQLINES=6 PIN_NIC_IFACE_SRC=auto PIN_TUPLE_ORDER=own_sib_t PIN_PAIR_RULE=load-only PIN_PAIR_DEGRADED=nic0-0 PIN_CPU_IO=6 PIN_CPU_WORK=7 PIN_PC_IO=2 PIN_PC_WORK=3 PIN_PAIR_EXCL=0 PIN_PAIR_REQ=want
+SINK_CHECK check=lane8
+SINK_LIMITS maxbytes=5000000 poll_ms=1000 stall_n=3 rcvbuf=2920 conns=6 secs=60
+SINK_RCVBUF_ORDER RCVBUF_ORDER=before_connect rcvbuf=2920
+SINK_OPTS abort_rst=0 local_port=0 reconnect_delay_ms=0 reconnect_delay_us=350
+PIN_THREAD name=work PIN_TID_WORK=28216 PIN_CPU_WORK=7 PIN_ALLOWED_MASK_WORK=80 PIN_GETCPU_WORK=7 CPU_FREQ_WORK_KHZ=3833549
+PIN_THREAD name=io PIN_TID_IO=28215 PIN_CPU_IO=6 PIN_ALLOWED_MASK_IO=40 PIN_GETCPU_IO=6 CPU_FREQ_IO_KHZ=3782804
+SINK_CONN 0 OK bytes=5000500 first_mismatch=-1 mism_bytes=0 conn_ms=0.220 dur_ms=59.709 Mbps=669.984 reads=3424 poll_tmo=0 CPU_FREQ_KHZ=3833549 THREADED=on q_full_push=3424 q_full_pop=3424 q_free_push=3440 q_free_pop=3424 slot_wait_spins=0 checked_bytes=5000500
+SINK_CONN 1 OK bytes=5001076 first_mismatch=0 mism_bytes=4981757 conn_ms=0.113 dur_ms=78.788 Mbps=507.801 reads=3425 poll_tmo=0 CPU_FREQ_KHZ=3891066 THREADED=on q_full_push=3425 q_full_pop=3425 q_free_push=3441 q_free_pop=3425 slot_wait_spins=0 checked_bytes=5001076
+SINK_CONN 2 OK bytes=5000500 first_mismatch=-1 mism_bytes=0 conn_ms=0.097 dur_ms=58.386 Mbps=685.166 reads=3424 poll_tmo=0 CPU_FREQ_KHZ=3797615 THREADED=on q_full_push=3424 q_full_pop=3424 q_free_push=3440 q_free_pop=3424 slot_wait_spins=0 checked_bytes=5000500
+SINK_CONN 3 OK bytes=5000500 first_mismatch=-1 mism_bytes=0 conn_ms=0.118 dur_ms=43.646 Mbps=916.559 reads=3424 poll_tmo=0 CPU_FREQ_KHZ=3897617 THREADED=on q_full_push=3424 q_full_pop=3424 q_free_push=3440 q_free_pop=3424 slot_wait_spins=0 checked_bytes=5000500
+SINK_CONN 4 OK bytes=5000500 first_mismatch=-1 mism_bytes=0 conn_ms=0.084 dur_ms=63.340 Mbps=631.574 reads=3424 poll_tmo=0 CPU_FREQ_KHZ=3800149 THREADED=on q_full_push=3424 q_full_pop=3424 q_free_push=3440 q_free_pop=3424 slot_wait_spins=0 checked_bytes=5000500
+SINK_CONN 5 OK bytes=5000500 first_mismatch=-1 mism_bytes=0 conn_ms=0.118 dur_ms=57.180 Mbps=699.618 reads=3424 poll_tmo=0 CPU_FREQ_KHZ=3797323 THREADED=on q_full_push=3424 q_full_pop=3424 q_free_push=3440 q_free_pop=3424 slot_wait_spins=0 checked_bytes=5000500
+SINK_SUM conns=6 fail_conns=0 bytes=30003576 clean_conns=5 bad_conns=1 mismatch_bytes=4981757 stall_conns=0 err_conns=0 poll_tmo=0 wall_s=0.364 net_s=0.364 agg_Mbps=659.863 THREADED=on full_push=20545 full_pop=20545 free_push=20641 free_pop=20545 slot_wait_spins=0 checked_bytes=30003576 threads=12 check=lane8
+SINK_DONE
+PIN_GETCPU_END=4 PIN_FREQ_END_KHZ=3700940
