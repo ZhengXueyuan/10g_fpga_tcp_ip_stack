@@ -441,3 +441,75 @@
 - 证据 = `A3_DLY_20261207/`（README + arms.tsv + 18×(arm/burn/id) + 收尾重烧日志 +
   SHA256SUMS 57 件，`sha256sum -c` 全过）。板留 **0x5C**（重烧 BURN_OK + 独立 ID_OK，
   `0x08=0`，双 carrier=1）。
+
+## 9.10 kimi 审查（`3d28f4d5`，基线 `af7b8cc8`）逐条处置（2026-12-08 00:35–01:0x）
+
+> 基线 `af7b8cc8` **早于** F7 v2 实施（`04015279`）⇒ 审查对 F7 的判读针对 **v1
+> 的 drain+arm**；v2 的替代机制与新增定向门见高-1。
+
+### 高-1（F7 多帧积压残余）—— v2 结构性覆盖 + 定向门实证；v1 判读成立
+
+- **同意 v1 判读**：CDC FIFO 2048 B > 一帧 1460 B、drain ≥183 拍 vs 臂在 cfg_up ~24 拍
+  解除 ⇒ v1 必残留 ≤584 B 型。这不是理论风险（2044 B 坏前缀 = 1460+584 是实证）。
+- **v2 的替代机制**：每字会话 epoch（`app_multi8.v:181` 打包 `{ep_gi,...}`）+ 帧器逐字门
+  （`tcp_tx_frame.v` `ep_ok`，不匹配即收下丢掉）+ cfg_up 冲洗。多帧积压**不依赖 drain
+  长度**：旧字无论几帧、tlast 间距如何，均带旧 epoch ⇒ 无条件丢。
+- **v2 自身的新缝隙（审查未及）**：epoch 在**事件到达拍**翻转，而重播种在 `sw_apply`
+  （可能更晚，经 `sw_pend`/closing）；源码链 = `app_pattern.v:888-915`（E6/E7 同拍
+  sw_pend+closing）· `:516-520`（E9 `drop_pw` 丢呈交口残字）· `:833-874`（重播种清
+  `stg/wc_buf/carry`）。
+- **新定向门（本轮新增）**：`tb/tb_a3_epoch_app.v` + `sim/a3epoch/run_tb_a3_epoch_app.bat`。
+  最坏场景（m_tready=0 时同槽 ev_down→ev_up，呈交口有旧字挂起）：
+  **`A3_EPOCH_APP PASS n1=150 n2=40 old_after=0`** —— 事件后 40 个 epoch-0 载荷字逐字 ==
+  会话 1 前缀（W0..W39，重播种从 SEED 起），零泄漏、零旧 epoch 交付。既有帧器门 pos 臂
+  复跑 `A3-EPOCH POS PASS`。证据 = `A3_EPOCH_APP_GATE_20261208/`。
+- **结论**：v2 下 kimi 的残余路径不成立（结构 + 定向门 + 板级 3/3 + 600R 0 事件 + 8 连
+  soak）。kimi 推荐的 occupancy-drain 在 v2 下**非必需**（保留为防御性选项）。
+  边界：新门只覆盖 slot 0（实例同构）；未建模帧器 cfg_up 时序（既有门覆盖）；
+  "两次 ev_up 无 ev_down"未测。
+- **Q1（FIN→新 SYN 间隔）**：已在 0x4C 上直接测量（`A3_DLY_*`）：触发边界
+  **(350, 419] µs**、419 µs = 首个 3/3 全净档 = 65,536 拍 @156.25 MHz（DRAIN_EN 阈值）
+  ⇒ H2 支持。比 pcap 估计更直接。
+
+### 高-2（0x57 板级未提）—— 补段
+
+- **R6（v1）** = retx 环 64→128 KiB（`retx_ram.RING_X2=1`，BRAM）；补丁
+  `RTL_R6_20261206.patch`（sha `35dcf2ec…`）；位流 **0x57 = validation-only**（TCB 族
+  MIN 0.017 ⇒ 不作产品候选）。**板级实测（12-06 04:04–04:14）**：BD128K rcvbuf=131072
+  **hits=0/12**、UP300 **bad_rounds=0**、soak 通过、身份 BID 0x57/NW 98/NFF=0/双 carrier
+  （`A1_0x57_BOARD/meas_console.log`、`soak.log`、`up300.log`）。
+- **v1 未发现缺陷**；v1→R6′ 的动机 = **BRAM 容量优化**（BRAM 报告：`retx_ram` 256 tile =
+  总量 348 的 73%、唯一可迁 URAM 块 ⇒ 348→92 tile），不是功能修复。
+- **R6′（4-bank 迁 URAM）= 0x58**：构建门 **FAIL 9 ps**（全局 WNS +0.040，但 TCB 族
+  MIN 0.040 < 预注册 0.049；位流隔离 `*.STA_FAMILY_FAIL`，sha `e733c4f7…`）⇒ 未烧板、
+  未采纳；补丁 `RTL_R6PRIME_20261206.patch`（sha `916b9173…`）在盘，树回产品 0x4C。
+- **证据效力声明**：0x57 板测 = R6 功能（环别名修复）的板级背书；**不**为 R6′ 的 URAM
+  存储结构/时序背书（R6′ 未上板，且构建门已拦）。
+
+### 中-1（build_0x5B_stdout.log 名实不符）—— 已解 + 说明
+
+- 现文件内容 = **0x5B 真构建（12-06 20:05）的 stdout**（WNS −0.236，与 0x59 逐项相同
+  = 约束惰性的结论）。审查看到的 3 行回执是 18:35 的早期 "只归档未构建" 状态，已被
+  覆盖。说明件 = `build_0x5B_NOTE.md`（含历史两状态）。
+
+### 中-2 / 中-3 —— 已补进 `A3_FINDINGS_20261206.md` 末尾追加段
+
+- 中-2：密集三跑（4/6、3/6、5/6）出处 = 0x4C（烧录锚 12-06 00:51）+ 板史链补全；
+  pcap 本体因对端重启丢 /tmp（登记）。
+- 中-3：机理链补环 = 同 cid 复用 ⇒ ISS 相同 ⇒ 旧 seq 天然合法 ⇒ 内容错而非断连。
+
+### Q3（族门裁定）/ Q4（MAX_FANOUT）/ Q5（证据入库）
+
+- **Q3**：本轮维持 `P11_STA_TCB_GATE = FAIL`（0x5C 的族 C 0.032 < 0.049 是真实回退：
+  0x4C 基线 MIN=0.049 在 D2 族，0x5C 的 D2=0.164、族 C=0.032 ⇒ worst 换位但族 C 确有
+  ≥17 ps 回退）。下一构建若再碰该族，预注册可采用**分布门**（基线多 seed 均值 −
+  max(3σ, 30 ps) + 结构判据并列）。
+- **Q4**：同意"网名依赖不可常驻"；`set_property MAX_FANOUT` 在 impl 惰性（0x5B 实证）；
+  合法路线 = RTL `(* max_fanout *)` 具名网（综合期生效）或 flow 侧
+  `phys_opt_design -force_replication_on_nets`。族 C 16 级含 CARRY8×2 ⇒ 扇出是止血，
+  写者分区才是治病（与 Q4 审查意见一致）。
+- **Q5**：本轮起所有板级原件（sink 日志 + pcap 切片 + 快照原始段）**拉回仓库**；
+  `A3_EVID_20261206` 的 pcap 本体已因对端重启丢失（只剩 sha），登记为不可恢复。
+  新增证据目录（`A3_DLY_20261207/`、`A4_XSTACK_20261208/`、`A4_LADDER_20261207/`）均含
+  全量原件 + SHA256SUMS。
+- **Q6**：DLY 细扫已执行（17 臂、含 0×2 正对照；结果见 `A3_DLY_*`）。
