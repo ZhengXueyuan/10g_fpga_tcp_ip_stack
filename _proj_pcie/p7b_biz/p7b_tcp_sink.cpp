@@ -37,7 +37,13 @@
 //                            与全族惯例一致 (fail_conns>5 即停)。
 //   * `--reconnect-delay-ms N`: 每条连接 close 后、下一条 connect 前 `usleep(N*1000)`。
 //                            默认 0 (现行为)。
-//   ⭐ 三开关的**生效值**由见证行 `SINK_OPTS` 打出 (无开关时也打默认行) —— 缺见证按"未测"读。
+//   ⭐ 2026-12-07 (A3 DLY 细扫): `--reconnect-delay-us N` —— **微秒级**重连延迟,
+//                            与 ms 项**相加** (总睡眠 = ms*1000+us)。起因: A3 的触发窗口
+//                            实测 <1 ms (0 ms = 5/6 坏, 1 ms = 0/6), 细扫需要子毫秒档;
+//                            而 ms 参数是 atoi ⇒ 传 "0.419" 会被**静默截成 0** (全变正对照)。
+//                            本批同时把 ms/us 两项改成**严格整数解析** (非整数/负数 ⇒ exit 2,
+//                            不再静默回落), 与文件内"参数越界必须响亮失败"纪律一致。
+//   ⭐ 四开关的**生效值**由见证行 `SINK_OPTS` 打出 (无开关时也打默认行) —— 缺见证按"未测"读。
 //   ⚠️ 输出纪律: 新字段一律**新增行/追加行尾**, 既有 `SINK_CONN`/`SINK_SUM` 字段名与顺序一字未动。
 //
 // ⭐⭐ 2026-10-09 (本轮 · 双线程样板, 用户逐字要求): "将发送/接收放在一个单独的线程中,
@@ -252,6 +258,22 @@ static void *sink_ck_main(void *arg) {
 //   ⛔ **未改 p7b_io.h** (共享头, 7 个工具在用; 本刀边界只许改本 .cpp) --
 //   是否把它收编成 `p7b_io_connect_to(..., rcvbuf, ...)` 留给 TL 裁定。
 // ===========================================================================
+// 2026-12-07 (A3 DLY 细扫): 严格整数解析 —— 禁止 atoi 的静默部分解析 (如 "0.419" -> 0)。
+static int parse_int_strict(const char *s, const char *opt) {
+    char *end = NULL;
+    errno = 0;
+    long v = strtol(s, &end, 10);
+    if (errno != 0 || end == s || *end != '\0') {
+        fprintf(stderr, "%s 需要整数值, 收到 '%s' (子毫秒请用 --reconnect-delay-us)\n", opt, s);
+        exit(2);
+    }
+    if (v < 0 || v > 2147483647L) {
+        fprintf(stderr, "%s 越界: %s (合法 0..2147483647)\n", opt, s);
+        exit(2);
+    }
+    return (int)v;
+}
+
 static int sink_connect_rcvbuf(const char *host, int port, int secs, int rcvbuf,
                                bool rcvbuf_after_connect, int local_port, int *why) {
     int fd = socket(AF_INET, SOCK_STREAM, 0);
@@ -303,6 +325,7 @@ int main(int argc, char **argv) {
     bool abort_rst = false;          // --abort-rst: close 阶段发 RST (默认 FIN)
     int local_port = 0;              // --local-port N: connect 前 bind 本地端口 (0 = 不 bind)
     int reconnect_delay_ms = 0;      // --reconnect-delay-ms N: close 后 sleep N ms 再连下一条
+    int reconnect_delay_us = 0;      // --reconnect-delay-us N: 微秒级 (与 ms 相加) — A3 DLY 细扫
     long maxbytes = 4L << 20;        // 每连接读上限 (1MB 图案 + 余量)
     int poll_ms = 5000;              // R1: 每次 poll 的等待上限 (ms)
     int poke_ms = 0;                 // P11 DIAG: 0 = 关; >0 = 连接后 N ms 零数据则发 1 字节
@@ -321,7 +344,8 @@ int main(int argc, char **argv) {
         else if (k == "--rcvbuf-after-connect") rcvbuf_after_connect = true;  // sinkfix: 旧行为臂
         else if (k == "--abort-rst") abort_rst = true;                        // sink delta: RST 关闭
         else if (k == "--local-port") local_port = atoi(nx());                // sink delta: 绑本地端口
-        else if (k == "--reconnect-delay-ms") reconnect_delay_ms = atoi(nx()); // sink delta: 重连延迟
+        else if (k == "--reconnect-delay-ms") reconnect_delay_ms = parse_int_strict(nx(), k.c_str()); // sink delta: 重连延迟 (严格整数)
+        else if (k == "--reconnect-delay-us") reconnect_delay_us = parse_int_strict(nx(), k.c_str()); // A3 DLY 细扫: 微秒级
         else if (k == "--maxbytes") maxbytes = atol(nx());
         else if (k == "--poll-ms") poll_ms = atoi(nx());
         else if (k == "--poke-ms") poke_ms = atoi(nx());
@@ -342,7 +366,7 @@ int main(int argc, char **argv) {
             printf("p7b_tcp_sink --host H --port P [--conns N] [--seconds S] [--rcvbuf B] [--maxbytes B]\n"
                    "             [--poll-ms 5000] [--stall-n 3] [--no-thread] [--slots 16] [--slot-bytes 65536]\n"
                    "             [--rcvbuf-after-connect] [--check seq|lane8]\n"
-                   "             [--abort-rst] [--local-port N] [--reconnect-delay-ms N]\n"
+                   "             [--abort-rst] [--local-port N] [--reconnect-delay-ms N] [--reconnect-delay-us N]\n"
                    "  逐连接: connect(非阻塞+poll) -> 收流(poll LT) -> 逐字节复算图案(偏移0起) -> 报告\n"
                    "  ⛔ 不写盘 (载荷只在内存); 校验 = 按 p7b_pattern.h 规则增量复算\n"
                    "  --poll-ms/--stall-n: 连续 stall-n 次 poll 超时 => 该连接 STALL 并中止 (计入 bad_conns)\n"
@@ -359,7 +383,8 @@ int main(int argc, char **argv) {
                    "  --abort-rst: close 阶段发 **RST** (SO_LINGER{1,0}) 而非 FIN\n"
                    "  --local-port N: connect **之前** bind 本地端口 N (SO_REUSEADDR/+REUSEPORT)\n"
                    "     ⇒ 同 4-tuple 重连臂; ⚠️ 与 --abort-rst 配套 (RST 关闭无 TIME_WAIT)\n"
-                   "  --reconnect-delay-ms N: 每条连接 close 后、下一条 connect 前 sleep N ms\n"
+                   "  --reconnect-delay-ms N: 每条连接 close 后、下一条 connect 前 sleep N ms (严格整数; 非整数 exit 2)\n"
+                   "  --reconnect-delay-us N: 同上, 微秒级 (与 ms 相加; A3 DLY 细扫用; 严格整数)\n"
                    "  三开关生效值 = 见证行 SINK_OPTS (无开关时打默认行)\n"
                    "  输出行以 SINK_ 前缀, 便于机器解析; 汇总行 SINK_SUM_*; 新字段一律**追加行尾**\n"
                    "  --selftest: 只跑图案自检向量; --selftest-equiv: 跑 seq/lane8 逐位等价自检\n");
@@ -375,8 +400,9 @@ int main(int argc, char **argv) {
         fprintf(stderr, "--local-port 越界: %d (合法 0..65535; 0 = 不 bind)\n", local_port);
         return 2;
     }
-    if (reconnect_delay_ms < 0) {
-        fprintf(stderr, "--reconnect-delay-ms 不能为负: %d\n", reconnect_delay_ms);
+    if (reconnect_delay_ms < 0 || reconnect_delay_us < 0) {   // 严格解析后此门不可达; 保留为防御
+        fprintf(stderr, "--reconnect-delay-ms/us 不能为负: %d/%d\n",
+                reconnect_delay_ms, reconnect_delay_us);
         return 2;
     }
     if (nslots < 2) nslots = 2;
@@ -404,8 +430,8 @@ int main(int argc, char **argv) {
     // ⭐ 2026-10-17 (sink delta) 见证行: 三个新开关的**生效值** —— 缺见证按"未测"读是本工程惯例
     //   (阳性证据: "我传了参数" != "参数生效了")。无开关时**也打默认行** ⇒ 每一跑的臂身份可判。
     //   新前缀 `SINK_OPTS` ⇒ 既有 `SINK_CONN`/`SINK_SUM` 解析器零影响 (字段名/顺序一字未动)。
-    printf("SINK_OPTS abort_rst=%d local_port=%d reconnect_delay_ms=%d\n",
-           abort_rst ? 1 : 0, local_port, reconnect_delay_ms);
+    printf("SINK_OPTS abort_rst=%d local_port=%d reconnect_delay_ms=%d reconnect_delay_us=%d\n",
+           abort_rst ? 1 : 0, local_port, reconnect_delay_ms, reconnect_delay_us);
     fflush(stdout);
 
     // 槽池: **跨连接复用** (只分配一次); 队列每连接新建 ⇒ 队列统计天然按连接 (无清零动作)
@@ -541,7 +567,10 @@ int main(int argc, char **argv) {
         fflush(stdout);
         // ⭐ 2026-10-17 (sink delta): --reconnect-delay-ms = close 后、下一条 connect 前 sleep
         //   (逐连接生效; 建连失败路径无 close ⇒ 不在这里, 由 fail_conns>5 熔断兜底)。
-        if (reconnect_delay_ms > 0) usleep((useconds_t)reconnect_delay_ms * 1000);
+        {
+            long dly_us = (long)reconnect_delay_ms * 1000 + (long)reconnect_delay_us;
+            if (dly_us > 0) usleep((useconds_t)dly_us);
+        }
     }
     double t_end = p7b_io_now_s();
     printf("SINK_SUM conns=%lld fail_conns=%lld bytes=%lld clean_conns=%lld bad_conns=%lld "
