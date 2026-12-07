@@ -1,0 +1,48 @@
+# A13 读数原件（2026-12-08 01:5x–02:2x；板 = 0x5C 新鲜烧录；对端 = 192.168.0.38）
+# 本文件 = 会话内逐字输出（命令 → 输出）；pcap 本体在对端
+#   /home/a/p11_bench/a13py_005742/py.pcap （613 MB；tcpdump "0 packets dropped by kernel"）
+# =============================================================================
+
+## 1) 独立 Python 接收器（8 线程，rcvbuf 2920；失配现场全局搜索）
+# cmd: ip netns exec nsa python3 /tmp/p7b_biz/a13_pyrecv.py
+PYRECV (0, 5000000, 0, -1, 0.54, '')
+PYRECV (1, 5000000, 4658094, 313900, 52.963, 'class=other+0 got=313900 first=313900 chunk=1460 recv=7061b4ff699d6c1f051c7773b8566cec exp=3067f56d6fe8789b5e09a4031237557b global_pos=379436')
+PYRECV (2, 5000000, 1075879, 3918640, 16.411, 'class=other+0 got=3918640 first=3918640 chunk=1460 recv=733f180575b89c5b3871cfd1eb7a4cdc exp=a5a62ca5d9a97bd31ac9c1a4ddc02fc2 global_pos=3984176')
+PYRECV (3, 5000000, 1350909, 3641240, 18.144, 'class=other+0 got=3641240 first=3641240 chunk=1460 recv=f09edf90043f212f52ebd9d2c751a597 exp=4f65d4f4cf1e4bfe3ca27abe3ae2431d global_pos=3706776')
+PYRECV (4, 5000000, 2642556, 2341840, 33.143, 'class=other+0 got=2341840 first=2341840 chunk=1460 recv=2f03816d93ecbc4b5fcb3ccf80524c31 exp=a9ae7dba4754e00c1418263ecfcc3655 global_pos=2407376')
+PYRECV (5, 5000000, 0, -1, 0.381, '')
+PYRECV (6, 5000000, 599090, 4393140, 9.285, 'class=other+0 got=4393140 first=4393140 chunk=1460 recv=87f384363f44bb8b2651ef968f748c81 exp=8a2e5c30fda2fb30afc9575944ac4d4a global_pos=4458676')
+PYRECV (7, 5000000, 0, -1, 0.112, '')
+PYRECV_DONE n=8
+# 判读：global_pos − first = 65,536（全部 5 例）。
+
+## 2) 同轮 pcap 逐包核对（a13_pktcheck.py，含 IP 总长截断）
+# cmd: python3 /tmp/p7b_biz/a13_pktcheck.py /home/a/p11_bench/a13py_005742/py.pcap
+PCAP packets=741049 data_segs=384379 conns=8 exp=5172780
+conn 8080->34142 isn=12345679 BADPKTS=0
+conn 8080->34148 isn=12345679 BADPKTS=0
+conn 8080->34152 isn=12345679 BADPKTS=0
+conn 8080->34162 isn=12345679 BADPKTS=41977 first_off=3466040 len=1460 got=3f6777d38d48e8a6cfdc23d7e9b28a2f want=529f610cd2e33f1d263c0074977f4b6b global_pos=3531576 delta=65536 hist=[(65536, 29181), (131072, 12783), (-1, 13)]
+conn 8080->34168 isn=12745679 BADPKTS=0
+conn 8080->34172 isn=12745679 BADPKTS=23065 first_off=4031060 len=1460 got=bace61f11602945948f153f30a33b3f9 want=d1dcb3058d5ebfbf1a686afc24e288cc global_pos=4096596 delta=65536 hist=[(65536, 17472), (131072, 5559), (-1, 34)]
+conn 8080->34180 isn=12745679 BADPKTS=124873 first_off=840960 len=1460 got=e5bddaf679de3f57729f681c696d51cb want=b1fa7bc8a9ec92dc3155bc26040ea3b4 global_pos=906496 delta=65536 hist=[(65536, 87402), (131072, 37416), (-1, 55)]
+conn 8080->34182 isn=12745679 BADPKTS=1806 first_off=4861800 len=1460 got=9c8ea3269879b91d1ceab1be55f591c9 want=f34f4616fab1506b0c859f64edb886c2 global_pos=4927336 delta=65536 hist=[(65536, 1806)]
+
+## 3) 副本一致性（a13_pcap_classify.py first 模式，修正 fast-path 后）
+conn 8080->34142 ... copy_diff=0
+conn 8080->34148 ... copy_diff=0
+conn 8080->34152 ... copy_diff=0
+conn 8080->34162 contig=5172780 pkt=84729 dupbytes=118473200 copy_diff=59959593 first_copy_diff=3466040
+conn 8080->34168 ... copy_diff=0
+conn 8080->34172 contig=5153800 pkt=53069 dupbytes=72249613 copy_diff=32821104 first_copy_diff=4031060
+conn 8080->34180 contig=5168400 pkt=221359 dupbytes=317913610 copy_diff=178886637 first_copy_diff=840960
+conn 8080->34182 contig=5114380 pkt=11258 dupbytes=11319382 copy_diff=2517985 first_copy_diff=4861800
+
+## 4) 对照（单连 2920；两工具）
+MULTI_SUM conns=1 ... bytes=5000500 mism=0 ... agg_Mbps=637.7/732.2/715.5 （M1..M3）
+SINK_SUM  conns=1 ... mismatch_bytes=0 agg_Mbps=660.1/623.8 （S1/S2）
+# 8×1 MB 窗（600R 构型）= 0 事件（历史）；8×2920 = 本条。
+
+## 5) 订正（方法学）
+# 初版"假阳性"判断 = 我方两个解析器 bug（IP 总长截断缺失 / copy_diff fast-path 补丁未生效）；
+# 修正后逐包证据 + 独立接收器互证 → 板上环别名复发成立。
