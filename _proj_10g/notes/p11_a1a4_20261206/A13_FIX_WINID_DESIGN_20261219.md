@@ -179,3 +179,28 @@
 - 预注册判据同前：全局 `WNS>0 ∧ setup/hold/PW 0/0/0`；族门 0.049 照打、FAIL 则报读数待裁定。
 - 若 0x63 仍不过：候选 = `Congestion_SpreadLogic_high`（0x34 先例改善臂）或 RTL 减负/回落，
   再不行则提请用户裁定"0x61 边界（WNS 0.000/0 端点/约束 MET）能否按门界放行"。
+
+### 0x63 结果（20:44 完成）→ **全局时序门 PASS（WNS +0.046 / 0 失败端点）；TCB 族门 FAIL（MIN 0.048 < 0.049，差 1 ps）→ STA_FAMILY_FAIL（位流隔离，待裁定）**
+
+- Design Timing Summary：`WNS +0.046 / TNS 0.000 / setup 失败端点 0 / hold 0 / PW 0`（409,431 端点）；
+  `WHS +0.010`；`All user specified timing constraints are met`；`P7B_TIMING_GATE = PASS`
+  （`P7B_TIMING_WNS_DB = 0.046` 与表值一致，无 MISMATCH）。
+- 最差 DP 路径：`u_tcp_tx/u_fifo_b/rptr_reg[4]/C → u_tcb/rcv_wnd_r_reg[14][15]/CE`，16 级
+  （`CARRY8=2 LUT3=2 LUT4=2 LUT5=1 LUT6=7 MUXF7=1 MUXF8=1`），logic 1.797 / route 4.325 ns（数据 6.122 ns）。
+- 指令序列（`runme_impl_1.log`）：`opt_design -directive Explore` → `place_design -directive Explore` →
+  `phys_opt_design -directive Explore` → `route_design -directive Explore -tns_cleanup` →
+  **布线后 `phys_opt_design -directive Explore`**；布线后 Intermediate `WNS −0.300 / TNS −133.356`
+  → 布后 phys_opt 后 Estimated `WNS +0.046 / TNS 0.000`（这一步是本臂相对 0x61 多出的）。
+- 族门（`P11_STA_MIN_NS=0.049`）：`P11_STA_TCB_MIN = 0.048`（`C = 0.048`；B 0.060 / F 0.058 /
+  E 0.063 / D 0.172 / A 0.235；A2 0.125 / B2 0.165 / C2 0.113 / D2 0.056 / E2 0.170 / F2 0.120 / G2 0.121）
+  ⇒ `P11_STA_TCB_GATE = FAIL (min=0.048 < 0.049)` ⇒ 位流改名隔离
+  `wrapper_p4.bit.STA_FAMILY_FAIL`（15,431,261 B，sha256 `6f17a7d8c0121636d701ff2def81d5140f10e00bd83b68f366b92e0659de4495`）。
+- 已保全：位流 ± sha 锚 → `bits/wrapper_p4_0x63.bit` / `bits/SHA256_0x63.txt`；
+  报告（含 routed dcp）→ `p7b_build_archive/20261219_205000_0x63/`（SHA256SUMS.txt）；
+  板测脚本已备：`burn_0x63_board.sh`（JTAG 1 MHz，绝不写 QSPI）、`a13_climb_8_0x63.sh`、`a13_climb_2_0x63.sh`、
+  `a3_test_0x63.sh`（已推对端 /tmp；`p7b_tcp_sink` 已在 peer 重编，md5 `48f32b48…`）。
+- 口径：全局硬门已过（WNS +0.046 = 0.72% 周期，0/0/0）；**族门差 1 ps**，与 0x5C 的 0.032（−17 ps）、
+  0x58 的 0.040（−9 ps）同属预注册偏差带（0x4C 基线 0.049）。
+- **待用户裁定**（同 0x5C 先例"裁定放宽，烧 0x5C 做 A3 板测"）：是否按注册偏差烧 0x63 做 A13 板测。
+  **未裁定前不烧板**（板现态仍为 0x5C，今日 12:22 新鲜烧录）。若不放宽：备选 = 换策略臂
+  `Congestion_SpreadLogic_high` 再试，或 RTL 减负。

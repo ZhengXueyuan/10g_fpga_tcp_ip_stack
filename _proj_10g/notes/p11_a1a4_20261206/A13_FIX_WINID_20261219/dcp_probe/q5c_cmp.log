@@ -1,0 +1,81 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 19 19:09:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source _proj_10g/notes/p11_a1a4_20261206/q5c_cmp.tcl
+# set dcp "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p7b_build_archive/20261207_033029/wrapper_p4_routed.dcp"
+# open_checkpoint $dcp
+Command: open_checkpoint D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p7b_build_archive/20261207_033029/wrapper_p4_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 328.125 ; gain = 4.258
+INFO: [Device 21-403] Loading part xcku5p-ffvb676-1-e
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1817.602 ; gain = 3.020
+INFO: [Netlist 29-17] Analyzing 14668 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 3 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.273 . Memory (MB): peak = 2095.898 ; gain = 46.254
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.162 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Restored from archive | CPU: 9.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4523.023 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 4523.023 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3630 instances were transformed.
+  BUFG => BUFGCE: 1 instance 
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 3 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 35 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1232 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 8 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 49 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 185 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 13 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 649 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 1314 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 136 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+WARNING: [Vivado 12-23575] Critical violations of the methodology design rules detected. Critical violations may contribute to timing failures or cause functional issues in hardware. Run report_methodology for more information.
+open_checkpoint: Time (s): cpu = 00:01:24 ; elapsed = 00:01:10 . Memory (MB): peak = 4523.023 ; gain = 4209.031
+get_timing_paths: Time (s): cpu = 00:01:20 ; elapsed = 00:00:43 . Memory (MB): peak = 4965.430 ; gain = 442.406
+# puts "GLOBAL_WNS=[get_property SLACK [get_timing_paths -delay_type max]]"
+GLOBAL_WNS=0.022
+# set ps [get_timing_paths -group g_hw.clk_out0 -delay_type max -max_paths 10 -sort_by slack]
+# puts "SLACKS=[get_property SLACK $ps]"
+SLACKS=0.022 0.023 0.024 0.024 0.024 0.024 0.025 0.026 0.027 0.027
+# puts "SRCS=[get_property STARTPOINT_PIN $ps]"
+SRCS={u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_tcp_tx2/u_fifo_a/rptr_reg[1]/C} {u_app_ctrl2/init_rd_reg[1]/C} {u_app_ctrl2/init_rd_reg[1]/C} {u_tcp_tx/u_ackq/wptr_reg[2]/C} {u_tcp_tx/u_ackq/wptr_reg[2]/C}
+# puts "DSTS=[get_property ENDPOINT_PIN $ps]"
+DSTS={u_tcb2/snd_nxt_r_reg[2][24]/D} {u_tcb2/rcv_wnd_r_reg[14][14]/D} {u_tcb2/rcv_nxt_r_reg[15][18]/CE} {u_tcb2/rcv_nxt_r_reg[15][1]/CE} {u_tcb2/rcv_nxt_r_reg[15][26]/CE} {u_tcb2/rcv_nxt_r_reg[15][3]/CE} {u_win_pool/evq_reg[9][5]/CE} {u_win_pool/evq_reg[29][5]/CE} {u_tcb/snd_nxt_r_reg[3][10]/CE} {u_tcb/snd_nxt_r_reg[3][12]/CE}
+# set p1 [get_timing_paths -from [get_pins u_tcp_tx2/FSM_onehot_rx_state_reg[3]/C] -to [get_pins u_app_ctrl2/orph_cnt_reg[2][1]/CE] -delay_type max -max_paths 1]
+# puts "PATH_ORPH=[get_property SLACK $p1]"
+PATH_ORPH=0.328
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -from [get_pins {u_tcp_tx/FSM_onehot_rx_state_reg[0]/C}] -to [get_pins {u_tcb/rcv_nxt_r_reg[6][26]/CE}] -delay_type max -max_paths 1'.
+# set p2 [get_timing_paths -from [get_pins u_tcp_tx/FSM_onehot_rx_state_reg[0]/C] -to [get_pins u_tcb/rcv_nxt_r_reg[6][26]/CE] -delay_type max -max_paths 1]
+ERROR: [Common 17-55] 'get_property' expects at least one object.
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 19:11:33 2026...
