@@ -116,3 +116,24 @@
   成功（2 BARs，`/dev/xdma0_user`）；身份门 ID_OK（`0x00=0x50360001 / 0x04=0x5C /
   UNIMPL 0x1B8=0xffffffff`，NFF=0，两 carrier=1，`0x08=0`）。
 - 预热：`ip netns exec nsa ping 192.168.100.2` 2/2（rtt 0.13 ms），ARP REACHABLE。
+
+### 5) 本地 xsim 监控确认（零板，monitor-only）：机制 B 的"关窗仍 start_data + 上一拍 rb_id 属别 conn"
+
+- 做法：`tb/tb_tcp_tx_ovl.v` 的**监控副本**（`sim/a13_xconn_mon/tb_tcp_tx_ovl_mon.v`
+  由 `mk_mon.py` 生成，**只加 always 监控块、零行为改动**；`-d TCP_TX_OVL`，
+  `tb_tcp_tx_ovl: OK` 照常）。监控：每次 `u_dut.start_data` 时，用 TB 的
+  `u_tcb.snd_*_r[start_id]` 复算**该 conn 自己的**在飞差与帽（`min(snd_wnd, TB_WIN_CAP)`），
+  若差 ≥ 帽 ⇒ 记 `CLOSED-START`；同时记**上一拍 `rb_id`**（`win_open` 的采样源 =
+  上一拍 `win_id = rb_id`）是否 == `start_id`。
+- 结果（`A13_CLIMB_20261219/mon_xsim_tb_tcp_tx_ovl.txt`）：
+  - 整跑 `stale`（start_data 时上一拍 rb_id ≠ start_id）很多（正常工况下无后果）；
+  - TB 的关窗插曲（`wc_st==2`，conn1 `snd_wnd=1460`，12000 拍）里：
+    **conn1 `closed=24`（窗关着仍 start_data），且 24 个全部 `clsstale=24`（上一拍 rb_id =
+    0/2/3 = 别的 conn，非 1）**；期间 conn1 在飞差 1460→1524→2920→2991→4451→…→8839（+1460 阶梯）。
+  - 对照：插曲前 `closed=[0,0,0,0]`（窗开着时无从观察）。
+- 判读：`tcb.win_open` 经共享 `rb_id` 的 1 拍采样偏斜 + `start_data` 不校验窗口样本归属
+  ⇒ **确证"别的 conn 窗开 → 本 conn 关窗也放帧"**（机制 B 的存在性，RTL 级）；
+  与板级 8×2920 的 `+1460` 阶梯（§2）同形。
+- 边界：TB 的关窗插曲只把 conn1 压到 1460 且 TB 的 acks/ack_lag 构型与板不同
+  （in-flight 基线已 ~8.8 KB）；本监控**不**证明"板上每轮恰漏 1 帧"的量化，也不排除
+  其它路径也有贡献。
