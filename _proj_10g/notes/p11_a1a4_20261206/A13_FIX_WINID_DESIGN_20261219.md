@@ -275,8 +275,19 @@
   （sha256 `ef9dc178ee033a38dc1e061bd7acf916fb38826ae2f53c6d685eae74adde3a90`），已保全
   `bits/wrapper_p4_0x66.bit` + `bits/SHA256_0x66.txt`；报告在 impl_1，下轮开工前归档。
 
-### 0x67 = 同 RTL + ExplorePostRoutePhysOpt impl + `P11_SYNTH_STRATEGY=Flow_AlternateRoutability`（BID 0x67）
+### 0x67 结果（04:45 完成）→ **TIMING_FAIL：WNS −0.097 / setup 失败 1525**
 
-- 沿 synth 策略线程继续（0x66 证明 synth 策略换网表能整体抬族表：除 D 外全 ≥0.10）。
-  `Flow_AlternateRoutability` = 另一种技术映射（NoCombineLuts/ShregMinSize=10/Directive 3）。
-- 入口 `run_build_0x67_winid_exploreprpo_altroute.bat`；env 其余同 0x66；判据同前。
+- synth 策略 `Flow_AlternateRoutability`（NoCombineLuts/ShregMinSize=10/Directive 3）。
+- Design Timing Summary：`WNS −0.097 / TNS −64.835 / setup 失败端点 1525 / 409,893 端点`；
+  `WHS +0.004 / hold 0 / PW 0`。最差路径：`u_tcp_tx/u_fifo_b/rptr_reg[5]/C →
+  u_tcb/snd_wnd_r_reg[10][3]/CE`，20 级，logic 1.595 / route 4.710 ns（数据 6.305 ns）。
+- 指令序列：opt Explore → place Explore → phys_opt Explore → route Explore -tns_cleanup →
+  布后 phys_opt Explore（多次 "WNS did not improve"）。位流改名隔离 `.TIMING_FAIL`（未烧）；
+  报告在 impl_1，下轮开工前归档。
+
+### 0x68 = 同 RTL + ExplorePostRoutePhysOpt impl + `P11_SYNTH_STRATEGY=Flow_AreaOptimized_high`（BID 0x68）
+
+- synth 策略线程再下一档（AreaOptimized_high：control-set 阈值/ternary adder/比较器 carry 阈值/area mux）。
+  0x66（PerfThresholdCarry synth）离族门最近（global PASS +0.025，仅 family D 0.044 差 5 ps），
+  0x67（AlternateRoutability synth）回退 ⇒ 继续在 synth 映射维度做单变量抽样。
+- 入口 `run_build_0x68_winid_exploreprpo_areahigh.bat`；env 其余同 0x66；判据同前。
