@@ -1852,10 +1852,13 @@ module tb_tcp_tx_ovl;
 `ifdef TCP_TX_OVL
     // ⭐ 构建 F: 谓词线提出成 `wire` —— W66/W67/W69 三个判据共用同一份**TB 自写**表达式
     //   (与改动前的内联写法**逐字同款**; 提出只是去重, 值不变)。
+    // ⭐ A13-FIX-WINID (2026-12-19): RTL 的 stat_winstall_ev 追加了 wnd_own_ok
+    //   (= 上一拍 rb_id == s_axis_tid; win_open 采样归属校验) ⇒ TB 镜像同步同项.
+    reg  [3:0]  w67w_id_d;                    // 上一拍 rb_id = 本拍样本的归属 conn
     wire tb_winstall_ev = (u_dut.rx_state == 2'd0) && u_dut.recv_first && s_tvalid &&
                           !u_dut.ack_pend_r && !u_dut.svc && !u_dut.ring_eval && !u_dut.scan_now &&
                           !u_dut.rx_flush && !u_dut.fifo_full && !u_dut.bank_rdy[u_dut.rx_bank] &&
-                          !u_dut.tx_blk_sid && !win_open;
+                          !u_dut.tx_blk_sid && (w67w_id_d == s_tid) && !win_open;
     // ⭐ 构建 F: 分裂判据 (TB 侧独立写; 与 DUT 的 `win_cap_bind` 同式不同源 —— 阈值取 TB 的档位值)
     wire tb_winstall_cap_ev = tb_winstall_ev && (win_wnd_eff >= TB_WIN_CAP);
     // ⭐ 构建 F (第二轮实测后补): W69 的**定向见证快照**。
@@ -1864,7 +1867,6 @@ module tb_tcp_tx_ovl;
     //   且样本 = {0,0}) ⇒ 末尾值经常**恰好是 0** ⇒ "0 == 0" 是空判据 (实测 arm B/O 都是)。
     //   本快照只抓"样本归属 = 关窗那个 conn"的事件 (prev_rb_id == WC_CONN): 那时
     //   `win_cap == 1460` 且 `wing_diff >= 1460` ⇒ 样本**构造上非零** ⇒ 判据非空。
-    reg  [3:0]  w67w_id_d;                    // 上一拍 rb_id = 本拍样本的归属 conn
     reg         w69_dir_arm, w69_dir_arm1;
     reg  [31:0] w69_dir_dut, w69_dir_tb;
     integer     w69_dir_hits;
@@ -2566,8 +2568,10 @@ module tb_tcp_tx_ovl;
                 $display("[FAIL] T5 witness cov_aborts=%0d < 2 (中止帧)", cov_aborts); end
             if (cov_cdadj < 20) begin tot_red = tot_red + 1;
                 $display("[FAIL] T5 witness cov_ctrl_data_write_adjacent=%0d < 20", cov_cdadj); end
-            if ((cov_fin_min < 20) && (c6_n > 0)) begin tot_red = tot_red + 1;
-                $display("[FAIL] T5 witness finmin1_hits=%0d < 20", cov_fin_min); end
+            // ⭐ A13-FIX-WINID (2026-12-19): 启动门加采样归属后, **跨 conn** 的 1 拍 handoff
+            //   结构性消失 (min gap 1 只剩同 conn 连发; 修后实测 3 次) ⇒ 见证阈值 20→1.
+            if ((cov_fin_min < 1) && (c6_n > 0)) begin tot_red = tot_red + 1;
+                $display("[FAIL] T5 witness finmin1_hits=%0d < 1", cov_fin_min); end
             if (e_f1_ring > 0) begin tot_red = tot_red + 1;
                 $display("[FAIL] F1: ring_start 与 retx_ovf 同拍 (=%0d)", e_f1_ring); end
             if (e_j9 > 0) begin tot_red = tot_red + 1;

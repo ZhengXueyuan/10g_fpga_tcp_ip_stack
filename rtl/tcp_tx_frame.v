@@ -636,6 +636,17 @@ module tcp_tx_frame (
     wire        st_ok    = 1'b1;
 `endif
     wire        wnd_open  = win_open;
+    // ⭐ A13-FIX-WINID (2026-12-19): win_open 是 win_id=rb_id 的 1 拍注册样本
+    //   (tcb.v:162-168) ⇒ 消费前必须校验样本归属 = 本帧 conn (上一拍 rb_id == s_axis_tid)。
+    //   否则 scan_now/svc/ring_eval/ack_pend 旁路或连接切换的拍会把"别 conn 的窗开"
+    //   当成本 conn 的门 (A13 爬行: 每漏 1 帧 excess +1460 → 越 64 KiB 环别名)。
+    //   win_id_d 与 tcb 的 win_open 同沿采 rb_id ⇒ wnd_own_ok 时 win_open 恰属该 conn。
+    reg  [3:0]  win_id_d;
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) win_id_d <= 4'd0;
+        else        win_id_d <= rb_id;
+    wire        wnd_own_ok  = (win_id_d == s_axis_tid);
+    wire        wnd_open_ok = wnd_open && wnd_own_ok;
     wire [15:0] tx_blk = fin_req | fin_sent_r | rst_sent_r | rst_req;
     // ⭐ r6 (L-A, 2026-10-08): 对端首个 ACK 之前不放行 app 数据帧。
     //   动机 (r5 板级定案, P7B_RETXFIX.md §3.10): SYN-ACK 由慢路径发, 而 tx_arb
@@ -765,7 +776,7 @@ module tcp_tx_frame (
     assign s_axis_tready = (drain_r || !ep_ok) ? 1'b1 :
           (  (  ( (rx_state == RX_IDLE) && !recv_first )
              || ( (rx_state == RX_IDLE) &&  recv_first && !ack_pend_r && !svc &&
-                  !ring_eval && !scan_now && !rx_flush && wnd_open && !tx_blk_sid ) )
+                  !ring_eval && !scan_now && !rx_flush && wnd_open_ok && !tx_blk_sid ) )
              && !fifo_full && !bank_rdy[rx_bank] );
 
     // ================= ⭐ P11 STALL-FIX (0x3E): 陈旧帧排水 =================
@@ -825,7 +836,7 @@ module tcp_tx_frame (
     wire        start_data = (rx_state == RX_IDLE) && recv_first && !ack_pend_r &&
                              !svc && !ring_eval && !scan_now && !rx_flush &&
                              s_axis_tvalid && !fifo_full && !bank_rdy[rx_bank] &&
-                             wnd_open && !tx_blk_sid;
+                             wnd_open_ok && !tx_blk_sid;
 
     // ================= ⭐ P7B 构建 E: 帧器侧窗口门停顿计数器 =================
     //   (W66; 默认分支 `else` 侧有**逐字同款**的一份, 语义以此处为权威)
@@ -882,7 +893,7 @@ module tcp_tx_frame (
                                    s_axis_tvalid && !ack_pend_r && !svc &&
                                    !ring_eval && !scan_now && !rx_flush &&
                                    !fifo_full && !bank_rdy[rx_bank] &&
-                                   !tx_blk_sid && !wnd_open && ep_ok;
+                                   !tx_blk_sid && wnd_own_ok && !wnd_open && ep_ok;
     // ⭐ 构建 F (W67): 窗口门的「哪一侧在咬」—— 与上面那条**同源同拍**的第二投影。
     //   判据与 `tcb.v:143` 的 `snd_wnd < WIN_CAP` **同型式** (不相等 ⟺ 生效帽 == 板帽):
     //     `win_cap_bind` = `win_wnd_eff >= RING_CAP`; 真 ⇒ 咬住的是**板的帽**,
