@@ -259,3 +259,24 @@
   `P11_SYNTH_STRATEGY=Flow_PerfThresholdCarry`**（原 `Flow_PerfOptimized_high`；名字在
   `VDS2025.psg` 核实存在）；BID 0x66；入口 `run_build_0x66_winid_exploreprpo_synthtcarry.bat`。
   单变量新输入（synth 策略），判据同前（`WNS>0 ∧ 0/0/0` ∧ TCB 族 0.049）。
+
+### 0x66 结果（03:17 完成）→ **全局时序门 PASS（WNS +0.025 / 0 端点）；TCB 族门 FAIL（MIN 0.044，族 D，差 5 ps）→ STA_FAMILY_FAIL**
+
+- synth_design directive 确认：`FewerCarryChains -keep_equivalent_registers -resource_sharing off -no_lc`
+  （`P11_SYNTH_STRATEGY = Flow_PerfThresholdCarry`，stdout:931/966）。
+- Design Timing Summary：`WNS +0.025 / TNS 0.000 / setup 失败端点 0 / hold 0 / PW 0`（411,223 端点）；
+  WHS +0.010；`P7B_TIMING_GATE = PASS`。
+- 最差 DP 路径：`u_app_ctrl2/init_q_reg[0][2]/C → u_app_ctrl2/orph_cnt_reg[0][3]/CE`，22 级
+  （CARRY8=5 LUT2=4 LUT3=2 LUT4=1 LUT5=1 LUT6=7 MUXF7=1 MUXF8=1），logic 2.124 / route 4.093 ns。
+- 族表（相对 0x63 大幅改善，**只有 D 塌**）：A 0.104 · B 0.235 · C 0.243 · **D 0.044**
+  （`u_tcp_tx/u_ackq/rptr_reg[2]/C → u_tcb/rcv_wnd_r_reg[4][0]/CE`，17 级）· E 0.258 · F 0.184 ·
+  A2 0.197 · B2 0.250 · C2 0.118 · D2 0.257 · E2 0.263 · F2 0.184 · G2 0.143 ⇒ `P11_STA_TCB_MIN = 0.044`
+  ⇒ `FAIL (min=0.044 < 0.049)` ⇒ 位流隔离 `wrapper_p4.bit.STA_FAMILY_FAIL`
+  （sha256 `ef9dc178ee033a38dc1e061bd7acf916fb38826ae2f53c6d685eae74adde3a90`），已保全
+  `bits/wrapper_p4_0x66.bit` + `bits/SHA256_0x66.txt`；报告在 impl_1，下轮开工前归档。
+
+### 0x67 = 同 RTL + ExplorePostRoutePhysOpt impl + `P11_SYNTH_STRATEGY=Flow_AlternateRoutability`（BID 0x67）
+
+- 沿 synth 策略线程继续（0x66 证明 synth 策略换网表能整体抬族表：除 D 外全 ≥0.10）。
+  `Flow_AlternateRoutability` = 另一种技术映射（NoCombineLuts/ShregMinSize=10/Directive 3）。
+- 入口 `run_build_0x67_winid_exploreprpo_altroute.bat`；env 其余同 0x66；判据同前。
