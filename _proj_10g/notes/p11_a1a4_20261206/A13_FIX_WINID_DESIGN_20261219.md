@@ -201,6 +201,7 @@
   `a3_test_0x63.sh`（已推对端 /tmp；`p7b_tcp_sink` 已在 peer 重编，md5 `48f32b48…`）。
 - 口径：全局硬门已过（WNS +0.046 = 0.72% 周期，0/0/0）；**族门差 1 ps**，与 0x5C 的 0.032（−17 ps）、
   0x58 的 0.040（−9 ps）同属预注册偏差带（0x4C 基线 0.049）。
-- **待用户裁定**（同 0x5C 先例"裁定放宽，烧 0x5C 做 A3 板测"）：是否按注册偏差烧 0x63 做 A13 板测。
-  **未裁定前不烧板**（板现态仍为 0x5C，今日 12:22 新鲜烧录）。若不放宽：备选 = 换策略臂
-  `Congestion_SpreadLogic_high` 再试，或 RTL 减负。
+- **用户裁定（2026-12-19 20:5x）**：**不放宽族门，换策略臂再构建**（未烧 0x63；板现态仍为 0x5C）。
+  ⇒ 下一臂 **0x64 = 同 RTL + `P11_IMPL_STRATEGY=Congestion_SpreadLogic_high`**（0x34 先例改善臂），
+  BID 0x64；入口 `run_build_0x64_winid_spreadhigh.bat`；env 其余同 0x63；判据同前
+  （全局 `WNS>0 ∧ 0/0/0` ∧ TCB 族 `P11_STA_MIN_NS=0.049`）。
