@@ -11,6 +11,8 @@ def xs(s):
     s ^= (s << 17) & M64
     return s & M64
 N = 5_000_000
+NCONN = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+RCVB = int(sys.argv[2]) if len(sys.argv) > 2 else 2920
 exp = bytearray(N + 65536)
 s = SEED
 for i in range(len(exp)):
@@ -21,11 +23,12 @@ res = []
 def worker(i):
     try:
         so = socket.socket()
-        so.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 2920)
+        so.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, RCVB)
         so.settimeout(120)
         t0 = time.time()
         so.connect(('192.168.100.2', 8080))
         got = 0; mis = 0; first = -1; diag = ''
+        last_prog = 0.0
         while got < N:
             b = so.recv(min(65536, N - got))
             if not b:
@@ -56,13 +59,18 @@ def worker(i):
                             pos = exp.find(bytes(w[:16]))
                             diag = 'class=%s%+d got=%d first=%d chunk=%d recv=%s exp=%s global_pos=%d' % (cls, dd, got, got + k, len(b), w[:16].hex(), exp[got+k:got+k+16].hex(), pos)
             got += len(b)
+            tt = time.time() - t0
+            if tt - last_prog >= 1.0:
+                last_prog = tt
+                print('PROG i=%d off=%d t=%.2f mis=%d' % (i, got, tt, mis), flush=True)
         so.close()
         res.append((i, got, mis, first, round(time.time() - t0, 3), diag))
     except Exception as ex:
         res.append((i, -1, -1, -1, str(ex)))
-th = [threading.Thread(target=worker, args=(i,)) for i in range(8)]
+th = [threading.Thread(target=worker, args=(i,)) for i in range(NCONN)]
 [t.start() for t in th]
 [t.join() for t in th]
 for r in sorted(res):
     print('PYRECV', r)
-print('PYRECV_DONE n=%d' % len(res))
+bad = sum(1 for r in res if len(r) > 2 and isinstance(r[2], int) and r[2] > 0)
+print('PYRECV_DONE n=%d bad_conns=%d N=%d rcvbuf=%d' % (len(res), bad, NCONN, RCVB))
