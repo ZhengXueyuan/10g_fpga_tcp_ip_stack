@@ -214,7 +214,7 @@
 - 指令序列：`opt_design`（默认）→ `place_design -directive AltSpreadLogic_high` →
   `phys_opt_design -directive AggressiveExplore` → `route_design -directive AlternateCLBRouting`；
   布后 Estimated WNS −0.372 / TNS −1142.512 / WHS +0.010 → 终 −0.343 / 6543。
-- 位流改名隔离 `.TIMING_FAIL`（未烧）；报告待下轮开工前归档（impl_1 现为 0x64 报告）。
+- 位流改名隔离 `.TIMING_FAIL`（未烧）；报告已归档 `p7b_build_archive/20261219_230821/`（0x65 开工前归档）。
 - 五策略臂汇总（同 RTL）：**Auto_1 −0.267/2095 · Explore 0.000/0 · ExtraTimingOpt −0.183/3349 ·
   ExplorePostRoutePhysOpt +0.046/0（全局 PASS，族门 0.048<0.049）· Congestion_SpreadLogic_high −0.343/6543**
   ⇒ **0x63 仍是最好的已知输入**。
@@ -230,3 +230,28 @@
 - 若 0x65 仍不过：下一候选（单变量新输入）= `Performance_RefinePlacement` / `Performance_SpreadSLLs` /
   `Performance_Auto_2` 等；或在 0x63 的 RTL 上找 RTL 减负（不碰 TCB 写拍序）——但注意 0x63 的全局 WNS
   路径与族 C 同源（u_tcp_tx/u_fifo_b/rptr_reg[4]），是既有族 `u_fifo_* → u_tcb/*/CE`，不是 A13-FIX-WINID 新逻辑。
+
+### 0x65 结果（00:37 完成）→ **TIMING_FAIL：WNS −0.169 / setup 失败 1849**
+
+- Design Timing Summary：`WNS −0.169 / TNS −126.671 / setup 失败端点 1849 / 409,460 端点`；
+  `WHS +0.003 / hold 0 / PW 0`。最差路径：`u_tcp_tx2/u_ackq/wptr_reg[2]/C →
+  u_tcb2/snd_nxt_r_reg[7][27]/CE`，18 级，logic 1.951 / route 4.444 ns（数据 6.395 ns）。
+- 指令序列：`opt_design -directive ExploreWithRemap` → `place_design -directive Explore` →
+  `phys_opt_design -directive Explore`（预布估计 +0.007）→ `route_design -directive NoTimingRelaxation -tns_cleanup`
+  （布后 Estimated WNS −0.195 / TNS −230.448 / WHS +0.002）→ 布后 `phys_opt_design -directive Explore`
+  → 终 −0.169 / 1849。位流改名隔离 `.TIMING_FAIL`（未烧）；报告在 impl_1，下轮开工前归档。
+
+### 策略臂汇总（同 RTL = 0x5C + A13-FIX-WINID；单一变量 = `P11_IMPL_STRATEGY`）
+
+| BID | 策略 | WNS | setup fail | 门结论 | 备注 |
+|---|---|---|---|---|---|
+| 0x60 | Performance_Auto_1 | −0.267 | 2095 | TIMING_FAIL | |
+| 0x61 | Performance_Explore | 0.000 | 0 | TIMING_FAIL（严格 `>0`） | 0 端点 MET；族探针 0.027 |
+| 0x62 | Performance_ExtraTimingOpt | −0.183 | 3349 | TIMING_FAIL | 首次跑被外部终止（无结果），重跑得此值 |
+| **0x63** | **Performance_ExplorePostRoutePhysOpt** | **+0.046** | **0** | **全局 PASS**；TCB 族 `0.048 < 0.049` ⇒ STA_FAMILY_FAIL | WHS +0.010；位流已保全 bits/wrapper_p4_0x63.bit（sha 6f17a7d8…） |
+| 0x64 | Congestion_SpreadLogic_high | −0.343 | 6543 | TIMING_FAIL | |
+| 0x65 | Performance_ExploreWithRemap | −0.169 | 1849 | TIMING_FAIL | |
+
+⇒ **0x63 仍是唯一过全局门的输入**（族门差 1 ps：0.048 vs 0.049；预注册判据为硬门，未放宽）。
+- 0x64 报告归档 = `p7b_build_archive/20261219_230821/`（0x65 开工前归档；0x65 报告在 impl_1 待下轮归档）。
+- 待定：后续路线需用户裁定/指示（继续策略臂 or 其它）。
