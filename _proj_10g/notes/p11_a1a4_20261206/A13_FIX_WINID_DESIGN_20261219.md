@@ -254,4 +254,8 @@
 
 ⇒ **0x63 仍是唯一过全局门的输入**（族门差 1 ps：0.048 vs 0.049；预注册判据为硬门，未放宽）。
 - 0x64 报告归档 = `p7b_build_archive/20261219_230821/`（0x65 开工前归档；0x65 报告在 impl_1 待下轮归档）。
-- 待定：后续路线需用户裁定/指示（继续策略臂 or 其它）。
+- **用户裁定（2026-12-20 01:40）**：**试 0x63 impl + 换 synth 策略** ⇒
+  **0x66 = 同 RTL + `P11_IMPL_STRATEGY=Performance_ExplorePostRoutePhysOpt`（与 0x63 同）+
+  `P11_SYNTH_STRATEGY=Flow_PerfThresholdCarry`**（原 `Flow_PerfOptimized_high`；名字在
+  `VDS2025.psg` 核实存在）；BID 0x66；入口 `run_build_0x66_winid_exploreprpo_synthtcarry.bat`。
+  单变量新输入（synth 策略），判据同前（`WNS>0 ∧ 0/0/0` ∧ TCB 族 0.049）。
