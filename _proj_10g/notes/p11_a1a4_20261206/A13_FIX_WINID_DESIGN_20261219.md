@@ -117,8 +117,65 @@
 - 16:20 完成（约 1.5 h）。Design Timing Summary：`WNS 0.000 / TNS 0.000 / setup 失败端点 0 /
   hold 0 / PW 0`（409,431 端点），`All user specified timing constraints are met`。
 - 最差路径（0.000，MET）：`u_tcp_tx2/FSM_onehot_rx_state_reg[3]/C → u_app_ctrl2/orph_cnt_reg[2][1]/CE`，
-  16 级，route 4.233 ns（**已不是 0x60 的 win_id/TCB 写口族** ⇒ Explore 下该族收回）。
+  **18 级**（`CARRY8=2 LUT2=3 LUT3=1 LUT4=2 LUT5=4 LUT6=5 MUXF7=1`；logic 1.937 / route 4.233 ns，
+  数据路径 6.170 ns），宿为 `orph_cnt_reg[2][1]/CE`（`app_ctrl.v:1718` 的 `una_adv` 清位）。
+  路径贯穿 `u_tcp_tx2/FSM → u_ackq(scan_id) → rb_id mux（网名 `u_fifo_b/win_id_d[2]_i_2`，
+  rb_id mux 的新负载）→ tcb2 f_seq/rd1_slot_d1 → u_tcp_tx2/rcv_nxt 比较 → u_ackq/drn →
+  u_tcp_rx2/a2_una_adv → u_app_ctrl2/orph_cnt CE`（**已不是 0x60 的 win_id/TCB 写口族**）。
+  注：报告在 `p7b_build_archive/20261219_162102/`（该目录是 0x62 开工前 16:21:02 按
+  "开工前归档"规则拷走的 **0x61** 报告；0x60 的报告在 `20261219_145958/`）。
 - **门界**：硬门是 `wns_gate > 0.0`（表值 3 位小数打印 `0.000`）⇒ 判 FAIL、位流改名隔离
   （`.TIMING_FAIL`，未烧）。即"实测 0 失败端点、约束全满足，但表值不严格 >0"。
+  `P7B_TIMING_WNS_DB = 0.000` 与表值一致（无 MISMATCH）⇒ DB slack 也在 ±1e-6 内，非"表值截断假象"。
+  位流 `.TIMING_FAIL` 随 0x62 开工被 `create_project -force` 清掉（未归档，无位流在盘）。
 - 处置：再走一条策略臂 0x62（`Performance_ExtraTimingOpt`，单变量）；若仍 ≤0 则提请用户裁定
   0x61 边界（0 端点 MET 但 WNS 打印 0.000）能否按门界放行。
+
+### 0x62（同 RTL + Performance_ExtraTimingOpt）第一次运行 = **进程被外部终止（无结果）**，已原样重跑
+
+- 首次 16:21:02 起跑；16:40:05 impl 会话起（`vivado_prj/.../impl_1/vivado.jou`），`opt_design`
+  成功（12 s）；16:42:5x `Command: place_design -directive ExtraTimingOpt`，**16:43:06 进程退出
+  `1073807364 = 0x40010004`**（`runme.log`/`wrapper_p4.vdi` 末行停在 `Releasing license: Implementation`，
+  未进 Placer Task）⇒ **不是策略名无效、也不是时序失败**（此前按 313 B stdout 误判"early exit"）。
+- `p7b_build_archive/20261219_162102` 是这次开工前归档的 **0x61** 报告（见上）。
+- 处置：本轮（17:14 起）**原样重跑** `run_build_0x62_winid_extiming.bat`（树 = HEAD `d4e9a8ec`，
+  BID 0x62 未动）。
+
+### 0x62 重跑完成（18:57）→ **TIMING_FAIL：WNS −0.183 / setup 失败 3349**
+
+- Design Timing Summary：`WNS −0.183 / TNS −263.823 / setup 失败端点 3349 / 409,463 端点`；
+  `WHS +0.007 / hold 0 / PW 0`。最差路径：`u_tcp_tx/u_fifo_b/rptr_reg[5]/C →
+  u_tcb/snd_nxt_r_reg[10][5]/CE`，16 级，logic 1.594 / route 4.738 ns（数据 6.332 ns），
+  **回到 TCB 写口族**（0x61 Explore 把该族收回，ExtraTimingOpt 又把它推回最差）。
+- 指令序列（`vivado_prj/p7b_ku5p_prj.runs/impl_1/runme.log`）：`opt_design`（默认）→
+  `place_design -directive ExtraTimingOpt` → `phys_opt_design -directive Explore` →
+  `route_design -directive NoTimingRelaxation`。
+- 位流被门改名隔离：`vivado_prj/.../impl_1/wrapper_p4.bit.TIMING_FAIL`（未烧）；
+  报告在 build 结束时仍在 `impl_1/`（下次开工前归档会自动拷到 `20261219_19xxxx/`）。
+- ⇒ 三策略臂（同 RTL）：**Auto_1 −0.267/2095 · Explore 0.000/0 · ExtraTimingOpt −0.183/3349**
+  ⇒ **Explore 仍是最好的已知输入**。
+
+### 0x61 DCP 定向复核（`q61*.tcl` / `q5c_cmp.tcl` / `q5c_path.tcl`，只读开 archived routed DCP）
+
+- **0x61 TCB 族门实测**（`board/p11_sta_tcb_probe.tcl`，`P11_STA_MIN_NS=0.049`）：
+  `P11_STA_TCB_MIN = 0.027`（min 落 `C2/F2/G2`，0.027–0.029；`A..F` 0.065–0.160）
+  ⇒ 与 0x5C 的 `0.032` 同属 **已登记偏差带**（<0.049），若全局门过仍会 `STA_FAMILY_FAIL`。
+- **0x5C vs 0x61 端点族对照**（同端点最差 slack）：
+  - 0x5C 的 top 端点（`u_tcb2/snd_nxt_r_reg[2][24]/D` 等）在 0x61 变成 0.587–0.616；
+  - 0x61 的 0.000–0.004 端点族（`u_tcp_tx{,2}/FSM_onehot_rx_state → u_tcb*/…/CE` /
+    `u_app_ctrl2/orph_cnt/CE`）在 0x5C 为 0.168–0.381。
+  ⇒ **整体是放置/布线重排（族换位）**，不是新比较器直接进关键锥：
+  0x61 最差路径里的 `u_fifo_b/win_id_d[2]_i_2` 是 **rb_id mux 的 LUT**（新寄存器 `win_id_d`
+  给 rb_id mux 多挂了 4 个 D 负载，综合把它改名/重分），比较器 `wnd_own_ok` 不在该路径上。
+  该族在 0x5C 的 slack 也只有 0.17–0.38 ⇒ 设计 DP 域本就在 ~0.0x 边缘（0x5C 全局仅 +0.022）。
+
+### 0x63（同 RTL + Performance_ExplorePostRoutePhysOpt）= 下一策略臂（BID 0x63）
+
+- 单变量：仅 `P11_IMPL_STRATEGY` 0x61 的 `Performance_Explore` → `Performance_ExplorePostRoutePhysOpt`
+  （策略名在 `C:/AMDDesignTools/2025.2/Vivado/strategies/VDI2025.psg` 核实存在）。
+  预期 = Explore 流程 + 布线后 phys_opt（针对 0x61 的 0.000 边界补正余量）。
+- 入口：`run_build_0x63_winid_exploreprpo.bat`（其余 env 同 0x62：P11_CFG=c4/APP8/OCC/CDC、
+  HLS=p11fix_fin_r1_r3b2、INIT_LIVE=1、DIAG_TX=1、SYNTH=Flow_PerfOptimized_high、P11_STA_MIN_NS=0.049）。
+- 预注册判据同前：全局 `WNS>0 ∧ setup/hold/PW 0/0/0`；族门 0.049 照打、FAIL 则报读数待裁定。
+- 若 0x63 仍不过：候选 = `Congestion_SpreadLogic_high`（0x34 先例改善臂）或 RTL 减负/回落，
+  再不行则提请用户裁定"0x61 边界（WNS 0.000/0 端点/约束 MET）能否按门界放行"。
