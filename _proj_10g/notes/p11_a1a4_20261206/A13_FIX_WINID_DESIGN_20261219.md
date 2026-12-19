@@ -111,3 +111,14 @@
   (b) RTL 减负版：把归属比较移出 `start_data/tready` 锥（例如改在 tcb 内做
   `win_open_own <= (win_id==win_own_id) && (win_diff<cap)` 的注册判定，需新增 tcb 端口与
   wrapper 连线）；(c) 把 `win_id_d` 改由非 `rb_id` 节点采样以降低 rb_id 扇出。
+
+### 0x61（同 RTL + Performance_Explore）→ **WNS 0.000 / 0 失败端点 / 约束 MET，但被严格门判 TIMING_FAIL**
+
+- 16:20 完成（约 1.5 h）。Design Timing Summary：`WNS 0.000 / TNS 0.000 / setup 失败端点 0 /
+  hold 0 / PW 0`（409,431 端点），`All user specified timing constraints are met`。
+- 最差路径（0.000，MET）：`u_tcp_tx2/FSM_onehot_rx_state_reg[3]/C → u_app_ctrl2/orph_cnt_reg[2][1]/CE`，
+  16 级，route 4.233 ns（**已不是 0x60 的 win_id/TCB 写口族** ⇒ Explore 下该族收回）。
+- **门界**：硬门是 `wns_gate > 0.0`（表值 3 位小数打印 `0.000`）⇒ 判 FAIL、位流改名隔离
+  （`.TIMING_FAIL`，未烧）。即"实测 0 失败端点、约束全满足，但表值不严格 >0"。
+- 处置：再走一条策略臂 0x62（`Performance_ExtraTimingOpt`，单变量）；若仍 ≤0 则提请用户裁定
+  0x61 边界（0 端点 MET 但 WNS 打印 0.000）能否按门界放行。
