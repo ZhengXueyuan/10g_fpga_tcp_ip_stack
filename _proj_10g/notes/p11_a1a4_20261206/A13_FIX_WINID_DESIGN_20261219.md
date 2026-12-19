@@ -84,3 +84,30 @@
 - 默认（串行）支同族缺陷不动（`else` 支 `:2194/:2260` 同样消费 `wnd_open`）；产品构建走 OVL。
 - `win_open` "1 拍陈旧（TCB 写后）"仍存在（合法 ≤1 帧越窗）。
 - 构建时序（DP 域 WNS 0.032–0.049 带）可能因新增比较器变差 → 构建门裁决。
+
+## 构建结果（2026-12-19）
+
+### 0x60（RTL 修复 + Performance_Auto_1）→ **TIMING_FAIL**
+
+- 14:57 完成（13:23→14:57）。`P7B_WNS = −0.267 / WHS +0.010 / WPWS −0.267`；
+  Design Timing Summary：`2095 Failing Endpoints, TNS −185.296`；DP 组 `g_hw.clk_out0` 全占。
+- 最差路径：`u_tcp_tx2/ack_pend_r_reg/C → u_tcb2/rcv_nxt_r_reg[0][0]/CE`，19 级
+  （CARRY8=4 / LUT6=7 / MUXF7=1），logic 2.206 ns / route 4.190 ns；路径中经过
+  `u_tcp_tx2/.../win_id_d[1]_i_1`（rb_id 侧 LUT，新寄存器的扇出/归并）。
+- 对比：0x5C（无本修）DP WNS `+0.022`（19 级，族 `u_fifo_a/rptr→snd_nxt_r/D`）；本树对
+  小改动有 ±0.4–1.3 ns 的跨网表位移史 ⇒ 判为 **放置敏感 + 新增比较器/扇出** 叠加，
+  未达"修法在结构上不可收口"的证据。位流被门改名隔离（无 .bit），未烧板。
+- 归档：`p7b_build_archive/20261219_132357`（reports-only；注：该归档时间戳为构建起点，
+  捕获的是构建前残留报告）→ 实际 0x60 报告在 `board/p7b_ku5p_*.rpt`（14:56–14:57）与
+  `vivado_prj/.../impl_1/wrapper_p4_timing_summary_routed.rpt`。
+
+### 下一步：0x61 = 同 RTL + `P11_IMPL_STRATEGY=Performance_Explore`（单变量策略臂，0x31 先例）
+
+- 只改 impl 策略（RTL/宏/其他 env 逐字同 0x60）；BID 0x60→**0x61**。
+- 预注册判据：全局门 `WNS>0 ∧ setup/hold/PW 端点 0/0/0`；族门 `P11_STA_MIN_NS=0.049`
+  照打（若同 0x5C 落族内 FAIL 则报用户裁定）。
+- 若 0x61 仍 TIMING_FAIL：候选回落手段（未执行，择优）：(a) 换策略臂
+  （`Performance_ExtraTimingOpt` / `Congestion_SpreadLogic_high` 0x34 先例 −0.205→改善）；
+  (b) RTL 减负版：把归属比较移出 `start_data/tready` 锥（例如改在 tcb 内做
+  `win_open_own <= (win_id==win_own_id) && (win_diff<cap)` 的注册判定，需新增 tcb 端口与
+  wrapper 连线）；(c) 把 `win_id_d` 改由非 `rb_id` 节点采样以降低 rb_id 扇出。
