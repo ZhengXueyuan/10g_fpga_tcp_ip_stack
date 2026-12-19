@@ -205,3 +205,28 @@
   ⇒ 下一臂 **0x64 = 同 RTL + `P11_IMPL_STRATEGY=Congestion_SpreadLogic_high`**（0x34 先例改善臂），
   BID 0x64；入口 `run_build_0x64_winid_spreadhigh.bat`；env 其余同 0x63；判据同前
   （全局 `WNS>0 ∧ 0/0/0` ∧ TCB 族 `P11_STA_MIN_NS=0.049`）。
+
+### 0x64 结果（23:05 完成）→ **TIMING_FAIL：WNS −0.343 / setup 失败 6543**
+
+- Design Timing Summary：`WNS −0.343 / TNS −955.162 / setup 失败端点 6543 / 409,486 端点`；
+  `WHS +0.002 / hold 0 / PW 0`。最差路径：`u_tcp_tx2/u_fifo_b/wptr_reg[1]/C →
+  u_tcb2/rcv_nxt_r_reg[0][12]/D`，16 级，logic 1.741 / route 4.863 ns（数据 6.604 ns）。
+- 指令序列：`opt_design`（默认）→ `place_design -directive AltSpreadLogic_high` →
+  `phys_opt_design -directive AggressiveExplore` → `route_design -directive AlternateCLBRouting`；
+  布后 Estimated WNS −0.372 / TNS −1142.512 / WHS +0.010 → 终 −0.343 / 6543。
+- 位流改名隔离 `.TIMING_FAIL`（未烧）；报告待下轮开工前归档（impl_1 现为 0x64 报告）。
+- 五策略臂汇总（同 RTL）：**Auto_1 −0.267/2095 · Explore 0.000/0 · ExtraTimingOpt −0.183/3349 ·
+  ExplorePostRoutePhysOpt +0.046/0（全局 PASS，族门 0.048<0.049）· Congestion_SpreadLogic_high −0.343/6543**
+  ⇒ **0x63 仍是最好的已知输入**。
+
+### 0x65 = 同 RTL + `Performance_ExploreWithRemap`（BID 0x65，沿 0x63 胜出族继续）
+
+- 动机：`VDI2025.psg` 里 `Performance_ExploreWithRemap` 的描述 = "Similar to Performance_ExplorePostRoutePhysOpt,
+  but enables opt_design with ExploreWithRemap directive" ⇒ **= 0x63 全流程 + opt_design directive 6**（单变量）。
+  0x63 的全局门已过（+0.046/0/0/0），只差族门 1 ps（C: 0.048 vs 0.049；同一源寄存器 rptr[4] 的
+  rcv_wnd 端点 0.046 是全局 WNS）⇒ 用小步 remap 微调网表/布局，期望把这一族抬过 0.049。
+- 入口：`run_build_0x65_winid_explorewithremap.bat`；env 其余同 0x63；判据同前
+  （`WNS>0 ∧ 0/0/0` ∧ TCB 族 0.049）。
+- 若 0x65 仍不过：下一候选（单变量新输入）= `Performance_RefinePlacement` / `Performance_SpreadSLLs` /
+  `Performance_Auto_2` 等；或在 0x63 的 RTL 上找 RTL 减负（不碰 TCB 写拍序）——但注意 0x63 的全局 WNS
+  路径与族 C 同源（u_tcp_tx/u_fifo_b/rptr_reg[4]），是既有族 `u_fifo_* → u_tcb/*/CE`，不是 A13-FIX-WINID 新逻辑。
