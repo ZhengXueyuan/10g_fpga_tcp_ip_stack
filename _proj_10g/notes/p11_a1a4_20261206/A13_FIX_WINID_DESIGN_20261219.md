@@ -285,9 +285,31 @@
   布后 phys_opt Explore（多次 "WNS did not improve"）。位流改名隔离 `.TIMING_FAIL`（未烧）；
   报告在 impl_1，下轮开工前归档。
 
-### 0x68 = 同 RTL + ExplorePostRoutePhysOpt impl + `P11_SYNTH_STRATEGY=Flow_AreaOptimized_high`（BID 0x68）
+### 0x68 结果（06:20 完成）→ **TIMING_FAIL：WNS −0.951 / setup 失败 13,563（DP 组 13,341）**
 
-- synth 策略线程再下一档（AreaOptimized_high：control-set 阈值/ternary adder/比较器 carry 阈值/area mux）。
-  0x66（PerfThresholdCarry synth）离族门最近（global PASS +0.025，仅 family D 0.044 差 5 ps），
-  0x67（AlternateRoutability synth）回退 ⇒ 继续在 synth 映射维度做单变量抽样。
-- 入口 `run_build_0x68_winid_exploreprpo_areahigh.bat`；env 其余同 0x66；判据同前。
+- synth 策略 `Flow_AreaOptimized_high`（control-set 阈值/ternary adder/比较器 carry 阈值/area mux）。
+- Design Timing Summary（表）：`WNS −0.951 / TNS −6247.780 / setup 失败 13,563 / 410,576 端点`
+  （DP 组 `g_hw.clk_out0`: 13,341 失败）；`WHS +0.002 / hold 0 / PW 0`。
+  最差路径：`u_tcp_tx/u_fifo_b/wptr_reg[5]/C → u_tcb/rcv_nxt_r_reg[0][15]/CE`，17 级，
+  logic 1.587 / route 5.521 ns（数据 7.108 ns）。
+- 位流改名隔离 `.TIMING_FAIL`（未烧）；报告在 impl_1，下轮开工前归档。
+- ⇒ **synth 策略维度试了四档**：PerfOptimized_high (=0x63，最好，族 0.048) / PerfThresholdCarry (0x66，族 0.044) /
+  AlternateRoutability (0x67, −0.097) / AreaOptimized_high (0x68, −0.951)。
+
+### 九臂汇总（同 RTL = 0x5C + A13-FIX-WINID；单变量 = impl/synth 策略）
+
+| BID | impl 策略 | synth 策略 | WNS | setup fail | 门结论 |
+|---|---|---|---|---|---|
+| 0x60 | Auto_1 | PerfOptimized_high | −0.267 | 2095 | TIMING_FAIL |
+| 0x61 | Explore | PerfOptimized_high | 0.000 | 0 | TIMING_FAIL（严格 >0） |
+| 0x62 | ExtraTimingOpt | PerfOptimized_high | −0.183 | 3349 | TIMING_FAIL |
+| **0x63** | **ExplorePostRoutePhysOpt** | **PerfOptimized_high** | **+0.046** | **0** | **全局 PASS；族 0.048 < 0.049（1 ps）⇒ STA_FAMILY_FAIL** |
+| 0x64 | Congestion_SpreadLogic_high | PerfOptimized_high | −0.343 | 6543 | TIMING_FAIL |
+| 0x65 | ExploreWithRemap | PerfOptimized_high | −0.169 | 1849 | TIMING_FAIL |
+| **0x66** | **ExplorePostRoutePhysOpt** | **PerfThresholdCarry** | **+0.025** | **0** | **全局 PASS；族 D 0.044 < 0.049（5 ps）⇒ STA_FAMILY_FAIL** |
+| 0x67 | ExplorePostRoutePhysOpt | AlternateRoutability | −0.097 | 1525 | TIMING_FAIL |
+| 0x68 | ExplorePostRoutePhysOpt | AreaOptimized_high | −0.951 | 13341 | TIMING_FAIL |
+
+⇒ 九臂里**两个过全局门**（0x63 / 0x66），都倒在 TCB 族门（0.048 / 0.044 vs 0.049）。未放宽任何门、未烧板；
+板现态 = 0x5C（2026-12-19 12:22 烧录）。0x63/0x66 位流已保全在 `bits/`（sha 锚在各 `SHA256_0x63/0x66.txt`）。
+**待用户裁定**：后续路线（继续试臂 / 放宽某一臂族门 / 停）。
