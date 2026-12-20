@@ -1,0 +1,81 @@
+LUT u_mac_rx/u_fifo/crc[31]_i_2__2 REF=LUT2 INIT=4'hD
+  PIN u_mac_rx/u_fifo/crc[31]_i_2__2/I0 NET=u_mac_rx/u_fifo/out[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_rx/u_fifo/crc[31]_i_2__2/I0)
+    PATH_IN NONE
+  PIN u_mac_rx/u_fifo/crc[31]_i_2__2/I1 NET=u_mac_rx/u_fifo/rptr_reg[4]_0[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_rx/u_fifo/crc[31]_i_2__2/I1)
+    PATH_IN NONE
+LUT u_mac_rx_ch0/u_fifo/crc[31]_i_2__1 REF=LUT2 INIT=4'hB
+  PIN u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I0 NET=u_mac_rx_ch0/u_fifo/dout_reg[75]_0[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I0)
+    PATH_IN NONE
+  PIN u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I1 NET=u_mac_rx_ch0/u_fifo/out[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I1)
+    PATH_IN NONE
+LUT u_mac_tx/u_fifo/wptr[4]_i_3__4 REF=LUT2 INIT=4'h7
+  PIN u_mac_tx/u_fifo/wptr[4]_i_3__4/I0 NET=u_mac_tx/u_fifo/out[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_tx/u_fifo/wptr[4]_i_3__4/I0)
+    PATH_IN NONE
+  PIN u_mac_tx/u_fifo/wptr[4]_i_3__4/I1 NET=u_mac_tx/u_fifo/lopt
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_tx/u_fifo/wptr[4]_i_3__4/I1)
+    PATH_IN NONE
+LUT u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5 REF=LUT2 INIT=4'h7
+  PIN u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I0 NET=u_mac_tx_ch0/u_fifo/out[0]
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I0)
+    PATH_IN NONE
+  PIN u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I1 NET=u_mac_tx_ch0/u_fifo/lopt
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I1)
+    PATH_IN NONE
+LUT ch0_acc_bytes[31]_i_3 REF=LUT2 INIT=4'hD
+  PIN ch0_acc_bytes[31]_i_3/I0 NET=rstn_rx_sr_0[2]
+    STARTPOINTS(n=1)=(rstn_rx_sr_0_reg[2]/C)
+    FANIN_ANY(n=3)=(ch0_acc_bytes[31]_i_3/I0 rstn_rx_sr_0_reg[2]/Q rstn_rx_sr_0_reg[2]/C)
+    PATH_IN NONE
+  PIN ch0_acc_bytes[31]_i_3/I1 NET=pcs_user_rx_reset_0
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=4)=(ch0_acc_bytes[31]_i_3/I1 u_mac_rx_ch0/dout_reg[75][0] u_snap_p7bdp/hold_b_reg[30]_13[0] u_pcs/user_rx_reset_0)
+    PATH_IN NONE
+LUT u_slow_cfg/u_fifo/wptr[4]_i_3 REF=LUT2 INIT=4'h7
+  PIN u_slow_cfg/u_fifo/wptr[4]_i_3/I0 NET=u_slow_cfg/u_fifo/hls_rst_n
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_slow_cfg/u_fifo/wptr[4]_i_3/I0)
+    PATH_IN NONE
+  PIN u_slow_cfg/u_fifo/wptr[4]_i_3/I1 NET=u_slow_cfg/u_fifo/reset_n_IBUF
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_slow_cfg/u_fifo/wptr[4]_i_3/I1)
+    PATH_IN NONE
+LUT u_slow_rx/dout[31]_i_2__11 REF=LUT2 INIT=4'h7
+  PIN u_slow_rx/dout[31]_i_2__11/I0 NET=u_slow_rx/reset_n_IBUF
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_slow_rx/dout[31]_i_2__11/I0)
+    PATH_IN NONE
+  PIN u_slow_rx/dout[31]_i_2__11/I1 NET=u_slow_rx/hls_rst_n
+    STARTPOINTS(n=1)=(u_slow_rx/hls_rst_n_r_reg/C)
+    FANIN_ANY(n=3)=(u_slow_rx/dout[31]_i_2__11/I1 u_slow_rx/hls_rst_n_r_reg/Q u_slow_rx/hls_rst_n_r_reg/C)
+    PATH_IN NONE
+LUT u_appclkgen/rel_sr[3]_i_1 REF=LUT2 INIT=4'h7
+  PIN u_appclkgen/rel_sr[3]_i_1/I0 NET=u_appclkgen/g_real.u_mmcm_0[0]
+    STARTPOINTS(n=1)=(u_appclkgen/g_real.u_mmcm/LOCKED)
+    FANIN_ANY(n=2)=(u_appclkgen/rel_sr[3]_i_1/I0 u_appclkgen/g_real.u_mmcm/LOCKED)
+    PATH_IN NONE
+  PIN u_appclkgen/rel_sr[3]_i_1/I1 NET=u_appclkgen/reset_n_IBUF
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_appclkgen/rel_sr[3]_i_1/I1)
+    PATH_IN NONE
+LUT u_clkgen/rel_sr[3]_i_1__0 REF=LUT2 INIT=4'h7
+  PIN u_clkgen/rel_sr[3]_i_1__0/I0 NET=u_clkgen/reset_n_IBUF
+    STARTPOINTS(n=0)=()
+    FANIN_ANY(n=1)=(u_clkgen/rel_sr[3]_i_1__0/I0)
+    PATH_IN NONE
+  PIN u_clkgen/rel_sr[3]_i_1__0/I1 NET=u_clkgen/g_hw.u_mmcm_0[0]
+    STARTPOINTS(n=1)=(u_clkgen/g_hw.u_mmcm/LOCKED)
+    FANIN_ANY(n=2)=(u_clkgen/rel_sr[3]_i_1__0/I1 u_clkgen/g_hw.u_mmcm/LOCKED)
+    PATH_IN NONE

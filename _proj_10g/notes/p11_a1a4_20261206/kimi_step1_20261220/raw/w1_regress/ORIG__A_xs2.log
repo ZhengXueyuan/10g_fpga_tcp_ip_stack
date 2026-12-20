@@ -1,0 +1,40 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec 20 22:02:47 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_tcp_rx/xsim_script.tcl
+# xsim {tb_tcp_rx} -testplusarg STALL -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## run all
+SNDWND ARM=FIXED (SNDWND_GUARD=1)
+SNDWND sw_pos cfg2=5057 zero=5387 dir=5027 a0=5093 a1=5225 a2=5357 z=5407 b1=5549 b2=5681
+RFSEQ ARM=FIXED (RFC seq_lt)
+RFSEQ rf_pos cfg2=5971 s0=6007 f5=6233 f3=6459 f4=6685 f1=6911 f2=7043
+P4b7 DIRECTED PASS rcv_nxt=0000044c snd_una=00001770 snd_wnd=4000
+SNDWND LEGA PASS wnd1=2000 wnd2=2000 base=2000 passd=2 fendd=2
+SNDWND LEGB1 PASS wnd_zero=0000 wnd=4000 passd=1 fendd=1
+SNDWND LEGB2 PASS wnd=1234 snd_una=00001488 passd=1 fendd=1
+SNDWND ALL PASS
+RFSEQ F5 passd=0 dseqd=1 dnmd=0 ackd=1 mwd=0
+RFSEQ F3 passd=1 dseqd=0 dnmd=0 ackd=1 mwd=13
+RFSEQ F4 passd=0 dseqd=0 dnmd=1 ackd=0 mwd=0
+RFSEQ F1 passd=0 dseqd=1 dnmd=0 ackd=1 mwd=0
+RFSEQ F2 passd=1 dseqd=0 dnmd=0 ackd=0 mwd=0
+RFSEQ END snd_una=00000010 rcv_nxt=00000164 snd_wnd=4000 w68d=1 (dut 1)
+RFSEQ F5 PASS
+RFSEQ F3 PASS
+RFSEQ F4 PASS
+RFSEQ F1 PASS
+RFSEQ F2 PASS
+RFSEQ ALL PASS
+W68ADV dut=10 tb=10
+DONE pass=26 nonmatch=8 ipcsum=1 crc=1 seq=6 ack=20 bytes=1943 | mac fr=42 crc=1 drop=0
+$finish called at time : 64468 ns : File "D:/repo/XCKU5PMini/udp_hls_10g/tb/tb_tcp_rx.v" Line 630
+## quit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 22:02:49 2026...

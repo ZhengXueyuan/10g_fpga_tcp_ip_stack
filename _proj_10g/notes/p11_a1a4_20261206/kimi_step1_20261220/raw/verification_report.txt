@@ -1,0 +1,55 @@
+VERIFY_RESEARCH REPORT generated=2026-12-20 23:29:52
+  all_30_max_tx_run_eq_1                               True
+  all_py_syntax_ok                                     True
+  archive_0x63_sha256sums_17_ok                        True
+  base_hole_nonzero_all_10_clean_fastRTO               True
+  bit_0x5C_sha256                                      True
+  bit_0x63_sha256                                      True
+  clean30_total_records_30                             True
+  core_clean_board/build_p7b_ku5p.tcl                  True
+  core_clean_board/run_build_p7b_ku5p.bat              True
+  core_clean_rtl/tcb.v                                 True
+  core_clean_rtl/tcp_rx.v                              True
+  core_clean_rtl/tcp_tx_frame.v                        True
+  core_clean_tb/tb_a13_crawl.v                         True
+  fix_brto_burst_reproducible_minprog_2920             True
+  fix_hole_zero_all_10_clean_fastRTO                   True
+  fixo0_probe_all_checks_pass                          True
+  main_doc_no_stale_bucha_placeholders                 True
+  main_doc_no_ufffd_mojibake                           True
+  main_doc_sections_8_7_8_8_present                    True
+  no_tracked_file_modified_after_19h_by_us_check       True
+  po_32_records                                        True
+  po_brto_burst_synergy_pattern                        True
+  po_fix_w1_all_8_pass                                 True
+  po_o0_rows_16_anchored_14_all_true                   True
+  rxpend_all_expectations_met                          True
+  sta_extra_check_timing_verbose.rpt                   True
+  sta_extra_hold_hist.txt                              True
+  sta_extra_lut_summary_9.txt                          True
+  sta_extra_lut_trace.txt                              True
+  sta_extra_recovery_removal_exact.txt                 True
+  sta_extra_recovery_worst10_full.rpt                  True
+  sta_extra_setup_hist.txt                             True
+  sta_extra_tcb_all_reg.txt                            True
+  sta_extra_unsafe_pairs.txt                           True
+  verdict_selftest_rc0                                 True
+  w1_official_compat_all_pass                          True
+  win_tear_all_expectations_met                        True
+  win_tear_expected_false_open_counts                  True
+0x63 sha=6f17a7d8c0121636d701ff2def81d5140f10e00bd83b68f366b92e0659de4495 ok=True
+0x5C sha=11e94eabd33fd63cd1d339ca719967452e3bc67d44072142d6bfc345a8bee3f7 ok=True
+archive 0x63 SHA256SUMS rc=0 ok_files=17 (expect 17)
+clean10 fast-RTO count=10 fix_hole0=True base_hole>0=True all max_tx_run==1: True
+residual brto_clean_burst_p0 FIX frames=38 min_prog=2920 hole_all=0 hole_late=0
+residual brto_clean_burst_p1 FIX frames=38 min_prog=2920 hole_all=0 hole_late=0
+rxpend commits ORIG=['97,5,2,20001000', '98,5,4,00003333'] FIXID=['97,2,2,20001000', '98,5,4,00003333']
+win_tear ORIG false_open=[1, 4, 1, 13, 2, 1, 1, 1] ORDER_FIX false_open=[0, 0, 0, 0, 0, 0, 0, 0]
+po records=32 o0_anchor_ok=True synergy_pattern=True
+sta_extra persisted files present: True
+fixo0 probe meta pass=True
+py files=15 syntax_ok=True selftest rc=0
+git tracked modified files (pre-existing dirty tree): 58; with mtime > 2026-12-20 19:00: 0 []
+core RTL/TB/build scripts git diff --quiet HEAD all clean: True
+main doc lines=1296 sec87/88=True no_stale_bucha=True no_ufffd=True
+ALL_CHECKS_PASS=True

@@ -1,0 +1,225 @@
+{
+  "wt_tcp_rx_matches_HEAD": true,
+  "orig_sha256": "852b7d446c667e3d9f43911cfbd2124a922a1ae3d60bf46ab693a139879c20ee",
+  "fixid_sha256": "ea8df2a08e89c27a4fe27ea5dd11ee5632a9549bb0853ad69ec6a7cb1f1dbf4c",
+  "checks": {
+    "scen0_orig_reproduces_cross_slot_bug": true,
+    "scen0_fixid_protocol_ok": true,
+    "scen1_orig_and_fixid_identical_coalesce": true,
+    "scen2_single_conn_commits_cycle_identical": true
+  },
+  "ALL_EXPECTATIONS_MET": true,
+  "results": {
+    "ORIG_0": {
+      "tag": "ORIG_scen0",
+      "variant": "ORIG",
+      "scen": 0,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "0",
+          "una_A": "20000000",
+          "una_B": "20001000",
+          "swnd_B": "00003333"
+        },
+        "expect": {
+          "scen": "0",
+          "exp_una_A": "20001000",
+          "exp_una_B": "30000000",
+          "exp_swnd_B": "00003333",
+          "PROTOCOL_OK": "0"
+        },
+        "stats": {
+          "pass": 2,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 2,
+      "commit_lines": [
+        "97,5,2,20001000",
+        "98,5,4,00003333"
+      ],
+      "wall_s": 3.7,
+      "status": "OK"
+    },
+    "FIXID_0": {
+      "tag": "FIXID_scen0",
+      "variant": "FIXID",
+      "scen": 0,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "0",
+          "una_A": "20001000",
+          "una_B": "30000000",
+          "swnd_B": "00003333"
+        },
+        "expect": {
+          "scen": "0",
+          "exp_una_A": "20001000",
+          "exp_una_B": "30000000",
+          "exp_swnd_B": "00003333",
+          "PROTOCOL_OK": "1"
+        },
+        "stats": {
+          "pass": 2,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 2,
+      "commit_lines": [
+        "97,2,2,20001000",
+        "98,5,4,00003333"
+      ],
+      "wall_s": 3.7,
+      "status": "OK"
+    },
+    "ORIG_1": {
+      "tag": "ORIG_scen1",
+      "variant": "ORIG",
+      "scen": 1,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "1",
+          "una_A": "20000000",
+          "una_B": "30002000",
+          "swnd_B": "00003333"
+        },
+        "expect": {
+          "scen": "1",
+          "exp_una_A": "20000000",
+          "exp_una_B": "30002000",
+          "PROTOCOL_OK": "1",
+          "coalesce_dropped_A": "1)"
+        },
+        "stats": {
+          "pass": 2,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 2,
+      "commit_lines": [
+        "97,5,2,30002000",
+        "98,5,4,00003333"
+      ],
+      "wall_s": 3.73,
+      "status": "OK"
+    },
+    "FIXID_1": {
+      "tag": "FIXID_scen1",
+      "variant": "FIXID",
+      "scen": 1,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "1",
+          "una_A": "20000000",
+          "una_B": "30002000",
+          "swnd_B": "00003333"
+        },
+        "expect": {
+          "scen": "1",
+          "exp_una_A": "20000000",
+          "exp_una_B": "30002000",
+          "PROTOCOL_OK": "1",
+          "coalesce_dropped_A": "1)"
+        },
+        "stats": {
+          "pass": 2,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 2,
+      "commit_lines": [
+        "97,5,2,30002000",
+        "98,5,4,00003333"
+      ],
+      "wall_s": 3.71,
+      "status": "OK"
+    },
+    "ORIG_2": {
+      "tag": "ORIG_scen2",
+      "variant": "ORIG",
+      "scen": 2,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "2",
+          "una_A": "20002300",
+          "rcv_wnd_A": "00004000",
+          "snd_wnd_A": "00002719"
+        },
+        "stats": {
+          "pass": 80,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 66,
+      "commit_lines": [],
+      "wall_s": 3.78,
+      "status": "OK"
+    },
+    "FIXID_2": {
+      "tag": "FIXID_scen2",
+      "variant": "FIXID",
+      "scen": 2,
+      "rc_xv": 0,
+      "rc_xe": 0,
+      "rc_xs": 0,
+      "parsed": {
+        "final": {
+          "scen": "2",
+          "una_A": "20002300",
+          "rcv_wnd_A": "00004000",
+          "snd_wnd_A": "00002719"
+        },
+        "stats": {
+          "pass": 80,
+          "drop_nm": 0,
+          "drop_ipcsum": 0,
+          "drop_seq": 0
+        },
+        "done": true
+      },
+      "commit_count": 66,
+      "commit_lines": [],
+      "wall_s": 3.69,
+      "status": "OK"
+    }
+  },
+  "scen2_commit_count_compared": 66,
+  "scen0_orig_rx_commit_lines": [
+    "97,5,2,20001000",
+    "98,5,4,00003333"
+  ],
+  "scen0_fixid_rx_commit_lines": [
+    "97,2,2,20001000",
+    "98,5,4,00003333"
+  ]
+}

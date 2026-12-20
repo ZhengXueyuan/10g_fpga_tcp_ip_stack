@@ -1,0 +1,19 @@
+=== A13_PARAM SUMMARY cyc=4200000 stat_retx=1 stat_frames=38 nconn=8 rto_lim=12207 init_exc=0 persist=0 src_mode=1 tready_mode=1 seed=4242
+A13_PARAM CONN 0: snd_una=12341c84 snd_nxt=12342238 prcv=12341c84 maxexc=2920 nev=2 step1460=2 starts=6 closed=1 closed_stale=0 maxd=2920 prog=7300 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 1: snd_una=22343ebc snd_nxt=22343ebc prcv=22343ebc maxexc=2920 nev=2 step1460=2 starts=11 closed=3 closed_stale=0 maxd=2920 prog=16060 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=3 wrong_sample=0
+A13_PARAM CONN 2: snd_una=32340b68 snd_nxt=32340b68 prcv=32340b68 maxexc=1460 nev=1 step1460=1 starts=2 closed=0 closed_stale=0 maxd=1460 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 3: snd_una=423416d0 snd_nxt=42341c84 prcv=423416d0 maxexc=2920 nev=2 step1460=2 starts=5 closed=1 closed_stale=0 maxd=2920 prog=5840 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 4: snd_una=52340b68 snd_nxt=52340b68 prcv=52340b68 maxexc=2920 nev=2 step1460=2 starts=2 closed=0 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 5: snd_una=62342238 snd_nxt=62342238 prcv=62342238 maxexc=2920 nev=2 step1460=2 starts=6 closed=0 closed_stale=0 maxd=2920 prog=8760 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 6: snd_una=72340b68 snd_nxt=7234111c prcv=72340b68 maxexc=2920 nev=2 step1460=2 starts=3 closed=1 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 7: snd_una=82340b68 snd_nxt=82340b68 prcv=82340b68 maxexc=1460 nev=1 step1460=1 starts=2 closed=0 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM_VERDICT FAIL errs=8 nconn=8 cyc=4200000
+END_SRC s_tid=0 s_tvalid=1 s_tready=0 start_id=0 rb_id=0 ack_pend_r=0 svc=0 ring_eval=0 scan_now=0 rx_state=0 recv_first=1 win_open=0 win_id_d=0 wnd_open_ok=0 start_data=0 fifo_full=0 bank_rdy=00 tx_blk_sid=0 drain_r=0 ep_ok=1 st_ok=1
+END_CONN c=0 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=12341c84 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3187347 infl=1460
+END_CONN c=1 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=22343ebc pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3177562 infl=0
+END_CONN c=2 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=32340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3177788 infl=0
+END_CONN c=3 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=423416d0 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3180986 infl=1460
+END_CONN c=4 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=52340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3154542 infl=0
+END_CONN c=5 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=62342238 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3155415 infl=0
+END_CONN c=6 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=72340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3145421 infl=1460
+END_CONN c=7 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=82340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=1362 infl=0

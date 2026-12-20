@@ -1,0 +1,48 @@
+rn_max total=1743 empty_slack=1743 numeric_slack=0
+  CLK=pcie_axi_aclk COUNT=41
+  CLK=g_hw.clk_out0 COUNT=1560
+  CLK=txoutclk_out[0] COUNT=5
+  CLK=txoutclk_out[0]_1 COUNT=6
+  CLK=g_real.clk_out0 COUNT=12
+  CLK=pcie_ref_clk COUNT=2
+  CLK=rxoutclk_out[0]_1 COUNT=112
+  CLK=rxoutclk_out[0] COUNT=5
+rn_min total=1743 empty_slack=1743 numeric_slack=0
+  CLK=pcie_axi_aclk COUNT=41
+  CLK=g_hw.clk_out0 COUNT=1560
+  CLK=txoutclk_out[0]_1 COUNT=6
+  CLK=txoutclk_out[0] COUNT=5
+  CLK=g_real.clk_out0 COUNT=12
+  CLK=pcie_ref_clk COUNT=2
+  CLK=rxoutclk_out[0] COUNT=5
+  CLK=rxoutclk_out[0]_1 COUNT=112
+DOM g_hw.clk_out0 rec slack=0.046 start=u_tcp_tx/u_fifo_b/rptr_reg[4]/C end=u_tcb/rcv_wnd_r_reg[14][15]/CE sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_hw.clk_out0 rec slack=0.046 start=u_tcp_tx/u_fifo_b/rptr_reg[4]/C end=u_tcb/rcv_wnd_r_reg[14][5]/CE sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_hw.clk_out0 rec slack=0.046 start=u_tcp_tx/u_fifo_b/rptr_reg[4]/C end=u_tcb/rcv_wnd_r_reg[14][9]/CE sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_hw.clk_out0 rem slack=0.010 start=u_hls/grp_tcp_rx_process_fu_3098/grp_tcp_send_fu_1753/grp_tcp_send_Pipeline_VITIS_LOOP_249_1_fu_824/s_fu_42_reg[2]/C end=u_hls/grp_tcp_rx_process_fu_3098/grp_tcp_send_fu_1753/grp_tcp_send_Pipeline_VITIS_LOOP_251_2_fu_833/s_fu_30_reg[2]/D sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_hw.clk_out0 rem slack=0.011 start=u_retx_pool/g_slot[1].u_ram/wa_e_r_reg[4]/C end=u_retx_pool/g_slot[1].u_ram/g_byte[1].mem_e_reg_uram_0/ADDR_B[4] sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_hw.clk_out0 rem slack=0.011 start=u_tcp_echo2/u_fifo/wptr_reg[4]_rep__2/C end=u_tcp_echo2/u_fifo/gen_side.mem_s_reg_r2_64_127_0_6/RAMA/WADR4 sc=g_hw.clk_out0 ec=g_hw.clk_out0
+DOM g_real.clk_out0 rec slack=0.588 start=u_app/u_tx/full_r_reg/C end=u_app/u_core/g_app[6].u_app_i/tx_lfsr_reg[25]/D sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM g_real.clk_out0 rec slack=0.603 start=u_app/u_core/g_app[3].u_app_i/seg_sent_reg[9]/C end=u_app/u_tx/mem_reg_64_127_56_62/RAMA/WE sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM g_real.clk_out0 rec slack=0.603 start=u_app/u_core/g_app[3].u_app_i/seg_sent_reg[9]/C end=u_app/u_tx/mem_reg_64_127_56_62/RAMB/WE sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM g_real.clk_out0 rem slack=0.019 start=u_app/u_core/g_app[3].u_app_i/up_lat_reg/C end=u_app/u_core/g_app[3].u_app_i/led_r_reg[0]/D sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM g_real.clk_out0 rem slack=0.021 start=u_app/u_core/g_app[2].u_app_i/stat_frmwait_cyc_reg[16]/C end=u_app/st_hold_reg[144]/D sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM g_real.clk_out0 rem slack=0.022 start=u_app/u_core/g_app[3].u_app_i/stg_reg[38]/C end=u_app/u_core/g_app[3].u_app_i/stg_reg[46]/D sc=g_real.clk_out0 ec=g_real.clk_out0
+DOM pcie_axi_aclk rec slack=0.158 start=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_pcie_req/dma_pcie_rc/tlp_stg4_vld_reg/C end=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_pcie_req/dma_pcie_rc/tag_did_conti_val_reg_0_255_7_7/RAMS64E_D/I sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM pcie_axi_aclk rec slack=0.177 start=u_pcie_xdma/inst/pcie4_ip_i/inst/user_reset_reg/C end=u_snap_fe/dout_a_reg[68]/CLR sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM pcie_axi_aclk rec slack=0.177 start=u_pcie_xdma/inst/pcie4_ip_i/inst/user_reset_reg/C end=u_snap_fe/dout_a_reg[74]/CLR sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM pcie_axi_aclk rem slack=0.010 start=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_pcie_req/dma_pcie_rc/tlp_stg1_dw_en_reg[3]/C end=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_pcie_req/dma_pcie_rc/tlp_stg2_dw_en_reg[3]/D sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM pcie_axi_aclk rem slack=0.010 start=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_enable.vul_dma/RD/gen_rdwr_loop[0].gen_rdwr_eng.RDWR_INST/rrq_dsc_radr_902_reg[54]/C end=u_pcie_xdma/inst/udma_wrapper/dma_top/dma_enable.vul_dma/RD/gen_rdwr_loop[0].gen_rdwr_eng.RDWR_INST/RRQ_FIFO/MemArray_reg_0_3_98_111/RAMG/I sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM pcie_axi_aclk rem slack=0.011 start=u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_pcie_4_0_pipe_inst/pcie_4_0_bram_inst/bram_repl_inst/FRMRAMPIPELINE.reg_rdata_reg[50]/C end=u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_pcie_4_0_pipe_inst/pcie_4_0_e4_inst/MIREPLAYRAMREADDATA0[50] sc=pcie_axi_aclk ec=pcie_axi_aclk
+DOM rxoutclk_out[0] rec slack=0.079 start=u_pcs/inst/i_pcs64_top_0/i_pcs64_CORE/i_RX_TOP/i_RX_DESTRIPER/i_CLK_COMP/dataout_reg[19]/C end=u_mac_rx_ch0/stat_crc_err_reg[25]/CE sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM rxoutclk_out[0] rec slack=0.079 start=u_pcs/inst/i_pcs64_top_0/i_pcs64_CORE/i_RX_TOP/i_RX_DESTRIPER/i_CLK_COMP/dataout_reg[19]/C end=u_mac_rx_ch0/stat_crc_err_reg[26]/CE sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM rxoutclk_out[0] rec slack=0.079 start=u_pcs/inst/i_pcs64_top_0/i_pcs64_CORE/i_RX_TOP/i_RX_DESTRIPER/i_CLK_COMP/dataout_reg[19]/C end=u_mac_rx_ch0/stat_crc_err_reg[27]/CE sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM rxoutclk_out[0] rem slack=0.011 start=u_mac_rx_ch0/push_data_reg[39]/C end=u_mac_rx_ch0/u_fifo/mem_reg_0_15_42_55/RAME_D1/I sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM rxoutclk_out[0] rem slack=0.011 start=u_pcs/inst/i_pcs64_top_0/i_pcs64_CORE/i_RX_TOP/i_RX_DESTRIPER/i_CLK_COMP/data_fifo_reg[40]/C end=u_pcs/inst/i_pcs64_top_0/i_pcs64_CORE/i_RX_TOP/i_RX_DESTRIPER/i_CLK_COMP/i_XGMII_FIFO/i_XGMII_FIFO_RAM_RX/i_RAM_6/RAMC/I sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM rxoutclk_out[0] rem slack=0.011 start=u_mac_rx_ch0/u_fifo/dout_reg[34]/C end=u_rxcdc_ch0/mem_reg_192_255_28_34/RAMG/I sc=rxoutclk_out[0] ec=rxoutclk_out[0]
+DOM txoutclk_out[0]_1 rec slack=0.122 start=u_mac_tx/cw_len_reg[1]/C end=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/is_valid_ctrl_no_error_reg[0]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1
+DOM txoutclk_out[0]_1 rec slack=0.134 start=u_mac_tx/cw_len_reg[1]/C end=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/ctrl_3_reg[0]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1
+DOM txoutclk_out[0]_1 rec slack=0.203 start=u_mac_tx/cw_len_reg[1]/C end=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/is_valid_ctrl_reg[0]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1
+DOM txoutclk_out[0]_1 rem slack=0.011 start=u_mac_tx/stat_flush_words_reg[6]/C end=u_snap_tx/hold_b_reg[6]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1
+DOM txoutclk_out[0]_1 rem slack=0.013 start=u_mac_tx/stat_flush_words_reg[1]/C end=u_snap_tx/hold_b_reg[1]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1
+DOM txoutclk_out[0]_1 rem slack=0.019 start=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_SCRAMBLER/dataout_reg[58]/C end=u_pcs/inst/i_pcs64_tx_64bit_gt_pipeline_serdes_data0_1/data_out_1d_reg[58]/D sc=txoutclk_out[0]_1 ec=txoutclk_out[0]_1

@@ -1,0 +1,19 @@
+{
+  "purpose": "End-of-sim register state probe for FIX_O0 brto_clean_burst_p0 (f=38 stall mechanism). Behavioral outputs bit-identical to archived run.",
+  "conn_lines_bit_identical_to_archived": true,
+  "archived_frames": 38,
+  "probe_frames_38": true,
+  "end_src": "END_SRC s_tid=0 s_tvalid=1 s_tready=0 start_id=0 rb_id=0 ack_pend_r=0 svc=0 ring_eval=0 scan_now=0 rx_state=0 recv_first=1 win_open=0 win_id_d=0 wnd_open_ok=0 start_data=0 fifo_full=0 bank_rdy=00 tx_blk_sid=0 drain_r=0 ep_ok=1 st_ok=1",
+  "end_conn": [
+    "END_CONN c=0 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=12341c84 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3187347 infl=1460",
+    "END_CONN c=1 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=22343ebc pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3177562 infl=0",
+    "END_CONN c=2 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=32340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3177788 infl=0",
+    "END_CONN c=3 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=423416d0 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3180986 infl=1460",
+    "END_CONN c=4 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=52340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3154542 infl=0",
+    "END_CONN c=5 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=62342238 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3155415 infl=0",
+    "END_CONN c=6 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=72340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=3145421 infl=1460",
+    "END_CONN c=7 snd_wnd=1460 wscale=0 state=1 pbuf=1460 pa_winq=1460 pa_ack=82340b68 pa_dirty=0 dly=0 drain=0 last_sel4_c=-1 last_sel4_val=00000000 last_tcb_wr_c=1362 infl=0"
+  ],
+  "monitor_note": "last_sel4_c / last_tcb_wr_c counters were inserted inside !w_busy branch of TB writer (placement quirk); those counter fields alone are partial, all register values (snd_wnd/infl/pbuf/pa_winq/pa_dirty/dly/drain/END_SRC) are exact direct reads at cyc=CY_MAX and DUT behavior is unchanged (CONN lines bit-identical).",
+  "ALL_PROBE_CHECKS_PASS": true
+}

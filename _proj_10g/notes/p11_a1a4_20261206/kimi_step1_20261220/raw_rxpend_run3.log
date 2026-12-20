@@ -1,0 +1,14 @@
+ORIG scen=0 status=OK final={'scen': '0', 'una_A': '20000000', 'una_B': '20001000', 'swnd_B': '00003333'} proto=0 commits=2 wall=3.7s
+FIXID scen=0 status=OK final={'scen': '0', 'una_A': '20001000', 'una_B': '30000000', 'swnd_B': '00003333'} proto=1 commits=2 wall=3.7s
+ORIG scen=1 status=OK final={'scen': '1', 'una_A': '20000000', 'una_B': '30002000', 'swnd_B': '00003333'} proto=1 commits=2 wall=3.7s
+FIXID scen=1 status=OK final={'scen': '1', 'una_A': '20000000', 'una_B': '30002000', 'swnd_B': '00003333'} proto=1 commits=2 wall=3.7s
+ORIG scen=2 status=OK final={'scen': '2', 'una_A': '20002300', 'rcv_wnd_A': '00004000', 'snd_wnd_A': '00002719'} proto=None commits=66 wall=3.8s
+FIXID scen=2 status=OK final={'scen': '2', 'una_A': '20002300', 'rcv_wnd_A': '00004000', 'snd_wnd_A': '00002719'} proto=None commits=66 wall=3.7s
+ALL_EXPECTATIONS_MET=1 wt_tcp_rx_matches_HEAD=True scen2_commits_compared=66
+  scen0_orig_reproduces_cross_slot_bug = True
+  scen0_fixid_protocol_ok = True
+  scen1_orig_and_fixid_identical_coalesce = True
+  scen2_single_conn_commits_cycle_identical = True
+ORIG scen0 commits: ['97,5,2,20001000', '98,5,4,00003333']
+FIXID scen0 commits: ['97,2,2,20001000', '98,5,4,00003333']
+

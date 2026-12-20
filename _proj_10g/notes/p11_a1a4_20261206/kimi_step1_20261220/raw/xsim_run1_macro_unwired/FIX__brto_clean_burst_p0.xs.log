@@ -1,0 +1,50 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 21:42:46 2026
+# Process ID         : 23184
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__brto_clean_burst_p0
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__brto_clean_burst_p0/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__brto_clean_burst_p0\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 37732 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== A13_PARAM SUMMARY cyc=4200000 stat_retx=1 stat_frames=38 nconn=8 rto_lim=12207 init_exc=0 persist=0 src_mode=1 tready_mode=1 seed=4242
+A13_PARAM CONN 0: snd_una=12341c84 snd_nxt=12342238 prcv=12341c84 maxexc=2920 nev=2 step1460=2 starts=6 closed=1 closed_stale=0 maxd=2920 prog=7300 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM FAIL_REASON conn=0 low_prog=7300 min_prog=50000
+A13_PARAM CONN 1: snd_una=22343ebc snd_nxt=22343ebc prcv=22343ebc maxexc=2920 nev=2 step1460=2 starts=11 closed=3 closed_stale=0 maxd=2920 prog=16060 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=3 wrong_sample=0
+A13_PARAM FAIL_REASON conn=1 low_prog=16060 min_prog=50000
+A13_PARAM CONN 2: snd_una=32340b68 snd_nxt=32340b68 prcv=32340b68 maxexc=1460 nev=1 step1460=1 starts=2 closed=0 closed_stale=0 maxd=1460 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=2 low_prog=2920 min_prog=50000
+A13_PARAM CONN 3: snd_una=423416d0 snd_nxt=42341c84 prcv=423416d0 maxexc=2920 nev=2 step1460=2 starts=5 closed=1 closed_stale=0 maxd=2920 prog=5840 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM FAIL_REASON conn=3 low_prog=5840 min_prog=50000
+A13_PARAM CONN 4: snd_una=52340b68 snd_nxt=52340b68 prcv=52340b68 maxexc=2920 nev=2 step1460=2 starts=2 closed=0 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=4 low_prog=2920 min_prog=50000
+A13_PARAM CONN 5: snd_una=62342238 snd_nxt=62342238 prcv=62342238 maxexc=2920 nev=2 step1460=2 starts=6 closed=0 closed_stale=0 maxd=2920 prog=8760 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=5 low_prog=8760 min_prog=50000
+A13_PARAM CONN 6: snd_una=72340b68 snd_nxt=7234111c prcv=72340b68 maxexc=2920 nev=2 step1460=2 starts=3 closed=1 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM FAIL_REASON conn=6 low_prog=2920 min_prog=50000
+A13_PARAM CONN 7: snd_una=82340b68 snd_nxt=82340b68 prcv=82340b68 maxexc=1460 nev=1 step1460=1 starts=2 closed=0 closed_stale=0 maxd=2920 prog=2920 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=7 low_prog=2920 min_prog=50000
+A13_PARAM_VERDICT FAIL errs=8 nconn=8 cyc=4200000
+A13_PARAM DONE
+$finish called at time : 26880003200 ps : File "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/kimi_step1_20261220/tb_a13_param.v" Line 569
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:10 . Memory (MB): peak = 228.492 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 21:42:58 2026...

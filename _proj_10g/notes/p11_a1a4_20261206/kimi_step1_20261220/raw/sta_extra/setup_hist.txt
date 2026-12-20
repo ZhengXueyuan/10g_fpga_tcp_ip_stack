@@ -1,0 +1,18 @@
+COUNT_CAP_CHECK=9516 (cap=300000)
+HIST=-inf..0.0=0 0.0..0.01=0 0.01..0.02=0 0.02..0.03=0 0.03..0.05=12 0.05..0.075=360 0.075..0.1=567 0.1..0.15=1020 0.15..0.2=928 0.2..0.3=2044 0.3..0.5=4574 >=0.5=11
+BIN [-10.0,0.0):
+BIN [0.0,0.01):
+BIN [0.01,0.02):
+BIN [0.02,0.03):
+BIN [0.03,0.05): u_tcb*=12
+BIN [0.05,0.075): u_tcb*=272 *retx*=60 app_ctrl*=21 tcp_rx*=4 u_tcp_tx*=2 win_pool*=1
+BIN [0.075,0.1): u_tcb*=424 *retx*=44 app_ctrl*=41 mac/pcs/gt*=16 win_pool*=15 other=13 tcp_rx*=11 u_tcp_tx*=3
+BIN [0.1,0.2): u_tcb*=1315 *retx*=209 app_ctrl*=175 other=102 win_pool*=60 u_tcp_tx*=39 mac/pcs/gt*=17 tcp_rx*=16 snap/reg*=8 pcie/xdma*=7
+BIN [0.2,0.5): u_tcb*=3186 u_tcp_tx*=848 app_ctrl*=837 *retx*=808 other=392 win_pool*=202 snap/reg*=154 pcie/xdma*=132 mac/pcs/gt*=50 tcp_rx*=9
+BY_END_CLOCK_LT_THRESHOLD:
+  g_hw.clk_out0 = 9124
+  pcie_axi_aclk = 297
+  txoutclk_out[0]_1 = 39
+  rxoutclk_out[0] = 32
+  rxoutclk_out[0]_1 = 20
+  txoutclk_out[0] = 4

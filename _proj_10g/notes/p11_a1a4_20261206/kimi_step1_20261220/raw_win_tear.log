@@ -1,0 +1,156 @@
+{
+  "wt_tcp_rx_matches_HEAD": false,
+  "checks": {
+    "orig_stim_accepted_and_final_converged": false,
+    "orderfix_stim_accepted_and_final_converged": false,
+    "orig_has_false_window_open_incl_zero_contention": true,
+    "orderfix_zero_false_open_all_profiles": true,
+    "both_variants_identical_final_tcb": true
+  },
+  "ALL_EXPECTATIONS_MET": false,
+  "orig_trials": {
+    "0": {
+      "false_open": 1,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 1,
+      "ipcsum": 0
+    },
+    "1": {
+      "false_open": 4,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 2,
+      "ipcsum": 0
+    },
+    "2": {
+      "false_open": 1,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 3,
+      "ipcsum": 0
+    },
+    "3": {
+      "false_open": 13,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 4,
+      "ipcsum": 0
+    },
+    "4": {
+      "false_open": 2,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 5,
+      "ipcsum": 0
+    },
+    "5": {
+      "false_open": 1,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 6,
+      "ipcsum": 0
+    },
+    "6": {
+      "false_open": 1,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 7,
+      "ipcsum": 0
+    },
+    "7": {
+      "false_open": 1,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 8,
+      "ipcsum": 0
+    }
+  },
+  "orderfix_trials": {
+    "0": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 1,
+      "ipcsum": 0
+    },
+    "1": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 2,
+      "ipcsum": 0
+    },
+    "2": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 3,
+      "ipcsum": 0
+    },
+    "3": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 4,
+      "ipcsum": 0
+    },
+    "4": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 5,
+      "ipcsum": 0
+    },
+    "5": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 6,
+      "ipcsum": 0
+    },
+    "6": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 7,
+      "ipcsum": 0
+    },
+    "7": {
+      "false_open": 0,
+      "first_off": -1,
+      "final_una": "200005b4",
+      "final_wnd": "00000000",
+      "pass": 8,
+      "ipcsum": 0
+    }
+  },
+  "orig_false_samples": [
+    "WT_FALSE_SAMPLE bp=0 off=4 una=200005b4 nxt=200005b4 wnd=00000000",
+    "WT_FALSE_SAMPLE bp=1 off=4 una=200005b4 nxt=200005b4 wnd=000005b4",
+    "WT_FALSE_SAMPLE bp=1 off=5 una=200005b4 nxt=200005b4 wnd=000005b4",
+    "WT_FALSE_SAMPLE bp=2 off=6 una=200005b4 nxt=200005b4 wnd=00000000",
+    "WT_FALSE_SAMPLE bp=3 off=4 una=200005b4 nxt=200005b4 wnd=000005b4",
+    "WT_FALSE_SAMPLE bp=3 off=5 una=200005b4 nxt=200005b4 wnd=000005b4",
+    "WT_FALSE_SAMPLE bp=4 off=4 una=200005b4 nxt=200005b4 wnd=000005b4",
+    "WT_FALSE_SAMPLE bp=4 off=5 una=200005b4 nxt=200005b4 wnd=00000000",
+    "WT_FALSE_SAMPLE bp=5 off=4 una=200005b4 nxt=200005b4 wnd=00000000",
+    "WT_FALSE_SAMPLE bp=6 off=6 una=200005b4 nxt=200005b4 wnd=00000000"
+  ],
+  "orderfix_false_samples": []
+}

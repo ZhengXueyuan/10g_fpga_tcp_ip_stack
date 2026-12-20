@@ -1,0 +1,20 @@
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\zhxue\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\zhxue\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zhxue\anaconda3\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x90 in position 38: illegal multibyte sequence
+Traceback (most recent call last):
+  File "D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\kimi_step1_20261220\run_rx_pend_ab.py", line 241, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\kimi_step1_20261220\run_rx_pend_ab.py", line 154, in main
+    wt_same = (hashlib.sha256(wt_bytes).hexdigest() == hashlib.sha256(orig_text.encode("utf-8") if isinstance(orig_text, str) else orig_text).hexdigest())
+                                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object supporting the buffer API required

@@ -1,0 +1,26 @@
+COUNT_CAP_CHECK=66687 (cap=300000)
+HIST=-inf..0.0=0 0.0..0.005=0 0.005..0.01=0 0.01..0.015=106 0.015..0.02=222 0.02..0.03=613 0.03..0.05=3912 0.05..0.075=19538 0.075..0.1=18153 0.1..0.15=23936 >=0.15=207
+BIN [-10.0,0.0):
+BIN [0.0,0.01):
+BIN [0.01,0.02): pcie/xdma*=203 other=62 snap/reg*=24 mac/pcs/gt*=20 u_hls=11 *retx*=4 u_tcp_tx*=2 tcp_rx*=1 app_ctrl*=1
+BIN [0.02,0.03): pcie/xdma*=284 other=175 mac/pcs/gt*=54 u_hls=48 snap/reg*=37 u_tcp_tx*=7 app_ctrl*=4 *retx*=2 win_pool*=1 tcp_rx*=1
+BIN [0.03,0.05): u_hls=1362 pcie/xdma*=1094 other=844 mac/pcs/gt*=232 snap/reg*=185 u_tcp_tx*=86 app_ctrl*=64 *retx*=17 win_pool*=15 tcp_rx*=11 u_tcb*=2
+BIN [0.05,0.075): u_hls=7742 other=4548 pcie/xdma*=4134 mac/pcs/gt*=1164 u_tcp_tx*=752 snap/reg*=649 app_ctrl*=289 tcp_rx*=174 *retx*=49 win_pool*=28 u_tcb*=9
+BIN [0.075,0.1): u_hls=5280 other=4684 pcie/xdma*=4670 mac/pcs/gt*=1373 snap/reg*=808 u_tcp_tx*=796 app_ctrl*=231 tcp_rx*=188 *retx*=67 win_pool*=37 u_tcb*=19
+BY_END_CLOCK_LT_THRESHOLD:
+  g_hw.clk_out0 = 39017
+  pcie_axi_aclk = 15915
+  g_real.clk_out0 = 3869
+  rxoutclk_out[0]_1 = 2126
+  rxoutclk_out[0] = 1860
+  pcie_ref_clk = 1693
+  pipe_clk = 739
+  txoutclk_out[0]_1 = 653
+  sys_clk_100 = 348
+  txoutclk_out[0] = 338
+  u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.xdma_0_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[0].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O = 34
+  u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.xdma_0_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[2].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O = 28
+  u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.xdma_0_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[3].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O = 27
+  u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/xdma_0_pcie4_ip_gt_i/inst/gen_gtwizard_gtye4_top.xdma_0_pcie4_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_cpll_cal_gtye4.gen_cpll_cal_inst[1].gen_inst_cpll_cal.gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_inst/gtwizard_ultrascale_v1_7_22_gtye4_cpll_cal_tx_i/bufg_gt_txoutclkmon_inst/O = 24
+  u_pcie_xdma/inst/pcie4_ip_i/inst/xdma_0_pcie4_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_intclk/O = 15
+  txoutclkpcs_out[0]_1 = 1

@@ -1,0 +1,36 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 22:00:05 2026
+# Process ID         : 15464
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen1
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen1/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen1\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 49558 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+RX_COMMIT cyc=97 id=5 sel=2 val=30002000
+RX_COMMIT cyc=98 id=5 sel=4 val=00003333
+RX_FINAL scen=1 una_A=20000000 una_B=30002000 swnd_B=00003333
+RX_EXPECT scen=1 exp_una_A=20000000 exp_una_B=30002000 PROTOCOL_OK=1 (coalesce_dropped_A=1)
+RX_STATS pass=2 drop_nm=0 drop_ipcsum=0 drop_seq=0
+RX_TB_DONE scen=1
+$finish called at time : 1001600 ps : File "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/kimi_step1_20261220/tb_rx_pend_xconn.v" Line 369
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 22:00:07 2026...

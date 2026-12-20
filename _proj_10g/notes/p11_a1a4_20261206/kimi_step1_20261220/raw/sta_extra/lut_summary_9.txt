@@ -1,0 +1,27 @@
+LUT u_mac_rx/u_fifo/crc[31]_i_2__2 REF=LUT2 INIT=4'hD
+  IN=u_mac_rx/u_fifo/crc[31]_i_2__2/I0 NET=u_mac_rx/u_fifo/out[0] DRV=PORT:- DRV_REF=
+  IN=u_mac_rx/u_fifo/crc[31]_i_2__2/I1 NET=u_mac_rx/u_fifo/rptr_reg[4]_0[0] DRV=PORT:- DRV_REF=
+LUT u_mac_rx_ch0/u_fifo/crc[31]_i_2__1 REF=LUT2 INIT=4'hB
+  IN=u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I0 NET=u_mac_rx_ch0/u_fifo/dout_reg[75]_0[0] DRV=PORT:- DRV_REF=
+  IN=u_mac_rx_ch0/u_fifo/crc[31]_i_2__1/I1 NET=u_mac_rx_ch0/u_fifo/out[0] DRV=PORT:- DRV_REF=
+LUT u_mac_tx/u_fifo/wptr[4]_i_3__4 REF=LUT2 INIT=4'h7
+  IN=u_mac_tx/u_fifo/wptr[4]_i_3__4/I0 NET=u_mac_tx/u_fifo/out[0] DRV=PORT:- DRV_REF=
+  IN=u_mac_tx/u_fifo/wptr[4]_i_3__4/I1 NET=u_mac_tx/u_fifo/lopt DRV=PORT:- DRV_REF=
+LUT u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5 REF=LUT2 INIT=4'h7
+  IN=u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I0 NET=u_mac_tx_ch0/u_fifo/out[0] DRV=PORT:- DRV_REF=
+  IN=u_mac_tx_ch0/u_fifo/wptr[4]_i_3__5/I1 NET=u_mac_tx_ch0/u_fifo/lopt DRV=PORT:- DRV_REF=
+LUT ch0_acc_bytes[31]_i_3 REF=LUT2 INIT=4'hD
+  IN=ch0_acc_bytes[31]_i_3/I0 NET=rstn_rx_sr_0[2] DRV=rstn_rx_sr_0_reg[2]/Q DRV_REF=FDCE
+  IN=ch0_acc_bytes[31]_i_3/I1 NET=pcs_user_rx_reset_0 DRV=u_pcs/user_rx_reset_0 DRV_REF=pcs64
+LUT u_slow_cfg/u_fifo/wptr[4]_i_3 REF=LUT2 INIT=4'h7
+  IN=u_slow_cfg/u_fifo/wptr[4]_i_3/I0 NET=u_slow_cfg/u_fifo/hls_rst_n DRV=PORT:- DRV_REF=
+  IN=u_slow_cfg/u_fifo/wptr[4]_i_3/I1 NET=u_slow_cfg/u_fifo/reset_n_IBUF DRV=PORT:- DRV_REF=
+LUT u_slow_rx/dout[31]_i_2__11 REF=LUT2 INIT=4'h7
+  IN=u_slow_rx/dout[31]_i_2__11/I0 NET=u_slow_rx/reset_n_IBUF DRV=PORT:- DRV_REF=
+  IN=u_slow_rx/dout[31]_i_2__11/I1 NET=u_slow_rx/hls_rst_n DRV=u_slow_rx/hls_rst_n_r_reg/Q u_slow_rx/hls_rst_n DRV_REF=FDPE slow_rx_adp
+LUT u_appclkgen/rel_sr[3]_i_1 REF=LUT2 INIT=4'h7
+  IN=u_appclkgen/rel_sr[3]_i_1/I0 NET=u_appclkgen/g_real.u_mmcm_0[0] DRV=u_appclkgen/g_real.u_mmcm/LOCKED {u_appclkgen/g_real.u_mmcm_0[0]} DRV_REF=MMCME4_ADV app_clk_gen
+  IN=u_appclkgen/rel_sr[3]_i_1/I1 NET=u_appclkgen/reset_n_IBUF DRV=PORT:- DRV_REF=
+LUT u_clkgen/rel_sr[3]_i_1__0 REF=LUT2 INIT=4'h7
+  IN=u_clkgen/rel_sr[3]_i_1__0/I0 NET=u_clkgen/reset_n_IBUF DRV=PORT:- DRV_REF=
+  IN=u_clkgen/rel_sr[3]_i_1__0/I1 NET=u_clkgen/g_hw.u_mmcm_0[0] DRV=u_clkgen/g_hw.u_mmcm/LOCKED {u_clkgen/g_hw.u_mmcm_0[0]} DRV_REF=MMCME4_ADV clk_gen_p6b

@@ -1,0 +1,7 @@
+ALL_EXPECTATIONS_MET=1 wt_tcp_rx_matches_HEAD=True scen2_commits_compared=66
+  scen0_orig_reproduces_cross_slot_bug = True
+  scen0_fixid_protocol_ok = True
+  scen1_orig_and_fixid_identical_coalesce = True
+  scen2_single_conn_commits_cycle_identical = True
+ORIG scen0 commits: ['97,5,2,20001000', '98,5,4,00003333']
+FIXID scen0 commits: ['97,2,2,20001000', '98,5,4,00003333']

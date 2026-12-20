@@ -1,0 +1,9 @@
+  [PASS] criterion 4: seq_diff[31] + RFC 793 SEQ_LT present; no live old-compare line
+  [PASS] A-source hash guard: rtl/tcp_rx.v == 793761589de8089325c9f2f94986a696e1b198b978bfef341f370d0975a2b9f1
+MUTGEN OK src=D:\p11_isolated\w1_gate_orig_20261220_231509\rtl\tcp_rx.v sha256=793761589de80893 anchor='seq_lt   = seq_diff[31];' x1
+MUTGEN OK ackresp_anchor='(win_ok || seq_lt)' x1
+MUTGEN OUT D:\p11_isolated\w1_gate_orig_20261220_231509\sim\p3sim_rfc\mut\mut_M1.v sha256=e8228734105a21ca changed_lines=[327] ins=0
+MUTGEN OUT D:\p11_isolated\w1_gate_orig_20261220_231509\sim\p3sim_rfc\mut\mut_M2.v sha256=19fff0d01f5b003d changed_lines=[327, 370] ins=1
+MUTGEN OUT D:\p11_isolated\w1_gate_orig_20261220_231509\sim\p3sim_rfc\mut\mut_M3.v sha256=911935ae951f1494 changed_lines=[327] ins=0
+MUTGEN OUT D:\p11_isolated\w1_gate_orig_20261220_231509\sim\p3sim_rfc\mut\mut_M4.v sha256=604318012b5c2c90 changed_lines=[327] ins=0
+  [PASS] A hash guard: RSRC == 793761589de8089325c9f2f94986a696e1b198b978bfef341f370d0975a2b9f1

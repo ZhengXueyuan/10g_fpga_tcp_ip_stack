@@ -1,0 +1,54 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 21:52:01 2026
+# Process ID         : 9720
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_diag_step1/FIX__diag_rr_base
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_diag_step1/FIX__diag_rr_base/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_diag_step1/FIX__diag_rr_base\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 35951 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== A13_PARAM SUMMARY cyc=4200000 stat_retx=4 stat_frames=2222 nconn=8 rto_lim=12207 init_exc=0 persist=0 src_mode=0 tready_mode=0 seed=305419896
+A13_PARAM CONN 0: snd_una=123a2bc4 snd_nxt=123a3178 prcv=123a3178 maxexc=1460 nev=1 step1460=1 starts=278 closed=1 closed_stale=0 maxd=2920 prog=405880 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 1: snd_una=223a2bc4 snd_nxt=223a3178 prcv=223a3178 maxexc=1460 nev=1 step1460=1 starts=278 closed=1 closed_stale=0 maxd=2920 prog=405880 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 2: snd_una=323a2bc4 snd_nxt=323a2bc4 prcv=323a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=1 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 3: snd_una=423a2bc4 snd_nxt=423a2bc4 prcv=423a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=1 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM CONN 4: snd_una=523a2bc4 snd_nxt=523a2bc4 prcv=523a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=0 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 5: snd_una=623a2bc4 snd_nxt=623a2bc4 prcv=623a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=0 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 6: snd_una=723a2bc4 snd_nxt=723a2bc4 prcv=723a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=0 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 7: snd_una=823a2bc4 snd_nxt=823a2bc4 prcv=823a2bc4 maxexc=1460 nev=1 step1460=1 starts=277 closed=0 closed_stale=0 maxd=2920 prog=404420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM_VERDICT PASS nconn=8 cyc=4200000 stat_frames=2222
+A13_PARAM DONE
+A13_PARAM_TXWR max_tx_run=1 max_ones7=1
+DIAG_FRAMES frames=2222 dm_bytes_last=0 len_mm=0 xseq_mm=0 peer_ok=2218 rej_dport=0 rej_plen0=0 rej_oldseq=0 rej_hole=0 rej_rcap=4 m_stab_viol=0 s_stab_viol=0
+DIAG_CONN c=0 una=123a2bc4 nxt=123a3178 prcv=123a3178 infl=1460 snd_wnd=1460 pbuf=2920 pa_winq=0 pa_dirty=1 dly=1248 drain=1748 starts=278
+DIAG_CONN c=1 una=223a2bc4 nxt=223a3178 prcv=223a3178 infl=1460 snd_wnd=1460 pbuf=2920 pa_winq=0 pa_dirty=1 dly=1456 drain=1956 starts=278
+DIAG_CONN c=2 una=323a2bc4 nxt=323a2bc4 prcv=323a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=36 drain=0 starts=277
+DIAG_CONN c=3 una=423a2bc4 nxt=423a2bc4 prcv=423a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=500 drain=0 starts=277
+DIAG_CONN c=4 una=523a2bc4 nxt=523a2bc4 prcv=523a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=692 drain=0 starts=277
+DIAG_CONN c=5 una=623a2bc4 nxt=623a2bc4 prcv=623a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=884 drain=0 starts=277
+DIAG_CONN c=6 una=723a2bc4 nxt=723a2bc4 prcv=723a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=1076 drain=0 starts=277
+DIAG_CONN c=7 una=823a2bc4 nxt=823a2bc4 prcv=823a2bc4 infl=0 snd_wnd=0 pbuf=1460 pa_winq=1460 pa_dirty=1 dly=1268 drain=0 starts=277
+DIAG_DUT rx_state=0 recv_first=1 bank_rdy=00 ack_pend=0 fifo_full=0 retx_active=0 rb_id=2 stat_frames=2222 stat_retx=4
+$finish called at time : 26880016 ns : File "C:/Users/zhxue/AppData/Local/Temp/kimi_a13_diag_step1/tb_a13_diag_gen.v" Line 592
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:14 . Memory (MB): peak = 227.445 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 14784 KB (Peak: 14784 KB), Simulation CPU Usage: 13593 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 21:52:17 2026...

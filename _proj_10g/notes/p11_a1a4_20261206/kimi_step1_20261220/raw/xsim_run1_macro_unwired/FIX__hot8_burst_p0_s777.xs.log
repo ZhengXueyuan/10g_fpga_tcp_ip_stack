@@ -1,0 +1,48 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 21:40:37 2026
+# Process ID         : 5760
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__hot8_burst_p0_s777
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__hot8_burst_p0_s777/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_a13_xsim_step1/work/FIX__hot8_burst_p0_s777\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 36554 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== A13_PARAM SUMMARY cyc=1200000 stat_retx=92 stat_frames=422 nconn=8 rto_lim=16 init_exc=0 persist=0 src_mode=2 tready_mode=1 seed=777
+A13_PARAM CONN 0: snd_una=12384700 snd_nxt=12384cb4 prcv=12384cb4 maxexc=1460 nev=1 step1460=1 starts=193 closed=106 closed_stale=0 maxd=2920 prog=281780 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=106 wrong_sample=0
+A13_PARAM CONN 1: snd_una=22344fd8 snd_nxt=22344fd8 prcv=22344fd8 maxexc=1460 nev=1 step1460=1 starts=14 closed=0 closed_stale=0 maxd=1460 prog=20440 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=1 low_prog=20440 min_prog=50000
+A13_PARAM CONN 2: snd_una=323477c4 snd_nxt=323477c4 prcv=323477c4 maxexc=1460 nev=1 step1460=1 starts=21 closed=1 closed_stale=0 maxd=1460 prog=30660 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM FAIL_REASON conn=2 low_prog=30660 min_prog=50000
+A13_PARAM CONN 3: snd_una=42345b40 snd_nxt=42345b40 prcv=42345b40 maxexc=1460 nev=1 step1460=1 starts=16 closed=0 closed_stale=0 maxd=1460 prog=23360 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=3 low_prog=23360 min_prog=50000
+A13_PARAM CONN 4: snd_una=5234832c snd_nxt=5234832c prcv=5234832c maxexc=1460 nev=1 step1460=1 starts=23 closed=2 closed_stale=0 maxd=1460 prog=33580 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=2 wrong_sample=0
+A13_PARAM FAIL_REASON conn=4 low_prog=33580 min_prog=50000
+A13_PARAM CONN 5: snd_una=623499fc snd_nxt=623499fc prcv=623499fc maxexc=1460 nev=1 step1460=1 starts=27 closed=2 closed_stale=0 maxd=1460 prog=39420 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=2 wrong_sample=0
+A13_PARAM FAIL_REASON conn=5 low_prog=39420 min_prog=50000
+A13_PARAM CONN 6: snd_una=72347210 snd_nxt=72347210 prcv=72347210 maxexc=1460 nev=1 step1460=1 starts=20 closed=0 closed_stale=0 maxd=1460 prog=29200 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM FAIL_REASON conn=6 low_prog=29200 min_prog=50000
+A13_PARAM CONN 7: snd_una=82345b40 snd_nxt=82345b40 prcv=82345b40 maxexc=1460 nev=1 step1460=1 starts=16 closed=1 closed_stale=0 maxd=1460 prog=23360 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=1 wrong_sample=0
+A13_PARAM FAIL_REASON conn=7 low_prog=23360 min_prog=50000
+A13_PARAM_VERDICT FAIL errs=7 nconn=8 cyc=1200000
+A13_PARAM DONE
+$finish called at time : 7680003200 ps : File "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/kimi_step1_20261220/tb_a13_param.v" Line 569
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 21:40:43 2026...

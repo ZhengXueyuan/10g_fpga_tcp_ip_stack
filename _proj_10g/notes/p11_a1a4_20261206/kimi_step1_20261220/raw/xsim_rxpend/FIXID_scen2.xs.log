@@ -1,0 +1,99 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 22:00:12 2026
+# Process ID         : 22888
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen2
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen2/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_rx_pend_step1/FIXID_scen2\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 49786 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+RX_COMMIT cyc=95 id=2 sel=2 val=20001000
+RX_COMMIT cyc=98 id=2 sel=2 val=20001000
+RX_COMMIT cyc=99 id=2 sel=4 val=00002017
+RX_COMMIT cyc=108 id=2 sel=4 val=0000202e
+RX_COMMIT cyc=126 id=2 sel=2 val=20001080
+RX_COMMIT cyc=127 id=2 sel=4 val=0000205c
+RX_COMMIT cyc=142 id=2 sel=4 val=00002073
+RX_COMMIT cyc=150 id=2 sel=2 val=20001100
+RX_COMMIT cyc=151 id=2 sel=4 val=0000208a
+RX_COMMIT cyc=159 id=2 sel=4 val=000020a1
+RX_COMMIT cyc=168 id=2 sel=4 val=000020b8
+RX_COMMIT cyc=180 id=2 sel=4 val=000020cf
+RX_COMMIT cyc=188 id=2 sel=2 val=20001200
+RX_COMMIT cyc=190 id=2 sel=4 val=000020e6
+RX_COMMIT cyc=204 id=2 sel=4 val=000020fd
+RX_COMMIT cyc=237 id=2 sel=2 val=20001300
+RX_COMMIT cyc=239 id=2 sel=4 val=00002142
+RX_COMMIT cyc=254 id=2 sel=4 val=00002159
+RX_COMMIT cyc=285 id=2 sel=2 val=20001400
+RX_COMMIT cyc=286 id=2 sel=4 val=0000219e
+RX_COMMIT cyc=296 id=2 sel=4 val=000021b5
+RX_COMMIT cyc=321 id=2 sel=2 val=20001500
+RX_COMMIT cyc=328 id=2 sel=4 val=000021fa
+RX_COMMIT cyc=331 id=2 sel=4 val=00002211
+RX_COMMIT cyc=367 id=2 sel=2 val=20001600
+RX_COMMIT cyc=369 id=2 sel=4 val=00002256
+RX_COMMIT cyc=378 id=2 sel=4 val=0000226d
+RX_COMMIT cyc=407 id=2 sel=2 val=20001700
+RX_COMMIT cyc=410 id=2 sel=4 val=000022b2
+RX_COMMIT cyc=419 id=2 sel=4 val=000022c9
+RX_COMMIT cyc=449 id=2 sel=2 val=20001800
+RX_COMMIT cyc=450 id=2 sel=4 val=0000230e
+RX_COMMIT cyc=455 id=2 sel=2 val=20001800
+RX_COMMIT cyc=460 id=2 sel=4 val=00002325
+RX_COMMIT cyc=484 id=2 sel=2 val=20001900
+RX_COMMIT cyc=485 id=2 sel=4 val=0000236a
+RX_COMMIT cyc=494 id=2 sel=4 val=00002381
+RX_COMMIT cyc=523 id=2 sel=2 val=20001a00
+RX_COMMIT cyc=540 id=2 sel=4 val=000023dd
+RX_COMMIT cyc=564 id=2 sel=2 val=20001b00
+RX_COMMIT cyc=568 id=2 sel=4 val=00002422
+RX_COMMIT cyc=574 id=2 sel=4 val=00002439
+RX_COMMIT cyc=605 id=2 sel=2 val=20001c00
+RX_COMMIT cyc=606 id=2 sel=4 val=0000247e
+RX_COMMIT cyc=613 id=2 sel=4 val=00002495
+RX_COMMIT cyc=644 id=2 sel=2 val=20001d00
+RX_COMMIT cyc=645 id=2 sel=4 val=000024da
+RX_COMMIT cyc=653 id=2 sel=4 val=000024f1
+RX_COMMIT cyc=685 id=2 sel=2 val=20001e00
+RX_COMMIT cyc=686 id=2 sel=4 val=00002536
+RX_COMMIT cyc=695 id=2 sel=4 val=0000254d
+RX_COMMIT cyc=726 id=2 sel=2 val=20001f00
+RX_COMMIT cyc=729 id=2 sel=4 val=00002592
+RX_COMMIT cyc=742 id=2 sel=4 val=000025a9
+RX_COMMIT cyc=778 id=2 sel=2 val=20002000
+RX_COMMIT cyc=780 id=2 sel=4 val=000025ee
+RX_COMMIT cyc=790 id=2 sel=4 val=00002605
+RX_COMMIT cyc=818 id=2 sel=2 val=20002100
+RX_COMMIT cyc=820 id=2 sel=4 val=0000264a
+RX_COMMIT cyc=826 id=2 sel=4 val=00002661
+RX_COMMIT cyc=855 id=2 sel=2 val=20002200
+RX_COMMIT cyc=858 id=2 sel=4 val=000026a6
+RX_COMMIT cyc=863 id=2 sel=4 val=000026bd
+RX_COMMIT cyc=888 id=2 sel=2 val=20002300
+RX_COMMIT cyc=890 id=2 sel=4 val=00002702
+RX_COMMIT cyc=898 id=2 sel=4 val=00002719
+RX_FINAL scen=2 una_A=20002300 rcv_wnd_A=00004000 snd_wnd_A=00002719
+RX_STATS pass=80 drop_nm=0 drop_ipcsum=0 drop_seq=0
+RX_TB_DONE scen=2
+$finish called at time : 8291200 ps : File "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/kimi_step1_20261220/tb_rx_pend_xconn.v" Line 369
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 22:00:14 2026...

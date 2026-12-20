@@ -1,0 +1,39 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 22:00:22 2026
+# Process ID         : 29048
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_win_tear_step1/ORDER_FIX
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_win_tear_step1/ORDER_FIX/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_win_tear_step1/ORDER_FIX\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 49801 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WT_TRIAL bp=0 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=1 drop_ipcsum=0
+WT_TRIAL bp=1 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=2 drop_ipcsum=0
+WT_TRIAL bp=2 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=3 drop_ipcsum=0
+WT_TRIAL bp=3 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=4 drop_ipcsum=0
+WT_TRIAL bp=4 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=5 drop_ipcsum=0
+WT_TRIAL bp=5 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=6 drop_ipcsum=0
+WT_TRIAL bp=6 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=7 drop_ipcsum=0
+WT_TRIAL bp=7 false_open=0 first_off=-1 final_una=200005b4 final_wnd=00000000 stat_pass=8 drop_ipcsum=0
+WT_TB_DONE
+$finish called at time : 6601600 ps : File "D:/repo/XCKU5PMini/udp_hls_10g/_proj_10g/notes/p11_a1a4_20261206/kimi_step1_20261220/tb_win_tear.v" Line 273
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 22:00:24 2026...

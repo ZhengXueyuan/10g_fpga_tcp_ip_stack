@@ -1,0 +1,882 @@
+{
+  "meta": {
+    "git_head": "84eeeb56d790ae3110669305ab50aa33b34c1f62",
+    "base_spec": "3874e521~1:rtl/tcp_tx_frame.v",
+    "base_bytes": 197362,
+    "fix_spec": "HEAD:rtl/tcp_tx_frame.v",
+    "fix_bytes": 198139,
+    "sha256": {
+      "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\rtl_blobs\\tcp_tx_frame_BASE_3874e521_p1.v": "aee8d23ddb479742b79dde0a53cf95f0ec9025e158ab9416ee44363107248004",
+      "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\rtl_blobs\\tcp_tx_frame_FIX_HEAD.v": "a7cbe0239b48922c7647d3b1819f1fe7d9943211ad918d77cedb71011ea41aea",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\rtl\\tcp_tx_frame.v": "76e4fc4f8312d1995310376d8045f0acd7135fdced7dd2e398e38c472651e1c3",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\rtl\\tcb.v": "d877c6916da408e9184f0f6a712badb2133bf33a6754b7337974e80bce735058",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\rtl\\fifo_sync.v": "c46c52f6aa9a20adda39a6881f25df63054a05ae2783c8556dae1307786478b1",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\rtl\\checksum16.v": "77664edafab9649e3b2315e08e40ae26bbfb3128c1871ae6c83eb225a18bb9d5",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\rtl\\retx_ram.v": "6bb6cf13b951086ffc4bc40191d12f6f646e76a5c46266e5668c56540094993f",
+      "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\kimi_step1_20261220\\tb_a13_param.v": "d88f22884468b1504a0430419808a7e249d1d857eaaaa59fe8841b7514db3763"
+    },
+    "wt_tcp_tx_matches_fix_blob": false
+  },
+  "results": [
+    {
+      "tag": "BASE__anchor_i3_rr_p0",
+      "variant": "BASE",
+      "name": "anchor_i3_rr_p0",
+      "cfg": {
+        "name": "anchor_i3_rr_p0",
+        "NCONN": 4,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 3,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 100000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__anchor_i3_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.81
+    },
+    {
+      "tag": "FIX__anchor_i3_rr_p0",
+      "variant": "FIX",
+      "name": "anchor_i3_rr_p0",
+      "cfg": {
+        "name": "anchor_i3_rr_p0",
+        "NCONN": 4,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 3,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 100000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__anchor_i3_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.54
+    },
+    {
+      "tag": "BASE__clean8_rr_p0",
+      "variant": "BASE",
+      "name": "clean8_rr_p0",
+      "cfg": {
+        "name": "clean8_rr_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "FIX__clean8_rr_p0",
+      "variant": "FIX",
+      "name": "clean8_rr_p0",
+      "cfg": {
+        "name": "clean8_rr_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__clean8_rr_p1",
+      "variant": "BASE",
+      "name": "clean8_rr_p1",
+      "cfg": {
+        "name": "clean8_rr_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_rr_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__clean8_rr_p1",
+      "variant": "FIX",
+      "name": "clean8_rr_p1",
+      "cfg": {
+        "name": "clean8_rr_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_rr_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "BASE__clean8_burst_p0_s101",
+      "variant": "BASE",
+      "name": "clean8_burst_p0_s101",
+      "cfg": {
+        "name": "clean8_burst_p0_s101",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 101,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p0_s101",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.53
+    },
+    {
+      "tag": "FIX__clean8_burst_p0_s101",
+      "variant": "FIX",
+      "name": "clean8_burst_p0_s101",
+      "cfg": {
+        "name": "clean8_burst_p0_s101",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 101,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p0_s101",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__clean8_burst_p1_s101",
+      "variant": "BASE",
+      "name": "clean8_burst_p1_s101",
+      "cfg": {
+        "name": "clean8_burst_p1_s101",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 101,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p1_s101",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.56
+    },
+    {
+      "tag": "FIX__clean8_burst_p1_s101",
+      "variant": "FIX",
+      "name": "clean8_burst_p1_s101",
+      "cfg": {
+        "name": "clean8_burst_p1_s101",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 101,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p1_s101",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__clean8_burst_p0_s202",
+      "variant": "BASE",
+      "name": "clean8_burst_p0_s202",
+      "cfg": {
+        "name": "clean8_burst_p0_s202",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 202,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p0_s202",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__clean8_burst_p0_s202",
+      "variant": "FIX",
+      "name": "clean8_burst_p0_s202",
+      "cfg": {
+        "name": "clean8_burst_p0_s202",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 202,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p0_s202",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.5
+    },
+    {
+      "tag": "BASE__clean8_burst_p1_s202",
+      "variant": "BASE",
+      "name": "clean8_burst_p1_s202",
+      "cfg": {
+        "name": "clean8_burst_p1_s202",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 202,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p1_s202",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "FIX__clean8_burst_p1_s202",
+      "variant": "FIX",
+      "name": "clean8_burst_p1_s202",
+      "cfg": {
+        "name": "clean8_burst_p1_s202",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 202,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p1_s202",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.53
+    },
+    {
+      "tag": "BASE__clean8_burst_p0_s303",
+      "variant": "BASE",
+      "name": "clean8_burst_p0_s303",
+      "cfg": {
+        "name": "clean8_burst_p0_s303",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 303,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p0_s303",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "FIX__clean8_burst_p0_s303",
+      "variant": "FIX",
+      "name": "clean8_burst_p0_s303",
+      "cfg": {
+        "name": "clean8_burst_p0_s303",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 303,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p0_s303",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__clean8_burst_p1_s303",
+      "variant": "BASE",
+      "name": "clean8_burst_p1_s303",
+      "cfg": {
+        "name": "clean8_burst_p1_s303",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 303,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_burst_p1_s303",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__clean8_burst_p1_s303",
+      "variant": "FIX",
+      "name": "clean8_burst_p1_s303",
+      "cfg": {
+        "name": "clean8_burst_p1_s303",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 303,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_burst_p1_s303",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "BASE__hot8_burst_p0_s777",
+      "variant": "BASE",
+      "name": "hot8_burst_p0_s777",
+      "cfg": {
+        "name": "hot8_burst_p0_s777",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 2,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 777,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 20000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__hot8_burst_p0_s777",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "FIX__hot8_burst_p0_s777",
+      "variant": "FIX",
+      "name": "hot8_burst_p0_s777",
+      "cfg": {
+        "name": "hot8_burst_p0_s777",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 2,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 777,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 20000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__hot8_burst_p0_s777",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__clean8_sparse_p1_s888",
+      "variant": "BASE",
+      "name": "clean8_sparse_p1_s888",
+      "cfg": {
+        "name": "clean8_sparse_p1_s888",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 512,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 888,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 20000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__clean8_sparse_p1_s888",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.52
+    },
+    {
+      "tag": "FIX__clean8_sparse_p1_s888",
+      "variant": "FIX",
+      "name": "clean8_sparse_p1_s888",
+      "cfg": {
+        "name": "clean8_sparse_p1_s888",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 16,
+          "A13_CY_MAX": 1200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 512,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 888,
+          "A13_SETTLE_CYC": 20000,
+          "A13_PS_BASE": 64,
+          "A13_PS_MAX": 1024
+        },
+        "min_prog": 20000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__clean8_sparse_p1_s888",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.5
+    },
+    {
+      "tag": "BASE__brto_clean_rr_p0",
+      "variant": "BASE",
+      "name": "brto_clean_rr_p0",
+      "cfg": {
+        "name": "brto_clean_rr_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__brto_clean_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__brto_clean_rr_p0",
+      "variant": "FIX",
+      "name": "brto_clean_rr_p0",
+      "cfg": {
+        "name": "brto_clean_rr_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__brto_clean_rr_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__brto_clean_rr_p1",
+      "variant": "BASE",
+      "name": "brto_clean_rr_p1",
+      "cfg": {
+        "name": "brto_clean_rr_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__brto_clean_rr_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__brto_clean_rr_p1",
+      "variant": "FIX",
+      "name": "brto_clean_rr_p1",
+      "cfg": {
+        "name": "brto_clean_rr_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 0,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 0,
+          "A13_ACK_JIT": 0,
+          "A13_DRAIN_JIT": 0,
+          "A13_SEED": 305419896,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 50000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__brto_clean_rr_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__brto_clean_burst_p0",
+      "variant": "BASE",
+      "name": "brto_clean_burst_p0",
+      "cfg": {
+        "name": "brto_clean_burst_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 4242,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__brto_clean_burst_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.49
+    },
+    {
+      "tag": "FIX__brto_clean_burst_p0",
+      "variant": "FIX",
+      "name": "brto_clean_burst_p0",
+      "cfg": {
+        "name": "brto_clean_burst_p0",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 0,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 4242,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__brto_clean_burst_p0",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "BASE__brto_clean_burst_p1",
+      "variant": "BASE",
+      "name": "brto_clean_burst_p1",
+      "cfg": {
+        "name": "brto_clean_burst_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 4242,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\BASE__brto_clean_burst_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    },
+    {
+      "tag": "FIX__brto_clean_burst_p1",
+      "variant": "FIX",
+      "name": "brto_clean_burst_p1",
+      "cfg": {
+        "name": "brto_clean_burst_p1",
+        "NCONN": 8,
+        "defs": {
+          "A13_RTO_LIM": 12207,
+          "A13_CY_MAX": 4200000,
+          "A13_INIT_EXC": 0,
+          "A13_PERSIST_EN": 1,
+          "A13_SRC_MODE": 1,
+          "A13_GAP_MAX": 64,
+          "A13_TREADY_MODE": 1,
+          "A13_ACK_JIT": 1500,
+          "A13_DRAIN_JIT": 2000,
+          "A13_SEED": 4242,
+          "A13_SETTLE_CYC": 20000
+        },
+        "min_prog": 30000
+      },
+      "wdir": "C:\\Users\\zhxue\\AppData\\Local\\Temp\\kimi_a13_xsim_step1\\work\\FIX__brto_clean_burst_p1",
+      "rc_xv": 1,
+      "status": "INVALID",
+      "why": "xvlog failed rc=1",
+      "wall_s": 0.51
+    }
+  ]
+}

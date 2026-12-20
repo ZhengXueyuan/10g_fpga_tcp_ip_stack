@@ -1,0 +1,104 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 20 22:06:35 2026
+# Process ID         : 30196
+# Current directory  : C:/Users/zhxue/AppData/Local/Temp/kimi_pairorder_step1_v2/BASE_O0__brto_clean_rr_p1
+# Command line       : xsim.exe -log xs.log -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : C:/Users/zhxue/AppData/Local/Temp/kimi_pairorder_step1_v2/BASE_O0__brto_clean_rr_p1/xs.log
+# Journal file       : C:/Users/zhxue/AppData/Local/Temp/kimi_pairorder_step1_v2/BASE_O0__brto_clean_rr_p1\xsim.jou
+# Running On         : xyz-intel
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 265K
+# CPU Frequency      : 3878 MHz
+# CPU Physical cores : 20
+# CPU Logical cores  : 20
+# Host memory        : 68053 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72348 MB
+# Available Virtual  : 50414 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+A13_PARAM CLOSED_STALE cyc=10175 c=0 rb_d=4 dw=1460 cap=1460
+A13_PARAM CLOSED_STALE cyc=10367 c=1 rb_d=5 dw=1460 cap=1460
+A13_PARAM HOLE cyc=10554 c=0 seq=1234111c prcv=12340b68 gap=1460 plen=1460
+A13_PARAM CLOSED_STALE cyc=10559 c=2 rb_d=6 dw=1460 cap=1460
+A13_PARAM HOLE cyc=10746 c=1 seq=2234111c prcv=22340b68 gap=1460 plen=1460
+A13_PARAM CLOSED_STALE cyc=10751 c=3 rb_d=7 dw=1460 cap=1460
+A13_PARAM HOLE cyc=10938 c=2 seq=3234111c prcv=32340b68 gap=1460 plen=1460
+A13_PARAM HOLE cyc=11130 c=3 seq=4234111c prcv=42340b68 gap=1460 plen=1460
+A13_PARAM CLOSED_STALE cyc=14975 c=0 rb_d=4 dw=2920 cap=1460
+A13_PARAM CLOSED_STALE cyc=15167 c=1 rb_d=5 dw=2920 cap=1460
+A13_PARAM HOLE cyc=15354 c=0 seq=123416d0 prcv=12340b68 gap=2920 plen=1460
+A13_PARAM CLOSED_STALE cyc=15359 c=2 rb_d=6 dw=2920 cap=1460
+A13_PARAM HOLE cyc=15546 c=1 seq=223416d0 prcv=22340b68 gap=2920 plen=1460
+A13_PARAM CLOSED_STALE cyc=15551 c=3 rb_d=7 dw=2920 cap=1460
+A13_PARAM HOLE cyc=15738 c=2 seq=323416d0 prcv=32340b68 gap=2920 plen=1460
+A13_PARAM HOLE cyc=15930 c=3 seq=423416d0 prcv=42340b68 gap=2920 plen=1460
+A13_PARAM CLOSED_STALE cyc=19775 c=0 rb_d=4 dw=4380 cap=1460
+A13_PARAM CLOSED_STALE cyc=19967 c=1 rb_d=5 dw=4380 cap=1460
+A13_PARAM HOLE cyc=20154 c=0 seq=12341c84 prcv=12340b68 gap=4380 plen=1460
+A13_PARAM CLOSED_STALE cyc=20159 c=2 rb_d=6 dw=4380 cap=1460
+A13_PARAM HOLE cyc=20346 c=1 seq=22341c84 prcv=22340b68 gap=4380 plen=1460
+A13_PARAM CLOSED_STALE cyc=20351 c=3 rb_d=7 dw=4380 cap=1460
+A13_PARAM HOLE cyc=20538 c=2 seq=32341c84 prcv=32340b68 gap=4380 plen=1460
+A13_PARAM HOLE cyc=20730 c=3 seq=42341c84 prcv=42340b68 gap=4380 plen=1460
+A13_PARAM CLOSED_STALE cyc=24575 c=0 rb_d=4 dw=5840 cap=1460
+A13_PARAM CLOSED_STALE cyc=24767 c=1 rb_d=5 dw=5840 cap=1460
+A13_PARAM HOLE cyc=24954 c=0 seq=12342238 prcv=12340b68 gap=5840 plen=1460
+A13_PARAM CLOSED_STALE cyc=24959 c=2 rb_d=6 dw=5840 cap=1460
+A13_PARAM HOLE cyc=25146 c=1 seq=22342238 prcv=22340b68 gap=5840 plen=1460
+A13_PARAM CLOSED_STALE cyc=25151 c=3 rb_d=7 dw=5840 cap=1460
+A13_PARAM HOLE cyc=25338 c=2 seq=32342238 prcv=32340b68 gap=5840 plen=1460
+A13_PARAM HOLE cyc=25530 c=3 seq=42342238 prcv=42340b68 gap=5840 plen=1460
+A13_PARAM CLOSED_STALE cyc=29375 c=0 rb_d=4 dw=7300 cap=1460
+A13_PARAM CLOSED_STALE cyc=29567 c=1 rb_d=5 dw=7300 cap=1460
+A13_PARAM HOLE cyc=29754 c=0 seq=123427ec prcv=12340b68 gap=7300 plen=1460
+A13_PARAM CLOSED_STALE cyc=29759 c=2 rb_d=6 dw=7300 cap=1460
+A13_PARAM HOLE cyc=29946 c=1 seq=223427ec prcv=22340b68 gap=7300 plen=1460
+A13_PARAM CLOSED_STALE cyc=29951 c=3 rb_d=7 dw=7300 cap=1460
+A13_PARAM HOLE cyc=30138 c=2 seq=323427ec prcv=32340b68 gap=7300 plen=1460
+A13_PARAM HOLE cyc=30330 c=3 seq=423427ec prcv=42340b68 gap=7300 plen=1460
+A13_PARAM CLOSED_STALE cyc=34175 c=0 rb_d=4 dw=8760 cap=1460
+A13_PARAM CLOSED_STALE cyc=34367 c=1 rb_d=5 dw=8760 cap=1460
+A13_PARAM CLOSED_STALE cyc=34559 c=2 rb_d=6 dw=8760 cap=1460
+A13_PARAM CLOSED_STALE cyc=34751 c=3 rb_d=7 dw=8760 cap=1460
+=== A13_PARAM SUMMARY cyc=4200000 stat_retx=0 stat_frames=7008 nconn=8 rto_lim=12207 init_exc=0 persist=1 src_mode=0 tready_mode=0 seed=305419896
+A13_PARAM CONN 0: snd_una=12340b68 snd_nxt=124783f0 prcv=12340b68 maxexc=1276040 nev=874 step1460=874 starts=876 closed=874 closed_stale=873 maxd=1276040 prog=2920 hole_all=873 hole_late=871 max_hgap=1274580 cls_infl=873 cls_dw0=1 wrong_sample=873
+A13_PARAM FAIL_REASON conn=0 closed_stale=873
+A13_PARAM FAIL_REASON conn=0 low_prog=2920 min_prog=23360
+A13_PARAM FAIL_REASON conn=0 hole_late=871
+A13_PARAM FAIL_REASON conn=0 hole_all_clean=873
+A13_PARAM CONN 1: snd_una=22340b68 snd_nxt=224783f0 prcv=22340b68 maxexc=1276040 nev=874 step1460=874 starts=876 closed=874 closed_stale=873 maxd=1276040 prog=2920 hole_all=873 hole_late=871 max_hgap=1274580 cls_infl=873 cls_dw0=1 wrong_sample=874
+A13_PARAM FAIL_REASON conn=1 closed_stale=873
+A13_PARAM FAIL_REASON conn=1 low_prog=2920 min_prog=23360
+A13_PARAM FAIL_REASON conn=1 hole_late=871
+A13_PARAM FAIL_REASON conn=1 hole_all_clean=873
+A13_PARAM CONN 2: snd_una=32340b68 snd_nxt=324783f0 prcv=32340b68 maxexc=1276040 nev=874 step1460=874 starts=876 closed=874 closed_stale=873 maxd=1276040 prog=2920 hole_all=873 hole_late=871 max_hgap=1274580 cls_infl=873 cls_dw0=1 wrong_sample=873
+A13_PARAM FAIL_REASON conn=2 closed_stale=873
+A13_PARAM FAIL_REASON conn=2 low_prog=2920 min_prog=23360
+A13_PARAM FAIL_REASON conn=2 hole_late=871
+A13_PARAM FAIL_REASON conn=2 hole_all_clean=873
+A13_PARAM CONN 3: snd_una=42340b68 snd_nxt=424783f0 prcv=42340b68 maxexc=1276040 nev=874 step1460=874 starts=876 closed=874 closed_stale=873 maxd=1276040 prog=2920 hole_all=873 hole_late=871 max_hgap=1274580 cls_infl=873 cls_dw0=1 wrong_sample=873
+A13_PARAM FAIL_REASON conn=3 closed_stale=873
+A13_PARAM FAIL_REASON conn=3 low_prog=2920 min_prog=23360
+A13_PARAM FAIL_REASON conn=3 hole_late=871
+A13_PARAM FAIL_REASON conn=3 hole_all_clean=873
+A13_PARAM CONN 4: snd_una=524783f0 snd_nxt=524783f0 prcv=524783f0 maxexc=1460 nev=1 step1460=1 starts=876 closed=0 closed_stale=0 maxd=2920 prog=1278960 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 5: snd_una=624783f0 snd_nxt=624783f0 prcv=624783f0 maxexc=1460 nev=1 step1460=1 starts=876 closed=0 closed_stale=0 maxd=2920 prog=1278960 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 6: snd_una=724783f0 snd_nxt=724783f0 prcv=724783f0 maxexc=1460 nev=1 step1460=1 starts=876 closed=0 closed_stale=0 maxd=2920 prog=1278960 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM CONN 7: snd_una=824783f0 snd_nxt=824783f0 prcv=824783f0 maxexc=1460 nev=1 step1460=1 starts=876 closed=0 closed_stale=0 maxd=2920 prog=1278960 hole_all=0 hole_late=0 max_hgap=0 cls_infl=0 cls_dw0=0 wrong_sample=0
+A13_PARAM_VERDICT FAIL errs=16 nconn=8 cyc=4200000
+A13_PARAM DONE
+A13_PARAM_TXWR max_tx_run=1 max_ones7=1
+$finish called at time : 26880016 ns : File "C:/Users/zhxue/AppData/Local/Temp/kimi_pairorder_step1_v2/tb_a13_po_gen.v" Line 605
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:14 . Memory (MB): peak = 227.367 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 14768 KB (Peak: 14768 KB), Simulation CPU Usage: 14046 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 22:06:50 2026...
