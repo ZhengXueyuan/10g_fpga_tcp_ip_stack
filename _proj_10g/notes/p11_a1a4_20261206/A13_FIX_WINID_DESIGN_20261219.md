@@ -311,5 +311,10 @@
 | 0x68 | ExplorePostRoutePhysOpt | AreaOptimized_high | −0.951 | 13341 | TIMING_FAIL |
 
 ⇒ 九臂里**两个过全局门**（0x63 / 0x66），都倒在 TCB 族门（0.048 / 0.044 vs 0.049）。未放宽任何门、未烧板；
-板现态 = 0x5C（2026-12-19 12:22 烧录）。0x63/0x66 位流已保全在 `bits/`（sha 锚在各 `SHA256_0x63/0x66.txt`）。
-**待用户裁定**：后续路线（继续试臂 / 放宽某一臂族门 / 停）。
+板现态 = 0x5C（2026-12-19 12:22 烧录）。0x63/0x66 位流已保全在 `bits/`（sha 锚各 `SHA256_0x63/0x66.txt`）。
+
+- **用户裁定（2026-12-20 10:58）**：**继续试策略臂** ⇒
+  **0x69 = 同 RTL + `Performance_ExplorePostRoutePhysOpt` impl + 默认 synth 策略**
+  （bat 里 `set P11_SYNTH_STRATEGY=` 留空 ⇒ build tcl 跳过 `set_property strategy` ⇒
+  `Vivado Synthesis Defaults`；synth 维度未试过的第五档）；BID 0x69；
+  入口 `run_build_0x69_winid_exploreprpo_synthdef.bat`；判据同前。
