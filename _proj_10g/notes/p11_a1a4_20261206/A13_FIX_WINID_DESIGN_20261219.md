@@ -318,3 +318,16 @@
   （bat 里 `set P11_SYNTH_STRATEGY=` 留空 ⇒ build tcl 跳过 `set_property strategy` ⇒
   `Vivado Synthesis Defaults`；synth 维度未试过的第五档）；BID 0x69；
   入口 `run_build_0x69_winid_exploreprpo_synthdef.bat`；判据同前。
+
+### 0x69 结果（12:51 完成）→ **TIMING_FAIL：WNS −0.330 / setup 失败 6595**
+
+- 默认 synth（`synth_design` 无 directive）；impl 同 0x63。
+- Design Timing Summary：`WNS −0.330 / setup 失败 6595`；`WHS +0.003 / hold 0 / PW 0`；
+  `P7B_TIMING_GATE = FAIL`。位流改名隔离 `.TIMING_FAIL`（未烧）；报告在 impl_1，下轮开工前归档。
+- **十臂（0x60–0x69）策略扫描结束**：仅 0x63（全局 +0.046，族 0.048 差 1 ps）与 0x66
+  （全局 +0.025，族 D 0.044 差 5 ps）过全局门；均未过 TCB 族门。未放宽任何门、未烧板；板 = 0x5C。
+- **用户中途指示（2026-12-20 ~11:4x）**：「**实在不行就把hls部分重写了**」
+  ⇒ 策略维度收束，转 HLS（`u_hls` = udp_echo 慢路径）重写方向。
+  体量（0x34 util_hier，现构型近似）：`u_hls` 27,942 LUT / 23,181 FF / 11 RAMB36 + 54 RAMB18
+  = 全身 ≈20% LUT / 21% FF；**不在任何 setup 关键路径上**（0x63 报告里 u_hls 只出现在
+  hold 0.010 路径）；route 报拥塞级 5（32×32）。重写目标 = 减面积/拥塞（+ 可顺手修 A5/A7/A9/A10）。
