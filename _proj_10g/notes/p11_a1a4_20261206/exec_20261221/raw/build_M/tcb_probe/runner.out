@@ -1,0 +1,34 @@
+RUN_TCB_PROBE dcp=D:\p11_isolated\artifacts\M_0x6A_20261221_005705\wrapper_p4_routed.dcp
+RUN_TCB_PROBE out=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\build_M\tcb_probe
+RUN_TCB_PROBE log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\build_M\tcb_probe\tcb_fullset_probe.log
+RUN_TCB_PROBE timeout_s=2400.0
+RUN_TCB_PROBE cmd=cmd /c C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat -mode batch -source D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\tcb_fullset_probe.tcl -nojournal -nolog
+RUN_TCB_PROBE rc=0 wall_s=238.6 timed_out=0
+TCB_FULLSET_PROBE = START
+TCB_FULLSET_DCP = D:\p11_isolated\artifacts\M_0x6A_20261221_005705\wrapper_p4_routed.dcp
+TCB_FULLSET_OPEN_CHECKPOINT = OK
+TCB_FULLSET_EXPECTED stack_base=2176 total_base=4352 basis=2stacks_16slots_7fields
+TCB_FULLSET_INSTANCE u_tcb present=1
+TCB_FULLSET_INSTANCE u_tcb2 present=1
+TCB_FULLSET_CENSUS u_tcb status=ok u_tcb/rcv_nxt_r_reg=512 u_tcb/rcv_wnd_r_reg=256 u_tcb/snd_nxt_r_reg=512 u_tcb/snd_una_r_reg=512 u_tcb/snd_wnd_r_reg=256 u_tcb/state_r_reg=64 u_tcb/win_inflight_reg=16 u_tcb/win_open_reg=1 u_tcb/win_wnd_eff_reg=16 u_tcb/wscale_r_reg=64
+TCB_FULLSET_CENSUS u_tcb2 status=ok u_tcb2/rcv_nxt_r_reg=512 u_tcb2/rcv_wnd_r_reg=256 u_tcb2/snd_nxt_r_reg=512 u_tcb2/snd_una_r_reg=512 u_tcb2/snd_wnd_r_reg=256 u_tcb2/state_r_reg=64 u_tcb2/win_open_reg=1 u_tcb2/wscale_r_reg=64
+TCB_FULLSET u_tcb CE n_pins=2176 setup_min=-0.224000 setup_fail_endpoints=434 hold_min=0.409000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb D n_pins=2176 setup_min=-0.163000 setup_fail_endpoints=41 hold_min=0.206000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb2 CE n_pins=2176 setup_min=-0.278000 setup_fail_endpoints=1824 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb2 D n_pins=2176 setup_min=-0.256000 setup_fail_endpoints=202 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL CE n_pins=4352 setup_min=-0.278000 setup_fail_endpoints=2258 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL D n_pins=4352 setup_min=-0.256000 setup_fail_endpoints=243 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL ALL n_pins=8704 setup_min=-0.278000 setup_fail_endpoints=2501 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=8704 delta_pins=0 na=0
+TCB_FULLSET_TCB_CE_MIN = -0.278000
+TCB_FULLSET_TCB_D_MIN = -0.256000
+TCB_FULLSET_TCB_MIN = -0.278000
+TCB_FULLSET_GLOBAL_WNS = -0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_GLOBAL_HOLD_MIN = 0.009000
+TCB_FULLSET_DP_GROUP_WNS = -0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_COVERAGE tcb_ce_min=-0.278000 tcb_d_min=-0.256000 global_wns=-0.278000 diff_ce_minus_global=0.000000 tol=0.001 suspect=0 global_worst_is_tcb=1 global_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C global_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE global_wns_lvl=20 dp_group_wns=-0.278000 dp_worst_is_tcb=1
+COVERAGE_GAP_SUSPECT = 0 tcb_ce_min=-0.278000 global_wns=-0.278000 diff=0.000000 tol=0.001 global_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C global_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE global_wns_lvl=20 global_worst_is_tcb=1
+COVERAGE_GAP_SUSPECT_DP = 0 tcb_ce_min=-0.278000 dp_group_wns=-0.278000 diff=0.000000 tol=0.001 dp_worst_is_tcb=1 dp_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dp_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE
+TCB_FULLSET_NA_FLAG = 0
+TCB_FULLSET_VERDICT = COMPLETE
+TCB_FULLSET_DONE = 1
+EXIT=0

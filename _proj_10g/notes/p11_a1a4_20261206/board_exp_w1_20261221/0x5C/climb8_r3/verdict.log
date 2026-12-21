@@ -1,0 +1,17 @@
+BOARD_A13_VERDICT FAIL
+  REASON conn id=0 mism=4761807
+  REASON conn id=2 mism=4779104
+  REASON conn id=3 mism=4833074
+  REASON conn id=4 mism=4821010
+  REASON conn id=5 mism=4698198
+  REASON conn id=6 mism=4789297
+  REASON conn id=7 mism=4747611
+  REASON MULTI_SUM mism=33430101
+  REASON climb conn 8080->33146 max_exc=207320 > cap=2920
+  REASON climb conn 8080->33176 max_exc=195640 > cap=2920
+  REASON climb conn 8080->33190 max_exc=195640 > cap=2920
+  REASON climb conn 8080->33192 max_exc=204400 > cap=2920
+  REASON climb conn 8080->33194 max_exc=186880 > cap=2920
+  REASON climb conn 8080->33202 max_exc=205860 > cap=2920
+  REASON climb conn 8080->33210 max_exc=186880 > cap=2920
+  SUMMARY conns=8 tcpdump_captured=3659370 tcpdump_dropped=0 max_climb_conn=8 max_exc_cap=2920 note=ignore MULTI_SUM ok/err and sink rc per A3_FINDINGS_1.2

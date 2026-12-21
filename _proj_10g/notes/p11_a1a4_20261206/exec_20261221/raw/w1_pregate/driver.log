@@ -1,0 +1,54 @@
+[2026-12-20 23:43:51] PHASE = setup_clones
+[2026-12-20 23:43:51] CLONE 30d720656f6c -> D:\p11_isolated\w1_gate_orig_20261220_234351
+[2026-12-20 23:44:03] CLONE 30d720656f6c -> D:\p11_isolated\w1_gate_w1_20261220_234351
+[2026-12-20 23:44:16] PHASE = pregate_rfcseq_orig
+[2026-12-20 23:44:16] STEP_BEGIN rfcseq_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351\sim\p3sim_rfc
+[2026-12-20 23:45:36] STEP_END rfcseq_orig rc=0 wall=80.6s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\rfcseq_orig.console.log
+[2026-12-20 23:45:36] GATE_RESULT rfcseq_orig rc=0 sentinel_hits=0
+[2026-12-20 23:45:36] PHASE = pregate_rfcseq_w1
+[2026-12-20 23:45:37] STEP_BEGIN rfcseq_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351\sim\p3sim_rfc
+[2026-12-20 23:46:56] STEP_END rfcseq_w1 rc=0 wall=79.1s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\rfcseq_w1.console.log
+[2026-12-20 23:46:56] GATE_RESULT rfcseq_w1 rc=0 sentinel_hits=0
+[2026-12-20 23:46:56] PHASE = pregate_tx_ovl_orig
+[2026-12-20 23:46:56] STEP_BEGIN tx_ovl_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351\sim\p7b_stagec_tx
+[2026-12-20 23:46:56] STEP_END tx_ovl_orig rc=1 wall=0.5s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\tx_ovl_orig.console.log
+[2026-12-20 23:46:56] GATE_RESULT tx_ovl_orig rc=1 sentinel_hits=0
+[2026-12-20 23:46:56] PHASE = pregate_tx_ovl_w1
+[2026-12-20 23:46:56] STEP_BEGIN tx_ovl_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351\sim\p7b_stagec_tx
+[2026-12-20 23:46:57] STEP_END tx_ovl_w1 rc=1 wall=0.5s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\tx_ovl_w1.console.log
+[2026-12-20 23:46:57] GATE_RESULT tx_ovl_w1 rc=1 sentinel_hits=0
+[2026-12-20 23:46:57] PHASE = pregate_cfg_hold_orig
+[2026-12-20 23:46:57] STEP_BEGIN cfg_hold_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351\sim\cfg_hold
+[2026-12-20 23:47:01] STEP_END cfg_hold_orig rc=0 wall=3.8s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\cfg_hold_orig.console.log
+[2026-12-20 23:47:01] GATE_RESULT cfg_hold_orig rc=0 sentinel_hits=0
+[2026-12-20 23:47:01] PHASE = pregate_cfg_hold_w1
+[2026-12-20 23:47:01] STEP_BEGIN cfg_hold_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351\sim\cfg_hold
+[2026-12-20 23:47:05] STEP_END cfg_hold_w1 rc=0 wall=3.7s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\cfg_hold_w1.console.log
+[2026-12-20 23:47:05] GATE_RESULT cfg_hold_w1 rc=0 sentinel_hits=0
+[2026-12-20 23:47:05] PHASE = pregate_sndwnd_orig
+[2026-12-20 23:47:05] STEP_BEGIN sndwnd_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351\sim\p3sim_sw
+[2026-12-20 23:47:47] STEP_END sndwnd_orig rc=0 wall=42.5s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\sndwnd_orig.console.log
+[2026-12-20 23:47:47] GATE_RESULT sndwnd_orig rc=0 sentinel_hits=0
+[2026-12-20 23:47:47] PHASE = pregate_sndwnd_w1
+[2026-12-20 23:47:48] STEP_BEGIN sndwnd_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351\sim\p3sim_sw
+[2026-12-20 23:48:30] STEP_END sndwnd_w1 rc=0 wall=42.9s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\sndwnd_w1.console.log
+[2026-12-20 23:48:30] GATE_RESULT sndwnd_w1 rc=0 sentinel_hits=0
+[2026-12-20 23:48:30] PHASE = pregate_p3sim_orig
+[2026-12-20 23:48:31] STEP_BEGIN p3sim_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351\sim\p3sim
+[2026-12-20 23:48:41] STEP_END p3sim_orig rc=1 wall=10.1s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\p3sim_orig.console.log
+[2026-12-20 23:48:41] GATE_RESULT p3sim_orig rc=1 sentinel_hits=0
+[2026-12-20 23:48:41] PHASE = pregate_p3sim_w1
+[2026-12-20 23:48:41] STEP_BEGIN p3sim_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351\sim\p3sim
+[2026-12-20 23:48:51] STEP_END p3sim_w1 rc=1 wall=10.2s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\p3sim_w1.console.log
+[2026-12-20 23:48:51] GATE_RESULT p3sim_w1 rc=1 sentinel_hits=0
+[2026-12-20 23:48:51] PHASE = pregate_matrix_orig
+[2026-12-20 23:48:51] STEP_BEGIN matrix_orig cwd=D:\p11_isolated\w1_gate_orig_20261220_234351
+[2026-12-21 00:21:27] STEP_END matrix_orig rc=1 wall=1955.3s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\matrix_orig.console.log
+[2026-12-21 00:21:27] GATE_RESULT matrix_orig rc=1 gates=0 sentinel_hits=0
+[2026-12-21 00:21:27] PHASE = pregate_matrix_w1
+[2026-12-21 00:21:27] STEP_BEGIN matrix_w1 cwd=D:\p11_isolated\w1_gate_w1_20261220_234351
+[2026-12-21 00:53:25] STEP_END matrix_w1 rc=1 wall=1917.9s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\w1_pregate\matrix_w1.console.log
+[2026-12-21 00:53:25] GATE_RESULT matrix_w1 rc=1 gates=0 sentinel_hits=0
+[2026-12-21 00:53:25] PREGATE_SUMMARY proceed_to_M=False blockers=['tx_ovl_w1 rc=1 != 0', 'tx_ovl_orig rc=1 != 0', 'matrix_orig rc=1 != 0 (baseline not clean; examine before proceeding)', 'matrix_w1 rc=1 != 0', 'matrix gate count != 41 (orig=0 w1=0)'] new_failed=[] orig_failed=[]
+[2026-12-21 00:53:25] PHASE = PREGATE_DONE_STOP
+EXIT=0

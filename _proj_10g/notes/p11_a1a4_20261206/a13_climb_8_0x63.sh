@@ -5,7 +5,7 @@ B=/tmp/p7b_biz
 D=/home/a/p11_bench/a13climb8_$(date +%Y%m%d_%H%M%S)
 mkdir -p "$D"
 echo "=== A13CLIMB8 BEGIN $(date) dir=$D ==="
-NW=98 EXPECT_BID=0x00000063 UNIMPL_ADDR=0x1B8 bash $B/p7b_snap.sh id | tail -2; echo "ID_RC=$?"
+NW=98 EXPECT_BID=0x00000063 UNIMPL_ADDR=0x1B8 bash $B/p7b_snap.sh id > "$D/id.txt" 2>&1; IDRC=$?; tail -2 "$D/id.txt"; echo "ID_RC=$IDRC"; [ "$IDRC" -eq 0 ] || { echo "ID_FAIL_ABORT"; exit 4; }
 ip netns exec nsa tcpdump -i enp1s0f1np1 -s 96 -w "$D/a.pcap" "tcp port 8080" > "$D/tcpdump.log" 2>&1 &
 TP=$!
 sleep 1

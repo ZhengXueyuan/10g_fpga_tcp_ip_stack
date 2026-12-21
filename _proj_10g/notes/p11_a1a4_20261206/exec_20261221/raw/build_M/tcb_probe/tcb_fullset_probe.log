@@ -1,0 +1,714 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 02:20:54 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\tcb_fullset_probe.tcl}
+# proc tcb_oneline {s} {
+#     set t [string map [list "\n" " " "\r" " " "\t" " "] $s]
+#     return $t
+# }
+# proc tcb_sanitize {s} {
+#     set t [string map [list "\n" " " "\r" " " "\t" " "] $s]
+#     regsub -all {\s+} $t "_" t
+#     regsub -all {[^A-Za-z0-9_.:/=-]} $t "_" t
+#     if {[string length $t] > 240} {
+#         set t [string range $t 0 239]
+#     }
+#     return $t
+# }
+# proc tcb_fmt {v} {
+#     if {$v eq ""} { return "NA" }
+#     if {![string is double -strict $v]} { return "NA" }
+#     return [format "%.6f" [expr {double($v)}]]
+# }
+# proc tcb_path_props {plist} {
+#     if {[llength $plist] == 0} {
+#         return [list 0 "" "" "" "" "no_timing_path"]
+#     }
+#     set path [lindex $plist 0]
+#     if {[catch {
+#         set sl [string trim [get_property SLACK $path]]
+#         set sp [string trim [get_property STARTPOINT_PIN $path]]
+#         set ep [string trim [get_property ENDPOINT_PIN $path]]
+#         set lv [string trim [get_property LOGIC_LEVELS $path]]
+#     } err]} {
+#         return [list 0 "" "" "" "" "property_error:[tcb_sanitize $err]"]
+#     }
+#     if {$sl eq "" || ![string is double -strict $sl]} {
+#         return [list 0 "" "" "" "" "bad_slack:[tcb_sanitize $sl]"]
+#     }
+#     return [list 1 $sl $sp $ep $lv ""]
+# }
+# proc tcb_q_worst {pins delay_type} {
+#     if {[catch {set plist [get_timing_paths -to $pins -delay_type $delay_type -max_paths 1]} err]} {
+#         return [list 0 "" "" "" "" "query_error:[tcb_sanitize $err]"]
+#     }
+#     return [tcb_path_props $plist]
+# }
+# proc tcb_q_fail {pins delay_type maxfail} {
+#     if {[catch {set flist [get_timing_paths -to $pins -delay_type $delay_type -slack_lesser_than 0.0 -max_paths $maxfail]} err]} {
+#         return [list 0 "" 0 "query_error:[tcb_sanitize $err]"]
+#     }
+#     set n [llength $flist]
+#     set trunc 0
+#     if {$n >= $maxfail} { set trunc 1 }
+#     return [list 1 $n $trunc ""]
+# }
+# proc tcb_q_top {pins delay_type topn} {
+#     set out {}
+#     if {[catch {set plist [get_timing_paths -to $pins -delay_type $delay_type -max_paths $topn -sort_by slack]} err]} {
+#         lappend out [list 0 "" "" "" "" "query_error:[tcb_sanitize $err]"]
+#         return $out
+#     }
+#     set np [llength $plist]
+#     for {set k 0} {$k < $np} {incr k} {
+#         set path [lindex $plist $k]
+#         if {[catch {
+#             set sl [string trim [get_property SLACK $path]]
+#             set sp [string trim [get_property STARTPOINT_PIN $path]]
+#             set ep [string trim [get_property ENDPOINT_PIN $path]]
+#             set lv [string trim [get_property LOGIC_LEVELS $path]]
+#         } err]} {
+#             lappend out [list 0 "" "" "" "" "property_error:[tcb_sanitize $err]"]
+#             continue
+#         }
+#         if {$sl eq "" || ![string is double -strict $sl]} {
+#             lappend out [list 0 "" "" "" "" "bad_slack:[tcb_sanitize $sl]"]
+#             continue
+#         }
+#         lappend out [list 1 $sl $sp $ep $lv ""]
+#     }
+#     return $out
+# }
+# proc tcb_na_result {reason} {
+#     return [list 0 "NA" "NA" 0 "NA" "NA" 0 1 $reason "" "" "" "" "" "" ""]
+# }
+# proc tcb_do_query {pins expected_base maxfail} {
+#     set n [llength $pins]
+#     if {$n == 0} {
+#         return [tcb_na_result "no_pins"]
+#     }
+#     set na 0
+#     set reasons {}
+#     if {$n < $expected_base} {
+#         set na 1
+#         lappend reasons "pin_count_below_expected:${n}_lt_${expected_base}"
+#     }
+# 
+#     lassign [tcb_q_worst $pins max] s_ok s_sl s_sp s_ep s_lv s_err
+#     if {!$s_ok} {
+#         set s_sl "NA"; set s_sp ""; set s_ep ""; set s_lv ""
+#         set na 1
+#         lappend reasons "setup_worst:$s_err"
+#     }
+#     lassign [tcb_q_fail $pins max $maxfail] sf_ok s_fn s_ft s_ferr
+#     if {!$sf_ok} {
+#         set s_fn "NA"; set s_ft 0
+#         set na 1
+#         lappend reasons "setup_fail:$s_ferr"
+#     } elseif {$s_ft} {
+#         set na 1
+#         lappend reasons "setup_fail_truncated_at_$maxfail"
+#     }
+# 
+#     lassign [tcb_q_worst $pins min] h_ok h_sl h_sp h_ep h_lv h_err
+#     if {!$h_ok} {
+#         set h_sl "NA"; set h_sp ""; set h_ep ""; set h_lv ""
+#         set na 1
+#         lappend reasons "hold_worst:$h_err"
+#     }
+#     lassign [tcb_q_fail $pins min $maxfail] hf_ok h_fn h_ft h_ferr
+#     if {!$hf_ok} {
+#         set h_fn "NA"; set h_ft 0
+#         set na 1
+#         lappend reasons "hold_fail:$h_ferr"
+#     } elseif {$h_ft} {
+#         set na 1
+#         lappend reasons "hold_fail_truncated_at_$maxfail"
+#     }
+# 
+#     set reason ""
+#     if {[llength $reasons] > 0} {
+#         set reason [join $reasons ";"]
+#     }
+#     return [list $n $s_sl $s_fn $s_ft $h_sl $h_fn $h_ft $na $reason \
+#                  $s_sp $s_ep $s_lv $h_sp $h_ep $h_lv]
+# }
+# proc tcb_report_set {stack pin pat expected_base maxfail topn} {
+#     set pins_ok 1
+#     set pins ""
+#     if {[catch {set pins [get_pins -hier -quiet -regexp $pat]} perr]} {
+#         set pins_ok 0
+#         set r [tcb_na_result "pin_query_error:[tcb_sanitize $perr]"]
+#     } else {
+#         set r [tcb_do_query $pins $expected_base $maxfail]
+#     }
+#     lassign $r n s_sl s_fn s_ft h_sl h_fn h_ft na reason s_sp s_ep s_lv h_sp h_ep h_lv
+#     puts [format "TCB_FULLSET %s %s n_pins=%d setup_min=%s setup_fail_endpoints=%s hold_min=%s hold_fail_endpoints=%s setup_truncated=%s hold_truncated=%s expected_base=%d delta_pins=%d na=%d" \
+#         $stack $pin $n [tcb_fmt $s_sl] $s_fn [tcb_fmt $h_sl] $h_fn $s_ft $h_ft $expected_base [expr {$n - $expected_base}] $na]
+#     if {$na} {
+#         set rtxt $reason
+#         if {$rtxt eq ""} { set rtxt "na" }
+#         puts [format "TCB_FULLSET_NA %s %s n_pins=%d reason=%s" $stack $pin $n $rtxt]
+#     }
+#     if {$pins_ok && $n > 0} {
+#         if {[string is double -strict $s_sl]} {
+#             puts "TCB_FULLSET_WORST $stack $pin SETUP slack=[tcb_fmt $s_sl] src=$s_sp dst=$s_ep lvl=$s_lv"
+#         }
+#         if {[string is double -strict $h_sl]} {
+#             puts "TCB_FULLSET_WORST $stack $pin HOLD slack=[tcb_fmt $h_sl] src=$h_sp dst=$h_ep lvl=$h_lv"
+#         }
+#         set tops [tcb_q_top $pins max $topn]
+#         set rank 0
+#         foreach t $tops {
+#             incr rank
+#             lassign $t tok tsl tsp tep tlv terr
+#             if {$tok} {
+#                 puts "TCB_FULLSET_TOP $stack $pin SETUP rank=$rank slack=[tcb_fmt $tsl] src=$tsp dst=$tep lvl=$tlv"
+#             } else {
+#                 puts "TCB_FULLSET_TOP $stack $pin SETUP rank=$rank slack=NA err=$terr"
+#             }
+#         }
+#     }
+#     return $r
+# }
+# proc tcb_report_field {stack field pin pat expected_base maxfail} {
+#     set pins_ok 1
+#     set pins ""
+#     if {[catch {set pins [get_pins -hier -quiet -regexp $pat]} perr]} {
+#         set pins_ok 0
+#         set r [tcb_na_result "pin_query_error:[tcb_sanitize $perr]"]
+#     } else {
+#         set r [tcb_do_query $pins $expected_base $maxfail]
+#     }
+#     lassign $r n s_sl s_fn s_ft h_sl h_fn h_ft na reason s_sp s_ep s_lv h_sp h_ep h_lv
+#     puts [format "TCB_FULLSET_FIELD %s %s %s n_pins=%d setup_min=%s setup_fail_endpoints=%s hold_min=%s hold_fail_endpoints=%s setup_truncated=%s hold_truncated=%s expected_base=%d delta_pins=%d na=%d" \
+#         $stack $field $pin $n [tcb_fmt $s_sl] $s_fn [tcb_fmt $h_sl] $h_fn $s_ft $h_ft $expected_base [expr {$n - $expected_base}] $na]
+#     if {$na} {
+#         set rtxt $reason
+#         if {$rtxt eq ""} { set rtxt "na" }
+#         puts [format "TCB_FULLSET_FIELD_NA %s %s %s n_pins=%d reason=%s" $stack $field $pin $n $rtxt]
+#     }
+#     if {$pins_ok && $n > 0 && [string is double -strict $s_sl]} {
+#         puts "TCB_FULLSET_FIELD_WORST $stack $field $pin SETUP slack=[tcb_fmt $s_sl] src=$s_sp dst=$s_ep lvl=$s_lv"
+#     }
+#     return $r
+# }
+# proc tcb_report_total {pinlabel pat expected_base maxfail} {
+#     set pins_ok 1
+#     set pins ""
+#     if {[catch {set pins [get_pins -hier -quiet -regexp $pat]} perr]} {
+#         set pins_ok 0
+#         set r [tcb_na_result "pin_query_error:[tcb_sanitize $perr]"]
+#     } else {
+#         set r [tcb_do_query $pins $expected_base $maxfail]
+#     }
+#     lassign $r n s_sl s_fn s_ft h_sl h_fn h_ft na reason s_sp s_ep s_lv h_sp h_ep h_lv
+#     puts [format "TCB_FULLSET_TOTAL ALL %s n_pins=%d setup_min=%s setup_fail_endpoints=%s hold_min=%s hold_fail_endpoints=%s setup_truncated=%s hold_truncated=%s expected_base=%d delta_pins=%d na=%d" \
+#         $pinlabel $n [tcb_fmt $s_sl] $s_fn [tcb_fmt $h_sl] $h_fn $s_ft $h_ft $expected_base [expr {$n - $expected_base}] $na]
+#     if {$na} {
+#         set rtxt $reason
+#         if {$rtxt eq ""} { set rtxt "na" }
+#         puts [format "TCB_FULLSET_TOTAL_NA ALL %s n_pins=%d reason=%s" $pinlabel $n $rtxt]
+#     }
+#     if {$pins_ok && $n > 0} {
+#         if {[string is double -strict $s_sl]} {
+#             puts "TCB_FULLSET_TOTAL_WORST ALL $pinlabel SETUP slack=[tcb_fmt $s_sl] src=$s_sp dst=$s_ep lvl=$s_lv"
+#         }
+#         if {[string is double -strict $h_sl]} {
+#             puts "TCB_FULLSET_TOTAL_WORST ALL $pinlabel HOLD slack=[tcb_fmt $h_sl] src=$h_sp dst=$h_ep lvl=$h_lv"
+#         }
+#     }
+#     return $r
+# }
+# proc tcb_main {} {
+#     puts "TCB_FULLSET_PROBE = START"
+#     puts "TCB_FULLSET_TCL_PATCHLEVEL = [info patchlevel]"
+#     set fopc [info commands foreach_in_coll*]
+#     puts "TCB_FULLSET_FOREACH_IN_COLLECTION_COUNT = [llength $fopc]"
+# 
+#     # ---- resolve DCP path (env P11_STA_DCP primary; argv[0] overrides) ----
+#     set dcp ""
+#     if {[info exists ::env(P11_STA_DCP)] && [string trim $::env(P11_STA_DCP)] ne ""} {
+#         set dcp [string trim $::env(P11_STA_DCP)]
+#     }
+#     if {[info exists argv] && [llength $argv] > 0} {
+#         set a [string trim [lindex $argv 0]]
+#         if {$a ne ""} {
+#             if {$dcp ne "" && $a ne $dcp} {
+#                 puts "TCB_FULLSET_NOTE argv_overrides_env = 1"
+#             }
+#             set dcp $a
+#         }
+#     }
+#     if {$dcp eq ""} {
+#         puts "TCB_FULLSET_DCP_MISSING"
+#         puts "TCB_FULLSET_ERROR = P11_STA_DCP env not set and no positional arg"
+#         puts "TCB_FULLSET_VERDICT = ERROR"
+#         return 2
+#     }
+#     if {![file exists $dcp]} {
+#         puts "TCB_FULLSET_DCP_MISSING"
+#         puts "TCB_FULLSET_ERROR = DCP_NOT_FOUND path=$dcp"
+#         puts "TCB_FULLSET_VERDICT = ERROR"
+#         return 2
+#     }
+#     puts "TCB_FULLSET_DCP = $dcp"
+#     if {[catch {open_checkpoint $dcp} err]} {
+#         puts "TCB_FULLSET_ERROR = open_checkpoint_failed:[tcb_oneline $err]"
+#         puts "TCB_FULLSET_VERDICT = ERROR"
+#         return 1
+#     }
+#     puts "TCB_FULLSET_OPEN_CHECKPOINT = OK"
+# 
+#     # ---- profile geometry (rtl/tcb.v N=16 slots x 7 field arrays) ----
+#     set stacks {u_tcb u_tcb2}
+#     set fields {rcv_nxt 32 snd_nxt 32 snd_una 32 rcv_wnd 16 snd_wnd 16 state 4 wscale 4}
+#     set field_re "rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r"
+#     set slots 16
+#     set maxfail 50000
+#     set tol 0.001
+#     set stack_expected 0
+#     foreach {fname width} $fields {
+#         incr stack_expected [expr {$slots * $width}]
+#     }
+#     set total_expected [expr {2 * $stack_expected}]
+#     puts "TCB_FULLSET_EXPECTED stack_base=$stack_expected total_base=$total_expected basis=2stacks_16slots_7fields"
+# 
+#     # ---- instance presence ----
+#     foreach stack $stacks {
+#         set present 0
+#         if {![catch {set ic [get_cells -hier -quiet -regexp [format {^%s$} $stack]]} cerr]} {
+#             if {[llength $ic] > 0} { set present 1 }
+#         }
+#         if {!$present} {
+#             if {![catch {set ic2 [get_cells -hier -quiet -regexp [format {^%s/} $stack]]} cerr2]} {
+#                 if {[llength $ic2] > 0} { set present 1 }
+#             }
+#         }
+#         puts [format "TCB_FULLSET_INSTANCE %s present=%d" $stack $present]
+#     }
+# 
+#     # ---- sequential-cell census under each TCB instance (naming diagnostic) ----
+#     foreach stack $stacks {
+#         set cstat "ok"
+#         set ctxt ""
+#         if {[catch {
+#             set cpins [get_pins -hier -quiet -regexp [format {^%s/[^/]*_reg.*/(CE|D)$} $stack]]
+#             if {[llength $cpins] == 0} {
+#                 set ctxt "NONE"
+#             } else {
+#                 set pnames [get_property NAME $cpins]
+#                 set cellnames {}
+#                 foreach pn $pnames {
+#                     set cn $pn
+#                     regsub {/(CE|D)$} $cn {} cn
+#                     lappend cellnames $cn
+#                 }
+#                 set cellnames [lsort -unique $cellnames]
+#                 catch {array unset cbase}
+#                 array set cbase {}
+#                 foreach cn $cellnames {
+#                     set b $cn
+#                     regsub -all {\[[0-9]+\]} $b {} b
+#                     regsub {_rep.*$} $b {} b
+#                     if {[info exists cbase($b)]} {
+#                         incr cbase($b)
+#                     } else {
+#                         set cbase($b) 1
+#                     }
+#                 }
+#                 set cparts {}
+#                 foreach b [lsort [array names cbase]] {
+#                     set cv $cbase($b)
+#                     lappend cparts "${b}=${cv}"
+#                 }
+#                 set ctxt [join $cparts " "]
+#             }
+#         } cerr]} {
+#             set cstat "unavailable"
+#             set ctxt "err=[tcb_sanitize $cerr]"
+#         }
+#         puts [format "TCB_FULLSET_CENSUS %s status=%s %s" $stack $cstat $ctxt]
+#     }
+# 
+#     set na_flag 0
+# 
+#     # ---- aggregate per (stack, pin type) ----
+#     foreach stack $stacks {
+#         foreach pin {CE D} {
+#             set pat [format {^%s/(%s)_reg[^/]*/%s$} $stack $field_re $pin]
+#             set r [tcb_report_set $stack $pin $pat $stack_expected $maxfail 5]
+#             if {[lindex $r 7] == 1} { set na_flag 1 }
+#         }
+#     }
+# 
+#     # ---- per-field breakdown (stack x field x pin type) ----
+#     foreach stack $stacks {
+#         foreach {fname width} $fields {
+#             set fexp [expr {$slots * $width}]
+#             foreach pin {CE D} {
+#                 set pat [format {^%s/%s_r_reg[^/]*/%s$} $stack $fname $pin]
+#                 set r [tcb_report_field $stack $fname $pin $pat $fexp $maxfail]
+#                 if {[lindex $r 7] == 1} { set na_flag 1 }
+#             }
+#         }
+#     }
+# 
+#     # ---- aggregated totals (direct queries over both stacks) ----
+#     set ce_r [list]
+#     set d_r [list]
+#     foreach pin {CE D} {
+#         set pat [format {^u_tcb2?/(%s)_reg[^/]*/%s$} $field_re $pin]
+#         set r [tcb_report_total $pin $pat $total_expected $maxfail]
+#         if {[lindex $r 7] == 1} { set na_flag 1 }
+#         if {$pin eq "CE"} { set ce_r $r } else { set d_r $r }
+#     }
+#     set pat_all [format {^u_tcb2?/(%s)_reg[^/]*/(CE|D)$} $field_re]
+#     set all_r [tcb_report_total "ALL" $pat_all [expr {2 * $total_expected}] $maxfail]
+#     if {[lindex $all_r 7] == 1} { set na_flag 1 }
+# 
+#     set ce_min [lindex $ce_r 1]
+#     set d_min [lindex $d_r 1]
+#     puts "TCB_FULLSET_TCB_CE_MIN = [tcb_fmt $ce_min]"
+#     puts "TCB_FULLSET_TCB_D_MIN = [tcb_fmt $d_min]"
+#     set tcb_min "NA"
+#     if {[string is double -strict $ce_min] && [string is double -strict $d_min]} {
+#         if {[expr {double($ce_min) <= double($d_min)}]} {
+#             set tcb_min $ce_min
+#         } else {
+#             set tcb_min $d_min
+#         }
+#     } elseif {[string is double -strict $ce_min]} {
+#         set tcb_min $ce_min
+#     } elseif {[string is double -strict $d_min]} {
+#         set tcb_min $d_min
+#     }
+#     puts "TCB_FULLSET_TCB_MIN = [tcb_fmt $tcb_min]"
+# 
+#     # ---- global WNS / hold / DP group WNS ----
+#     set g_sl "NA"; set g_sp ""; set g_ep ""; set g_lv ""
+#     if {[catch {set gpl [get_timing_paths -delay_type max -max_paths 1]} gerr]} {
+#         puts "TCB_FULLSET_GLOBAL_WNS_ERROR = [tcb_oneline $gerr]"
+#     } else {
+#         lassign [tcb_path_props $gpl] g_ok g_sl g_sp g_ep g_lv g_err
+#         if {!$g_ok} {
+#             set g_sl "NA"
+#             puts "TCB_FULLSET_GLOBAL_WNS_ERROR = $g_err"
+#         }
+#     }
+#     puts "TCB_FULLSET_GLOBAL_WNS = [tcb_fmt $g_sl] src=$g_sp dst=$g_ep lvl=$g_lv"
+# 
+#     set gh_sl "NA"
+#     if {![catch {set ghpl [get_timing_paths -delay_type min -max_paths 1]} gherr]} {
+#         lassign [tcb_path_props $ghpl] gh_ok gh_sl gh_sp gh_ep gh_lv gh_err
+#         if {!$gh_ok} { set gh_sl "NA" }
+#     }
+#     puts "TCB_FULLSET_GLOBAL_HOLD_MIN = [tcb_fmt $gh_sl]"
+# 
+#     set dp_sl "NA"; set dp_sp ""; set dp_ep ""; set dp_lv ""
+#     if {[catch {set dppl [get_timing_paths -group g_hw.clk_out0 -delay_type max -max_paths 1]} dperr]} {
+#         puts "TCB_FULLSET_DP_GROUP_WNS_ERROR = [tcb_oneline $dperr]"
+#     } else {
+#         lassign [tcb_path_props $dppl] dp_ok dp_sl dp_sp dp_ep dp_lv dp_err
+#         if {!$dp_ok} {
+#             set dp_sl "NA"
+#             puts "TCB_FULLSET_DP_GROUP_WNS_ERROR = $dp_err"
+#         }
+#     }
+#     puts "TCB_FULLSET_DP_GROUP_WNS = [tcb_fmt $dp_sl] src=$dp_sp dst=$dp_ep lvl=$dp_lv"
+# 
+#     # ---- COVERAGE_GAP_SUSPECT cross-check ----
+#     set tcb_pin_re {^u_tcb2?/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/(CE|D)$}
+#     set g_is_tcb 0
+#     if {[regexp -- $tcb_pin_re $g_ep]} { set g_is_tcb 1 }
+#     set dp_is_tcb 0
+#     if {[regexp -- $tcb_pin_re $dp_ep]} { set dp_is_tcb 1 }
+#     if {[string is double -strict $ce_min] && [string is double -strict $g_sl]} {
+#         set diff [expr {double($ce_min) - double($g_sl)}]
+#         set susp 0
+#         if {$diff > $tol} { set susp 1 }
+#         puts [format "TCB_FULLSET_COVERAGE tcb_ce_min=%s tcb_d_min=%s global_wns=%s diff_ce_minus_global=%.6f tol=%.3f suspect=%d global_worst_is_tcb=%d global_wns_src=%s global_wns_dst=%s global_wns_lvl=%s dp_group_wns=%s dp_worst_is_tcb=%d" \
+#             [tcb_fmt $ce_min] [tcb_fmt $d_min] [tcb_fmt $g_sl] $diff $tol $susp $g_is_tcb $g_sp $g_ep $g_lv [tcb_fmt $dp_sl] $dp_is_tcb]
+#         puts [format "COVERAGE_GAP_SUSPECT = %d tcb_ce_min=%s global_wns=%s diff=%.6f tol=%.3f global_wns_src=%s global_wns_dst=%s global_wns_lvl=%s global_worst_is_tcb=%d" \
+#             $susp [tcb_fmt $ce_min] [tcb_fmt $g_sl] $diff $tol $g_sp $g_ep $g_lv $g_is_tcb]
+#         if {[string is double -strict $dp_sl]} {
+#             set ddiff [expr {double($ce_min) - double($dp_sl)}]
+#             set susp_dp 0
+#             if {$ddiff > $tol} { set susp_dp 1 }
+#             puts [format "COVERAGE_GAP_SUSPECT_DP = %d tcb_ce_min=%s dp_group_wns=%s diff=%.6f tol=%.3f dp_worst_is_tcb=%d dp_wns_src=%s dp_wns_dst=%s" \
+#                 $susp_dp [tcb_fmt $ce_min] [tcb_fmt $dp_sl] $ddiff $tol $dp_is_tcb $dp_sp $dp_ep]
+#         } else {
+#             puts "COVERAGE_GAP_SUSPECT_DP = NA (dp_group_wns unavailable)"
+#         }
+#     } else {
+#         puts "TCB_FULLSET_COVERAGE tcb_ce_min=[tcb_fmt $ce_min] tcb_d_min=[tcb_fmt $d_min] global_wns=[tcb_fmt $g_sl] suspect=NA"
+#         puts "COVERAGE_GAP_SUSPECT = NA (tcb_ce_min or global_wns unavailable)"
+#     }
+# 
+#     puts "TCB_FULLSET_NA_FLAG = $na_flag"
+#     catch {close_design}
+#     if {$na_flag} {
+#         puts "TCB_FULLSET_VERDICT = NA"
+#         puts "TCB_FULLSET_DONE = 1"
+#         return 3
+#     }
+#     puts "TCB_FULLSET_VERDICT = COMPLETE"
+#     puts "TCB_FULLSET_DONE = 1"
+#     return 0
+# }
+# set tcb_rc 0
+# if {[catch {set tcb_rc [tcb_main]} tcb_top_err]} {
+#     puts "TCB_FULLSET_ERROR = [tcb_oneline $tcb_top_err]"
+#     puts "TCB_FULLSET_VERDICT = ERROR"
+#     puts "TCB_FULLSET_DONE = 0"
+#     catch {close_design}
+#     exit 1
+# }
+TCB_FULLSET_PROBE = START
+TCB_FULLSET_TCL_PATCHLEVEL = 8.6.13
+TCB_FULLSET_FOREACH_IN_COLLECTION_COUNT = 0
+TCB_FULLSET_DCP = D:\p11_isolated\artifacts\M_0x6A_20261221_005705\wrapper_p4_routed.dcp
+Command: open_checkpoint {D:\p11_isolated\artifacts\M_0x6A_20261221_005705\wrapper_p4_routed.dcp}
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.028 . Memory (MB): peak = 328.746 ; gain = 4.703
+INFO: [Device 21-403] Loading part xcku5p-ffvb676-1-e
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1815.887 ; gain = 3.191
+INFO: [Netlist 29-17] Analyzing 15116 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 3 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.262 . Memory (MB): peak = 2092.465 ; gain = 45.246
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.158 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Restored from archive | CPU: 8.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 4527.969 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 4527.969 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3630 instances were transformed.
+  BUFG => BUFGCE: 1 instance 
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 3 instances
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 35 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1232 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 8 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 49 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 185 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 13 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 649 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 1314 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 136 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+WARNING: [Vivado 12-23575] Critical violations of the methodology design rules detected. Critical violations may contribute to timing failures or cause functional issues in hardware. Run report_methodology for more information.
+open_checkpoint: Time (s): cpu = 00:01:23 ; elapsed = 00:01:14 . Memory (MB): peak = 4527.969 ; gain = 4213.383
+TCB_FULLSET_OPEN_CHECKPOINT = OK
+TCB_FULLSET_EXPECTED stack_base=2176 total_base=4352 basis=2stacks_16slots_7fields
+TCB_FULLSET_INSTANCE u_tcb present=1
+TCB_FULLSET_INSTANCE u_tcb2 present=1
+TCB_FULLSET_CENSUS u_tcb status=ok u_tcb/rcv_nxt_r_reg=512 u_tcb/rcv_wnd_r_reg=256 u_tcb/snd_nxt_r_reg=512 u_tcb/snd_una_r_reg=512 u_tcb/snd_wnd_r_reg=256 u_tcb/state_r_reg=64 u_tcb/win_inflight_reg=16 u_tcb/win_open_reg=1 u_tcb/win_wnd_eff_reg=16 u_tcb/wscale_r_reg=64
+TCB_FULLSET_CENSUS u_tcb2 status=ok u_tcb2/rcv_nxt_r_reg=512 u_tcb2/rcv_wnd_r_reg=256 u_tcb2/snd_nxt_r_reg=512 u_tcb2/snd_una_r_reg=512 u_tcb2/snd_wnd_r_reg=256 u_tcb2/state_r_reg=64 u_tcb2/win_open_reg=1 u_tcb2/wscale_r_reg=64
+get_timing_paths: Time (s): cpu = 00:01:17 ; elapsed = 00:00:41 . Memory (MB): peak = 4958.805 ; gain = 430.836
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET u_tcb CE n_pins=2176 setup_min=-0.224000 setup_fail_endpoints=434 hold_min=0.409000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_WORST u_tcb CE SETUP slack=-0.224000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[9][24]/CE lvl=15
+TCB_FULLSET_WORST u_tcb CE HOLD slack=0.409000 src=u_slow_cfg/upd_sel_reg[0]/C dst=u_tcb/snd_nxt_r_reg[0][12]/CE lvl=2
+TCB_FULLSET_TOP u_tcb CE SETUP rank=1 slack=-0.224000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[9][24]/CE lvl=15
+TCB_FULLSET_TOP u_tcb CE SETUP rank=2 slack=-0.208000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[6][8]/CE lvl=15
+TCB_FULLSET_TOP u_tcb CE SETUP rank=3 slack=-0.208000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[11][13]/CE lvl=15
+TCB_FULLSET_TOP u_tcb CE SETUP rank=4 slack=-0.208000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[11][27]/CE lvl=15
+TCB_FULLSET_TOP u_tcb CE SETUP rank=5 slack=-0.208000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[11][3]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET u_tcb D n_pins=2176 setup_min=-0.163000 setup_fail_endpoints=41 hold_min=0.206000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_WORST u_tcb D SETUP slack=-0.163000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[9][14]/D lvl=14
+TCB_FULLSET_WORST u_tcb D HOLD slack=0.206000 src=u_slow_cfg/upd_val_reg[22]/C dst=u_tcb/snd_nxt_r_reg[1][22]/D lvl=1
+TCB_FULLSET_TOP u_tcb D SETUP rank=1 slack=-0.163000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[9][14]/D lvl=14
+TCB_FULLSET_TOP u_tcb D SETUP rank=2 slack=-0.154000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[4][14]/D lvl=14
+TCB_FULLSET_TOP u_tcb D SETUP rank=3 slack=-0.138000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_wnd_r_reg[6][14]/D lvl=14
+TCB_FULLSET_TOP u_tcb D SETUP rank=4 slack=-0.134000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[7][14]/D lvl=14
+TCB_FULLSET_TOP u_tcb D SETUP rank=5 slack=-0.130000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[10][14]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET u_tcb2 CE n_pins=2176 setup_min=-0.278000 setup_fail_endpoints=1824 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_WORST u_tcb2 CE SETUP slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_WORST u_tcb2 CE HOLD slack=0.218000 src=u_slow_cfg2/upd_sel_reg[2]/C dst=u_tcb2/rcv_wnd_r_reg[1][0]/CE lvl=2
+TCB_FULLSET_TOP u_tcb2 CE SETUP rank=1 slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_TOP u_tcb2 CE SETUP rank=2 slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][23]/CE lvl=20
+TCB_FULLSET_TOP u_tcb2 CE SETUP rank=3 slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][27]/CE lvl=20
+TCB_FULLSET_TOP u_tcb2 CE SETUP rank=4 slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][31]/CE lvl=20
+TCB_FULLSET_TOP u_tcb2 CE SETUP rank=5 slack=-0.277000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_wnd_r_reg[13][0]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET u_tcb2 D n_pins=2176 setup_min=-0.256000 setup_fail_endpoints=202 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_WORST u_tcb2 D SETUP slack=-0.256000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[2][8]/D lvl=17
+TCB_FULLSET_WORST u_tcb2 D HOLD slack=0.049000 src=u_slow_cfg2/upd_val_reg[25]/C dst=u_tcb2/snd_una_r_reg[4][25]/D lvl=1
+TCB_FULLSET_TOP u_tcb2 D SETUP rank=1 slack=-0.256000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[2][8]/D lvl=17
+TCB_FULLSET_TOP u_tcb2 D SETUP rank=2 slack=-0.226000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_wnd_r_reg[12][2]/D lvl=19
+TCB_FULLSET_TOP u_tcb2 D SETUP rank=3 slack=-0.223000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_wnd_r_reg[6][4]/D lvl=19
+TCB_FULLSET_TOP u_tcb2 D SETUP rank=4 slack=-0.205000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[2][2]/D lvl=19
+TCB_FULLSET_TOP u_tcb2 D SETUP rank=5 slack=-0.204000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/rcv_wnd_r_reg[9][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/rcv_nxt_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb rcv_nxt CE n_pins=512 setup_min=-0.224000 setup_fail_endpoints=253 hold_min=0.558000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb rcv_nxt CE SETUP slack=-0.224000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[9][24]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/rcv_nxt_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb rcv_nxt D n_pins=512 setup_min=-0.069000 setup_fail_endpoints=5 hold_min=0.295000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb rcv_nxt D SETUP slack=-0.069000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_nxt_r_reg[3][14]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_nxt_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_nxt CE n_pins=512 setup_min=-0.121000 setup_fail_endpoints=33 hold_min=0.409000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_nxt CE SETUP slack=-0.121000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_nxt_r_reg[7][11]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_nxt_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_nxt D n_pins=512 setup_min=-0.120000 setup_fail_endpoints=2 hold_min=0.206000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_nxt D SETUP slack=-0.120000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_nxt_r_reg[0][3]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_una_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_una CE n_pins=512 setup_min=-0.173000 setup_fail_endpoints=96 hold_min=0.484000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_una CE SETUP slack=-0.173000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[8][22]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_una_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_una D n_pins=512 setup_min=-0.163000 setup_fail_endpoints=13 hold_min=0.236000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_una D SETUP slack=-0.163000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_una_r_reg[9][14]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/rcv_wnd_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb rcv_wnd CE n_pins=256 setup_min=-0.150000 setup_fail_endpoints=10 hold_min=0.519000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb rcv_wnd CE SETUP slack=-0.150000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_wnd_r_reg[5][15]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/rcv_wnd_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb rcv_wnd D n_pins=256 setup_min=-0.138000 setup_fail_endpoints=9 hold_min=0.370000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb rcv_wnd D SETUP slack=-0.138000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/rcv_wnd_r_reg[6][14]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_wnd_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_wnd CE n_pins=256 setup_min=-0.041000 setup_fail_endpoints=14 hold_min=0.495000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_wnd CE SETUP slack=-0.041000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_wnd_r_reg[7][6]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/snd_wnd_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb snd_wnd D n_pins=256 setup_min=-0.106000 setup_fail_endpoints=5 hold_min=0.307000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb snd_wnd D SETUP slack=-0.106000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/snd_wnd_r_reg[8][14]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/state_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb state CE n_pins=64 setup_min=-0.014000 setup_fail_endpoints=4 hold_min=0.410000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb state CE SETUP slack=-0.014000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/state_r_reg[4][0]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/state_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb state D n_pins=64 setup_min=-0.093000 setup_fail_endpoints=4 hold_min=0.381000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb state D SETUP slack=-0.093000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/state_r_reg[6][3]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/wscale_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb wscale CE n_pins=64 setup_min=-0.109000 setup_fail_endpoints=24 hold_min=0.546000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb wscale CE SETUP slack=-0.109000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/wscale_r_reg[1][0]/CE lvl=15
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb/wscale_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb wscale D n_pins=64 setup_min=-0.034000 setup_fail_endpoints=3 hold_min=0.362000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb wscale D SETUP slack=-0.034000 src=u_tcp_tx/u_fifo_b/wptr_reg[7]/C dst=u_tcb/wscale_r_reg[4][3]/D lvl=14
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/rcv_nxt_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 rcv_nxt CE n_pins=512 setup_min=-0.276000 setup_fail_endpoints=405 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 rcv_nxt CE SETUP slack=-0.276000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/rcv_nxt_r_reg[14][23]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/rcv_nxt_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 rcv_nxt D n_pins=512 setup_min=-0.192000 setup_fail_endpoints=37 hold_min=0.051000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 rcv_nxt D SETUP slack=-0.192000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/rcv_nxt_r_reg[15][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_nxt_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_nxt CE n_pins=512 setup_min=-0.274000 setup_fail_endpoints=467 hold_min=0.408000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_nxt CE SETUP slack=-0.274000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[13][2]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_nxt_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_nxt D n_pins=512 setup_min=-0.256000 setup_fail_endpoints=46 hold_min=0.095000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_nxt D SETUP slack=-0.256000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[2][8]/D lvl=17
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_una_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_una CE n_pins=512 setup_min=-0.278000 setup_fail_endpoints=470 hold_min=0.349000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_una CE SETUP slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_una_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_una D n_pins=512 setup_min=-0.186000 setup_fail_endpoints=34 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=512 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_una D SETUP slack=-0.186000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[15][1]/D lvl=17
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/rcv_wnd_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 rcv_wnd CE n_pins=256 setup_min=-0.274000 setup_fail_endpoints=206 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 rcv_wnd CE SETUP slack=-0.274000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/rcv_wnd_r_reg[15][13]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/rcv_wnd_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 rcv_wnd D n_pins=256 setup_min=-0.204000 setup_fail_endpoints=19 hold_min=0.109000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 rcv_wnd D SETUP slack=-0.204000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/rcv_wnd_r_reg[9][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_wnd_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_wnd CE n_pins=256 setup_min=-0.277000 setup_fail_endpoints=192 hold_min=0.281000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_wnd CE SETUP slack=-0.277000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_wnd_r_reg[13][0]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/snd_wnd_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 snd_wnd D n_pins=256 setup_min=-0.226000 setup_fail_endpoints=48 hold_min=0.097000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=256 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 snd_wnd D SETUP slack=-0.226000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_wnd_r_reg[12][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/state_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 state CE n_pins=64 setup_min=-0.224000 setup_fail_endpoints=44 hold_min=0.349000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 state CE SETUP slack=-0.224000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/state_r_reg[5][0]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/state_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 state D n_pins=64 setup_min=-0.108000 setup_fail_endpoints=4 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 state D SETUP slack=-0.108000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/state_r_reg[14][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/wscale_r_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 wscale CE n_pins=64 setup_min=-0.248000 setup_fail_endpoints=40 hold_min=0.294000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 wscale CE SETUP slack=-0.248000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/wscale_r_reg[11][0]/CE lvl=20
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2/wscale_r_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_FIELD u_tcb2 wscale D n_pins=64 setup_min=-0.155000 setup_fail_endpoints=14 hold_min=0.209000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=64 delta_pins=0 na=0
+TCB_FULLSET_FIELD_WORST u_tcb2 wscale D SETUP slack=-0.155000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/wscale_r_reg[11][2]/D lvl=19
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2?/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/CE$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_TOTAL ALL CE n_pins=4352 setup_min=-0.278000 setup_fail_endpoints=2258 hold_min=0.218000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL_WORST ALL CE SETUP slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_TOTAL_WORST ALL CE HOLD slack=0.218000 src=u_slow_cfg2/upd_sel_reg[2]/C dst=u_tcb2/rcv_wnd_r_reg[1][0]/CE lvl=2
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2?/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/D$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_TOTAL ALL D n_pins=4352 setup_min=-0.256000 setup_fail_endpoints=243 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL_WORST ALL D SETUP slack=-0.256000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_nxt_r_reg[2][8]/D lvl=17
+TCB_FULLSET_TOTAL_WORST ALL D HOLD slack=0.049000 src=u_slow_cfg2/upd_val_reg[25]/C dst=u_tcb2/snd_una_r_reg[4][25]/D lvl=1
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -to [get_pins -hier -quiet -regexp {^u_tcb2?/(rcv_nxt_r|snd_nxt_r|snd_una_r|rcv_wnd_r|snd_wnd_r|state_r|wscale_r)_reg[^/]*/(CE|D)$}] -delay_type min -slack_lesser_than 0.0 -max_paths 50000'.
+TCB_FULLSET_TOTAL ALL ALL n_pins=8704 setup_min=-0.278000 setup_fail_endpoints=2501 hold_min=0.049000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=8704 delta_pins=0 na=0
+TCB_FULLSET_TOTAL_WORST ALL ALL SETUP slack=-0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_TOTAL_WORST ALL ALL HOLD slack=0.049000 src=u_slow_cfg2/upd_val_reg[25]/C dst=u_tcb2/snd_una_r_reg[4][25]/D lvl=1
+TCB_FULLSET_TCB_CE_MIN = -0.278000
+TCB_FULLSET_TCB_D_MIN = -0.256000
+TCB_FULLSET_TCB_MIN = -0.278000
+TCB_FULLSET_GLOBAL_WNS = -0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_GLOBAL_HOLD_MIN = 0.009000
+TCB_FULLSET_DP_GROUP_WNS = -0.278000 src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dst=u_tcb2/snd_una_r_reg[7][18]/CE lvl=20
+TCB_FULLSET_COVERAGE tcb_ce_min=-0.278000 tcb_d_min=-0.256000 global_wns=-0.278000 diff_ce_minus_global=0.000000 tol=0.001 suspect=0 global_worst_is_tcb=1 global_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C global_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE global_wns_lvl=20 dp_group_wns=-0.278000 dp_worst_is_tcb=1
+COVERAGE_GAP_SUSPECT = 0 tcb_ce_min=-0.278000 global_wns=-0.278000 diff=0.000000 tol=0.001 global_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C global_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE global_wns_lvl=20 global_worst_is_tcb=1
+COVERAGE_GAP_SUSPECT_DP = 0 tcb_ce_min=-0.278000 dp_group_wns=-0.278000 diff=0.000000 tol=0.001 dp_worst_is_tcb=1 dp_wns_src=u_tcp_tx2/u_fifo_b/wptr_reg[3]/C dp_wns_dst=u_tcb2/snd_una_r_reg[7][18]/CE
+TCB_FULLSET_NA_FLAG = 0
+TCB_FULLSET_VERDICT = COMPLETE
+TCB_FULLSET_DONE = 1
+# exit $tcb_rc
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 02:24:50 2026...

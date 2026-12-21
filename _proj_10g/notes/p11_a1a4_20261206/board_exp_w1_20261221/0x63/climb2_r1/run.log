@@ -1,0 +1,31 @@
+
+=== A13CLIMB_BEGIN Mon Dec 21 08:45:05 AM CST 2026 dir=/home/a/p11_bench/a13climb_20261221_084505 ===
+ID_MAGIC 0x50360001   (want 0x50360001)
+ID_BID   0x00000063   (want 0x00000063 = 本构建的 BUILD_ID)
+ID_MARKER 0xdeadbeef  (want 0xdeadbeef)
+ID_UNIMPL 0xffffffff  (want 0xffffffff: 未实现地址必须走 SLVERR)
+ID_OK 1797813905.524480041
+ID_RC=0
+CARRIER_P1=1
+SINK_RC=1
+TD_RC=0
+13719 packets received by filter
+0 packets dropped by kernel
+MULTI_LIMITS conns=2 maxbytes=5000000 rcvbuf=2920 poll_ms=1000 stall_n=2 check=lane8 send_conns=0 send_bytes=0 send_pattern=xorshift
+MULTI_SUM conns=2 ok=0 eof_short=0 stall=0 err=2 bytes=10001000 mism=0 wall=0.103 agg_Mbps=780.0 check=lane8 sent=0 unsent=0
+MULTI_CONN id=0 status=0 err=0 got=5000500 want=5000000 mism=0 first=-1 wall=0.101 Mbps=394.6 lport=50160 sent=0 unsent=0
+MULTI_CONN id=1 status=0 err=0 got=5000500 want=5000000 mism=0 first=-1 wall=0.102 Mbps=390.9 lport=50162 sent=0 unsent=0
+CLIMB_RC=0
+PCAP packets=13719 conns=2
+conn 8080->50160 segs=3427 acks=3428 max_exc=1460 n_newmax=3
+    step_hist: 1460:x2
+    ev00 pkt=9 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=10 seq=12345c2d len=1460 ack=12345679 win=2920 exc=0 step=1460
+    ev02 pkt=13 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+conn 8080->50162 segs=3427 acks=3428 max_exc=1460 n_newmax=3
+    step_hist: 1460:x2
+    ev00 pkt=12 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=14 seq=12345c2d len=1460 ack=12345679 win=2920 exc=0 step=1460
+    ev02 pkt=17 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+-rw-r--r-- 1 tcpdump tcpdump 1248280 Dec 21 08:45 /home/a/p11_bench/a13climb_20261221_084505/a.pcap
+=== A13CLIMB_END Mon Dec 21 08:45:08 AM CST 2026 dir=/home/a/p11_bench/a13climb_20261221_084505 ===

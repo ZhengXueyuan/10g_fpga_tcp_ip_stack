@@ -1,0 +1,45 @@
+[2026-12-21 03:45:09] PHASE = verify_bid_unused
+[2026-12-21 03:45:09] PHASE = setup_build_clone
+[2026-12-21 03:45:09] CLONE 30d720656f6c -> D:\p11_isolated\build_build_M4_0x6F_20261221_034509
+[2026-12-21 03:45:21] PHASE = build_arm_0x6F
+[2026-12-21 03:45:21] WAIT_NO_EDA start for build_arm_0x6F (existing: ['15248:vivado'])
+[2026-12-21 03:47:22] STILL_WAIT_NO_EDA for build_arm_0x6F (121s, 3 procs)
+[2026-12-21 03:49:23] STILL_WAIT_NO_EDA for build_arm_0x6F (242s, 6 procs)
+[2026-12-21 03:51:24] STILL_WAIT_NO_EDA for build_arm_0x6F (363s, 7 procs)
+[2026-12-21 03:53:25] STILL_WAIT_NO_EDA for build_arm_0x6F (484s, 9 procs)
+[2026-12-21 03:55:26] STILL_WAIT_NO_EDA for build_arm_0x6F (605s, 6 procs)
+[2026-12-21 03:57:26] STILL_WAIT_NO_EDA for build_arm_0x6F (726s, 1 procs)
+[2026-12-21 03:59:27] STILL_WAIT_NO_EDA for build_arm_0x6F (846s, 1 procs)
+[2026-12-21 04:01:28] STILL_WAIT_NO_EDA for build_arm_0x6F (967s, 2 procs)
+[2026-12-21 04:03:29] STILL_WAIT_NO_EDA for build_arm_0x6F (1088s, 2 procs)
+[2026-12-21 04:05:30] STILL_WAIT_NO_EDA for build_arm_0x6F (1209s, 2 procs)
+[2026-12-21 04:07:31] STILL_WAIT_NO_EDA for build_arm_0x6F (1330s, 2 procs)
+[2026-12-21 04:09:32] STILL_WAIT_NO_EDA for build_arm_0x6F (1451s, 2 procs)
+[2026-12-21 04:11:33] STILL_WAIT_NO_EDA for build_arm_0x6F (1572s, 2 procs)
+[2026-12-21 04:13:34] STILL_WAIT_NO_EDA for build_arm_0x6F (1693s, 2 procs)
+[2026-12-21 04:15:34] STILL_WAIT_NO_EDA for build_arm_0x6F (1814s, 2 procs)
+[2026-12-21 04:17:35] STILL_WAIT_NO_EDA for build_arm_0x6F (1935s, 2 procs)
+[2026-12-21 04:19:36] STILL_WAIT_NO_EDA for build_arm_0x6F (2055s, 2 procs)
+[2026-12-21 04:21:37] STILL_WAIT_NO_EDA for build_arm_0x6F (2176s, 2 procs)
+[2026-12-21 04:23:38] STILL_WAIT_NO_EDA for build_arm_0x6F (2297s, 2 procs)
+[2026-12-21 04:25:39] STILL_WAIT_NO_EDA for build_arm_0x6F (2418s, 2 procs)
+[2026-12-21 04:27:40] STILL_WAIT_NO_EDA for build_arm_0x6F (2539s, 2 procs)
+[2026-12-21 04:29:41] STILL_WAIT_NO_EDA for build_arm_0x6F (2660s, 2 procs)
+[2026-12-21 04:31:22] STILL_WAIT_NO_EDA for build_arm_0x6F (2761s, 2 procs)
+[2026-12-21 04:33:22] STILL_WAIT_NO_EDA for build_arm_0x6F (2882s, 2 procs)
+[2026-12-21 04:35:23] STILL_WAIT_NO_EDA for build_arm_0x6F (3003s, 2 procs)
+[2026-12-21 04:37:24] STILL_WAIT_NO_EDA for build_arm_0x6F (3124s, 2 procs)
+[2026-12-21 04:39:25] STILL_WAIT_NO_EDA for build_arm_0x6F (3244s, 2 procs)
+[2026-12-21 04:41:26] STILL_WAIT_NO_EDA for build_arm_0x6F (3365s, 2 procs)
+[2026-12-21 04:43:27] STILL_WAIT_NO_EDA for build_arm_0x6F (3486s, 2 procs)
+[2026-12-21 04:45:28] STILL_WAIT_NO_EDA for build_arm_0x6F (3607s, 2 procs)
+[2026-12-21 04:47:29] STILL_WAIT_NO_EDA for build_arm_0x6F (3728s, 2 procs)
+[2026-12-21 04:49:30] STILL_WAIT_NO_EDA for build_arm_0x6F (3849s, 2 procs)
+[2026-12-21 04:51:31] STILL_WAIT_NO_EDA for build_arm_0x6F (3970s, 1 procs)
+[2026-12-21 04:51:51] EDA clear after 3990.1s for build_arm_0x6F
+[2026-12-21 04:51:51] STEP_BEGIN build_arm_0x6F cwd=D:\p11_isolated\build_build_M4_0x6F_20261221_034509\board
+[2026-12-21 06:27:45] STEP_END build_arm_0x6F rc=1 wall=5753.7s log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\build_M4\arm_bat_console.log
+[2026-12-21 06:27:45] PHASE = archive
+[2026-12-21 06:27:45] PHASE = DONE_GLOBAL_TIMING_FAIL_OR_BUILD_FAIL
+[2026-12-21 06:27:45] BUILD_ARM_DONE classification=GLOBAL_TIMING_FAIL_OR_BUILD_FAIL WNS=-0.030 WHS=0.000 fam_min=None bit_files=['wrapper_p4.bit.TIMING_FAIL'] arc=D:\p11_isolated\artifacts\build_M4_0x6F_20261221_034509
+EXIT=0

@@ -1,0 +1,187 @@
+{
+  "phase": "PREGATE_DONE_STOP",
+  "steps": [
+    {
+      "name": "rfcseq_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim_rfc\\run_rfcseq_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim_rfc",
+      "t_start": "2026-12-20 23:44:16",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\rfcseq_orig.console.log",
+      "t0_epoch": 1797781456.2535815,
+      "rc": 0,
+      "wall_s": 80.6,
+      "t_end": "2026-12-20 23:45:36"
+    },
+    {
+      "name": "rfcseq_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim_rfc\\run_rfcseq_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim_rfc",
+      "t_start": "2026-12-20 23:45:37",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\rfcseq_w1.console.log",
+      "t0_epoch": 1797781537.024343,
+      "rc": 0,
+      "wall_s": 79.1,
+      "t_end": "2026-12-20 23:46:56"
+    },
+    {
+      "name": "tx_ovl_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p7b_stagec_tx\\run_tx_ovl_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p7b_stagec_tx",
+      "t_start": "2026-12-20 23:46:56",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\tx_ovl_orig.console.log",
+      "t0_epoch": 1797781616.2835734,
+      "rc": 1,
+      "wall_s": 0.5,
+      "t_end": "2026-12-20 23:46:56"
+    },
+    {
+      "name": "tx_ovl_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p7b_stagec_tx\\run_tx_ovl_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p7b_stagec_tx",
+      "t_start": "2026-12-20 23:46:56",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\tx_ovl_w1.console.log",
+      "t0_epoch": 1797781616.9764512,
+      "rc": 1,
+      "wall_s": 0.5,
+      "t_end": "2026-12-20 23:46:57"
+    },
+    {
+      "name": "cfg_hold_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\cfg_hold\\run_tb_cfg_field_hold.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\cfg_hold",
+      "t_start": "2026-12-20 23:46:57",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\cfg_hold_orig.console.log",
+      "t0_epoch": 1797781617.6576104,
+      "rc": 0,
+      "wall_s": 3.8,
+      "t_end": "2026-12-20 23:47:01"
+    },
+    {
+      "name": "cfg_hold_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\cfg_hold\\run_tb_cfg_field_hold.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\cfg_hold",
+      "t_start": "2026-12-20 23:47:01",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\cfg_hold_w1.console.log",
+      "t0_epoch": 1797781621.6078365,
+      "rc": 0,
+      "wall_s": 3.7,
+      "t_end": "2026-12-20 23:47:05"
+    },
+    {
+      "name": "sndwnd_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim_sw\\run_sndwnd_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim_sw",
+      "t_start": "2026-12-20 23:47:05",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\sndwnd_orig.console.log",
+      "t0_epoch": 1797781625.4902515,
+      "rc": 0,
+      "wall_s": 42.5,
+      "t_end": "2026-12-20 23:47:47"
+    },
+    {
+      "name": "sndwnd_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim_sw\\run_sndwnd_gate.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim_sw",
+      "t_start": "2026-12-20 23:47:48",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\sndwnd_w1.console.log",
+      "t0_epoch": 1797781668.1157486,
+      "rc": 0,
+      "wall_s": 42.9,
+      "t_end": "2026-12-20 23:48:30"
+    },
+    {
+      "name": "p3sim_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim\\run_tb_tcp_rx.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p3sim",
+      "t_start": "2026-12-20 23:48:31",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\p3sim_orig.console.log",
+      "t0_epoch": 1797781711.132505,
+      "rc": 1,
+      "wall_s": 10.1,
+      "t_end": "2026-12-20 23:48:41"
+    },
+    {
+      "name": "p3sim_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim\\run_tb_tcp_rx.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p3sim",
+      "t_start": "2026-12-20 23:48:41",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\p3sim_w1.console.log",
+      "t0_epoch": 1797781721.442838,
+      "rc": 1,
+      "wall_s": 10.2,
+      "t_end": "2026-12-20 23:48:51"
+    },
+    {
+      "name": "matrix_orig",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_orig_20261220_234351\\sim\\p4gates\\run_matrix_p4dfix.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_orig_20261220_234351",
+      "t_start": "2026-12-20 23:48:51",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\matrix_orig.console.log",
+      "t0_epoch": 1797781731.846513,
+      "rc": 1,
+      "wall_s": 1955.3,
+      "t_end": "2026-12-21 00:21:27"
+    },
+    {
+      "name": "matrix_w1",
+      "args": [
+        "cmd",
+        "/c",
+        "D:\\p11_isolated\\w1_gate_w1_20261220_234351\\sim\\p4gates\\run_matrix_p4dfix.bat"
+      ],
+      "cwd": "D:\\p11_isolated\\w1_gate_w1_20261220_234351",
+      "t_start": "2026-12-21 00:21:27",
+      "log": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\exec_20261221\\raw\\w1_pregate\\matrix_w1.console.log",
+      "t0_epoch": 1797783687.3430796,
+      "rc": 1,
+      "wall_s": 1917.9,
+      "t_end": "2026-12-21 00:53:25"
+    }
+  ],
+  "started_local": "2026-12-20 23:43:51",
+  "base_commit": "30d720656f6c87a8465af189197ba6edda8d83c2"
+}

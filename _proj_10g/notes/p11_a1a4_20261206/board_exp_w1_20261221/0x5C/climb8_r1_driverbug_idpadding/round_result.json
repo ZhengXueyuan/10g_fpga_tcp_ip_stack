@@ -1,0 +1,50 @@
+{
+  "bid": "0x5C",
+  "kind": "climb8",
+  "peer_script": "a13_climb_8_0x5C.sh",
+  "peer_dir": "/home/a/p11_bench/a13climb8_20261221_083541",
+  "run_rc": 0,
+  "renderer_rc": null,
+  "verdict_rc": null,
+  "verdict_class": "DRIVER_ERROR",
+  "pcap_sha256": null,
+  "pcap_size": null,
+  "times": {
+    "start": "2026-12-21T08:35:38+08:00",
+    "end": "2026-12-21T08:36:45+08:00"
+  },
+  "out_dir": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\board_exp_w1_20261221\\0x5C\\climb8_r1",
+  "status": "DRIVER_ID_FAIL",
+  "timeout": 900.0,
+  "local_script_sha256": "120992b357093293df6e67ad061163f9e0884bdf0308f39e245ce080b09732b4",
+  "verdict_script_sha256": "f877b98d62bbd22682a0fe4482d7466f20f77f32d456204879c61ed10ee7d93c",
+  "preflight": {
+    "ok": true,
+    "checks": {
+      "a13_climb_sha_match": true,
+      "sink_multi_md5_match": true,
+      "p7b_snap_root_present": true,
+      "p7b_snap_biz_present": true
+    },
+    "log": "preflight.log",
+    "local_a13_climb_sha256": "bfa9f434b3deacf3e1447de26f72103b8b7ff6cddc8107668a32f093d2aca4fc",
+    "preflight_rc": 0,
+    "remote_a13_climb_sha256": "bfa9f434b3deacf3e1447de26f72103b8b7ff6cddc8107668a32f093d2aca4fc",
+    "remote_p7b_snap_sha256": "d87175469863fa10cdc271caff3eac8e73fc7c58accc96e21117079a32886fdf",
+    "remote_p7b_biz_snap_sha256": "d87175469863fa10cdc271caff3eac8e73fc7c58accc96e21117079a32886fdf",
+    "remote_sink_multi_md5": "4a972aa194b08e50026bc6c580c3c7d8"
+  },
+  "put_rc": 0,
+  "get_rc": {
+    "sink.log": 0,
+    "climb.txt": 0,
+    "tcpdump.log": 0,
+    "id.txt": 0
+  },
+  "id_bid": "0x0000005c",
+  "id_ok": false,
+  "id_reasons": [
+    "ID_BID 0x0000005c != requested 0x5C"
+  ],
+  "driver_exit_rc": 3
+}

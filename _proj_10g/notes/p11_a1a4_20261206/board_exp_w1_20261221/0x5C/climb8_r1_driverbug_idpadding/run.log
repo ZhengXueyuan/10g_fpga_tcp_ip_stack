@@ -1,0 +1,74 @@
+
+=== A13CLIMB8 BEGIN Mon Dec 21 08:35:41 AM CST 2026 dir=/home/a/p11_bench/a13climb8_20261221_083541 ===
+ID_UNIMPL 0xffffffff  (want 0xffffffff: 未实现地址必须走 SLVERR)
+ID_OK 1797813341.602937027
+ID_RC=0
+SINK_RC=1
+MULTI_SUM conns=8 ok=0 eof_short=0 stall=0 err=8 bytes=40004000 mism=12267117 wall=53.271 agg_Mbps=6.0 check=lane8 sent=0 unsent=0
+MULTI_CONN id=0 status=0 err=0 got=5000500 want=5000000 mism=0 first=-1 wall=0.309 Mbps=129.3 lport=47692 sent=0 unsent=0
+MULTI_CONN id=1 status=0 err=0 got=5000500 want=5000000 mism=0 first=-1 wall=0.273 Mbps=146.7 lport=47702 sent=0 unsent=0
+MULTI_CONN id=2 status=0 err=0 got=5000500 want=5000000 mism=1220508 first=3772640 wall=18.183 Mbps=2.2 lport=47722 sent=0 unsent=0
+MULTI_CONN id=3 status=0 err=0 got=5000500 want=5000000 mism=4741795 first=208780 wall=53.271 Mbps=0.8 lport=47710 sent=0 unsent=0
+MULTI_CONN id=4 status=0 err=0 got=5000500 want=5000000 mism=3134866 first=1836680 wall=39.382 Mbps=1.0 lport=47730 sent=0 unsent=0
+MULTI_CONN id=5 status=0 err=0 got=5000500 want=5000000 mism=2383008 first=2565220 wall=30.458 Mbps=1.3 lport=47740 sent=0 unsent=0
+MULTI_CONN id=6 status=0 err=0 got=5000500 want=5000000 mism=0 first=-1 wall=0.147 Mbps=272.1 lport=47744 sent=0 unsent=0
+MULTI_CONN id=7 status=0 err=0 got=5000500 want=5000000 mism=786940 first=4209180 wall=12.219 Mbps=3.3 lport=47758 sent=0 unsent=0
+1363568 packets received by filter
+0 packets dropped by kernel
+conn 8080->47692 segs=3472 acks=3474 max_exc=2920 n_newmax=4
+    step_hist: 1460:x3
+conn 8080->47702 segs=3440 acks=3443 max_exc=2920 n_newmax=4
+    step_hist: 1460:x3
+conn 8080->47710 segs=257845 acks=239783 max_exc=191260 n_newmax=133
+    step_hist: 1460:x132
+conn 8080->47722 segs=78517 acks=76420 max_exc=185420 n_newmax=129
+    step_hist: 1460:x128
+conn 8080->47730 segs=173694 acks=160864 max_exc=185420 n_newmax=129
+    step_hist: 1460:x128
+conn 8080->47740 segs=135130 acks=123948 max_exc=163520 n_newmax=114
+    step_hist: 1460:x113
+conn 8080->47744 segs=3430 acks=3429 max_exc=4380 n_newmax=5
+    step_hist: 1460:x4
+conn 8080->47758 segs=49452 acks=47200 max_exc=179580 n_newmax=125
+    step_hist: 1460:x124
+    ev00 pkt=11 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=12 seq=12345c2d len=1460 ack=12345679 win=2920 exc=0 step=1460
+    ev02 pkt=38 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+    ev03 pkt=4121 seq=12348419 len=1460 ack=123478b1 win=1460 exc=2920 step=1460
+    ev00 pkt=20 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=37 seq=12345c2d len=1460 ack=12345c2d win=1460 exc=0 step=1460
+    ev02 pkt=49 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+    ev03 pkt=16474 seq=12349ae9 len=1460 ack=12348f81 win=1460 exc=2920 step=1460
+    ev00 pkt=23 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=40 seq=12345c2d len=1460 ack=12345c2d win=1460 exc=0 step=1460
+    ev02 pkt=52 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+    ev03 pkt=18824 seq=1234f629 len=1460 ack=1234f075 win=0 exc=2920 step=1460
+    ev04 pkt=36211 seq=1235297d len=1460 ack=12351e15 win=0 exc=4380 step=1460
+    ev05 pkt=37002 seq=12353a99 len=1460 ack=123523c9 win=1460 exc=5840 step=1460
+    ev06 pkt=37004 seq=1235404d len=1460 ack=123523c9 win=1460 exc=7300 step=1460
+    ev07 pkt=37051 seq=12354bb5 len=1460 ack=1235297d win=1460 exc=8760 step=1460
+    ev08 pkt=37105 seq=1235571d len=1460 ack=12352f31 win=1460 exc=10220 step=1460
+    ev09 pkt=37416 seq=12357955 len=1460 ack=12355169 win=0 exc=11680 step=1460
+    ev00 pkt=28 seq=12345679 len=1460 ack=12345679 win=2920 exc=-1460 step=-
+    ev01 pkt=42 seq=12345c2d len=1460 ack=12345c2d win=1460 exc=0 step=1460
+    ev02 pkt=54 seq=123461e1 len=1460 ack=12345c2d win=1460 exc=1460 step=1460
+    ev03 pkt=16430 seq=124c43a1 len=1460 ack=124c3839 win=1460 exc=2920 step=1460
+    ev04 pkt=37040 seq=126ab219 len=1460 ack=126aa0fd win=1460 exc=4380 step=1460
+    ev05 pkt=37090 seq=126abd81 len=1460 ack=126aa6b1 win=1460 exc=5840 step=1460
+    ev06 pkt=37817 seq=126b0d59 len=1460 ack=126af0d5 win=1460 exc=7300 step=1460
+    ev07 pkt=37898 seq=126b18c1 len=1460 ack=126af689 win=1460 exc=8760 step=1460
+    ev08 pkt=37940 seq=126b2429 len=1460 ack=126afc3d win=1460 exc=10220 step=1460
+    ev09 pkt=38041 seq=126b2f91 len=1460 ack=126b07a5 win=0 exc=11680 step=1460
+    ev00 pkt=29 seq=12745679 len=1460 ack=12745679 win=2920 exc=-1460 step=-
+    ev01 pkt=41 seq=12745c2d len=1460 ack=12745c2d win=1460 exc=0 step=1460
+    ev02 pkt=53 seq=127461e1 len=1460 ack=12745c2d win=1460 exc=1460 step=1460
+    ev03 pkt=18885 seq=1274d9a5 len=1460 ack=1274ce3d win=1460 exc=2920 step=1460
+    ev04 pkt=37020 seq=128ceeb9 len=1460 ack=128cdd9d win=1460 exc=4380 step=1460
+    ev05 pkt=37062 seq=128cfa21 len=1460 ack=128ce351 win=1460 exc=5840 step=1460
+    ev06 pkt=37484 seq=128d27c1 len=1460 ack=128d0b3d win=1460 exc=7300 step=1460
+    ev07 pkt=37567 seq=128d3329 len=1460 ack=128d10f1 win=1460 exc=8760 step=1460
+    ev08 pkt=37662 seq=128d3e91 len=1460 ack=128d1c59 win=0 exc=10220 step=1460
+    ev09 pkt=37887 seq=128d5561 len=1460 ack=128d2d75 win=0 exc=11680 step=1460
+    ev00 pkt=33 seq=12745679 len=1460 ack=12745679 win=2920 exc=-1460 step=-
+    ev01 pkt=45 seq=12745c2d len=1460 ack=12745c2d win=1460 exc=0 step=1460
+=== A13CLIMB8 END Mon Dec 21 08:36:40 AM CST 2026 dir=/home/a/p11_bench/a13climb8_20261221_083541 ===

@@ -1,0 +1,52 @@
+{
+  "bid": "0x73",
+  "kind": "climb8",
+  "peer_script": "a13_climb_8_0x73.sh",
+  "peer_dir": "/home/a/p11_bench/a13climb8_20261221_084902",
+  "run_rc": 0,
+  "renderer_rc": null,
+  "verdict_rc": 0,
+  "verdict_class": "PASS",
+  "pcap_sha256": "9ae1a578f88efc915a0551baccff19f246928dd11292c0c58f2d0a8f874bd44a",
+  "pcap_size": 4991896,
+  "times": {
+    "start": "2026-12-21T08:48:58+08:00",
+    "end": "2026-12-21T08:49:12+08:00"
+  },
+  "out_dir": "D:\\repo\\XCKU5PMini\\udp_hls_10g\\_proj_10g\\notes\\p11_a1a4_20261206\\board_exp_w1_20261221\\0x73\\climb8_r2",
+  "status": "OK",
+  "timeout": 900.0,
+  "local_script_sha256": "0ac719813cb8a064a00c18106cf4a9cc4be05e70d10a2737c9e72942517bed4f",
+  "verdict_script_sha256": "f877b98d62bbd22682a0fe4482d7466f20f77f32d456204879c61ed10ee7d93c",
+  "preflight": {
+    "ok": true,
+    "checks": {
+      "a13_climb_sha_match": true,
+      "sink_multi_md5_match": true,
+      "p7b_snap_root_present": true,
+      "p7b_snap_biz_present": true
+    },
+    "log": "preflight.log",
+    "local_a13_climb_sha256": "bfa9f434b3deacf3e1447de26f72103b8b7ff6cddc8107668a32f093d2aca4fc",
+    "preflight_rc": 0,
+    "remote_a13_climb_sha256": "bfa9f434b3deacf3e1447de26f72103b8b7ff6cddc8107668a32f093d2aca4fc",
+    "remote_p7b_snap_sha256": "d87175469863fa10cdc271caff3eac8e73fc7c58accc96e21117079a32886fdf",
+    "remote_p7b_biz_snap_sha256": "d87175469863fa10cdc271caff3eac8e73fc7c58accc96e21117079a32886fdf",
+    "remote_sink_multi_md5": "4a972aa194b08e50026bc6c580c3c7d8"
+  },
+  "put_rc": 0,
+  "get_rc": {
+    "sink.log": 0,
+    "climb.txt": 0,
+    "tcpdump.log": 0,
+    "id.txt": 0
+  },
+  "id_bid": "0x00000073",
+  "id_ok": true,
+  "climb_first_line": "PCAP packets=54864 conns=8",
+  "climb_structure_ok": true,
+  "pcap_remote": "/home/a/p11_bench/a13climb8_20261221_084902/a.pcap",
+  "pcap_ssh_rc": 0,
+  "verdict_word": "PASS",
+  "driver_exit_rc": 0
+}

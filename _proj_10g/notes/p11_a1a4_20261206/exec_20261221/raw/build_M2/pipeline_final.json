@@ -1,0 +1,81 @@
+{
+  "pipeline_status": "DONE",
+  "classification": "GLOBAL_TIMING_FAIL_OR_BUILD_FAIL",
+  "build_M": {
+    "base_commit": "30d720656f6c87a8465af189197ba6edda8d83c2",
+    "build_id_hex": "0x6D",
+    "build_id_full": "0x0000006D",
+    "quadrant": "FIX_W1 (BOTH)",
+    "impl_strategy": "Performance_ExplorePostRoutePhysOpt",
+    "synth_strategy": "Flow_PerfOptimized_high",
+    "hls_variant": "p11fix_fin_r1_r3b2",
+    "changed_files_vs_30d72065": [
+      "board/wrapper_p4.v",
+      "rtl/tcp_rx.v"
+    ],
+    "tcp_rx_w1_sha256": "fcc1575249eb87a81a3ca67350cdd053d76afb0a6a76e618b77e736d6890b744",
+    "tcp_tx_frame_sha256_disk": "76e4fc4f8312d1995310376d8045f0acd7135fdced7dd2e398e38c472651e1c3",
+    "wrapper_p4_sha256_disk": "ce83c813478bb93a03e971858a61f08220a2b50243bef8adca27c253da98b658",
+    "build_clone_dir": "D:\\p11_isolated\\build_build_M2_0x6D_20261221_022546",
+    "env_bat": "run_build_0x6D_winid_exploreprpo_synthtcarry.bat",
+    "bat_rc": 1,
+    "build_wall_s": 4680.0,
+    "archive_wall_s": 0.17,
+    "P7B_WNS": "-0.718",
+    "P7B_WHS": "0.010",
+    "P7B_WPWS": "-0.718",
+    "P7B_TIMING_WNS_DB": "-0.718",
+    "P7B_TIMING_WNS_TABLE": "-0.718",
+    "P7B_TIMING_SETUP_FAIL": "6797",
+    "P7B_TIMING_HOLD_FAIL": "0",
+    "P7B_TIMING_PW_FAIL": "0",
+    "P7B_TIMING_GATE_line": "P7B_TIMING_GATE = FAIL (wns=-0.718 setup=6797 hold=0 pw=0)",
+    "P11_STA_TCB_MIN": null,
+    "P11_STA_TCB_GATE_line": null,
+    "P11_STA_TCB_families": {},
+    "P7B_VERDICT_lines": [
+      "P7B_VERDICT = TIMING_FAIL"
+    ],
+    "key_stdout_lines": [
+      "HLS_SRC_HASH = b013f74b264a72196246ce90a662b1e475d4c8e7e0197955e2f6b75e4609b514  (n=15 files: hls/src/*.cpp|*.h + hls/run_hls.tcl)",
+      "HLS_NET_HASH = df3f98103b7234d10ca0d764d5998b708cf35002fda633bb2c90c1c72fbd22f6  (n=178 files: hls/slowstack_prj/solution1/syn/verilog/*.v|*.dat)",
+      "P7B_WNS = -0.718",
+      "P7B_WHS = 0.010",
+      "P7B_WPWS = -0.718 0.010 0.010 0.010 0.010 0.011 0.011 0.014 0.019 0.023 0.039 0.044 0.044 0.046 0.046 0.060 0.063 0.078 0.105 0.108 0.134 0.165 0.192 0.307 0.315 0.618 0.726 4.459 4.850 6.171 6.528 6.691 6.736 6.979 7.286 998.938",
+      "P7B_TIMING_TABLE_WNS = -0.718",
+      "P7B_TIMING_TABLE_TNS = -1892.864",
+      "P7B_TIMING_TABLE_SETUP_TOTAL = 410823",
+      "P7B_TIMING_SETUP_FAIL = 6797",
+      "P7B_TIMING_HOLD_FAIL = 0",
+      "P7B_TIMING_PW_FAIL = 0",
+      "P7B_TIMING_WNS_DB = -0.718",
+      "P7B_TIMING_WNS_TABLE = -0.718",
+      "P7B_TIMING_GATE = FAIL (wns=-0.718 setup=6797 hold=0 pw=0)",
+      "P7B_BIT_QUARANTINED = D:/p11_isolated/build_build_M2_0x6D_20261221_022546/vivado_prj/p7b_ku5p_prj.runs/impl_1/wrapper_p4.bit.TIMING_FAIL",
+      "P7B_VERDICT = TIMING_FAIL"
+    ],
+    "hls_src_hash_line": "HLS_SRC_HASH = b013f74b264a72196246ce90a662b1e475d4c8e7e0197955e2f6b75e4609b514  (n=15 files: hls/src/*.cpp|*.h + hls/run_hls.tcl)",
+    "hls_net_hash_line": "HLS_NET_HASH = df3f98103b7234d10ca0d764d5998b708cf35002fda633bb2c90c1c72fbd22f6  (n=178 files: hls/slowstack_prj/solution1/syn/verilog/*.v|*.dat)",
+    "env_from_bat": {
+      "P11_CFG": "c4",
+      "P11_APP8": "1",
+      "P11_APP8_OCC": "1",
+      "P11_APP8_CDC": "1",
+      "P11_HLS_VARIANT": "p11fix_fin_r1_r3b2",
+      "P11_IMPL_STRATEGY": "Performance_ExplorePostRoutePhysOpt",
+      "P11_INIT_LIVE": "1",
+      "P11_DIAG_TX": "1",
+      "P11_SYNTH_STRATEGY": "Flow_PerfThresholdCarry",
+      "P11_STA_MIN_NS": "0.049"
+    },
+    "vivado_maxThreads": "8",
+    "all_user_timing_constraints_met_in_rpt": false,
+    "bit_files_archived": [
+      "wrapper_p4.bit.TIMING_FAIL"
+    ],
+    "classification": "GLOBAL_TIMING_FAIL_OR_BUILD_FAIL",
+    "global_timing_met_rule": "P7B_WNS>0 and P7B_WHS>=0 and P7B_TIMING_SETUP_FAIL/HOLD_FAIL/PW_FAIL==0 and P7B_TIMING_GATE=PASS and timing.rpt all-met and (table WNS>0 if present)",
+    "user_experiment_rule": "User 2026-12-20 #2/#3: global-met family-miss allowed as EXPERIMENT_CANDIDATE (JTAG volatile experimental burn only, not product timing signoff); global-timing-fail NOT pre-approved."
+  },
+  "big_archive_dir": "D:\\p11_isolated\\artifacts\\build_M2_0x6D_20261221_022546"
+}

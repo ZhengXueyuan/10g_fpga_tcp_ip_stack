@@ -1,0 +1,166 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Dec 21 06:07:08 2026
+| Host         : xyz-intel running 64-bit major release  (build 9200)
+| Command      : report_incremental_reuse -file wrapper_p4_incremental_reuse_pre_placed.rpt.rpt
+| Design       : wrapper_p4
+| Device       : xcku5p
+| Design State : Fully Placed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Incremental Implementation Information
+
+Table of Contents
+-----------------
+1. Incremental Flow Summary
+2. Reuse Summary
+3. Reference Checkpoint Information
+4. Comparison with Reference Run
+5. Optimization Comparison With Reference Run
+5.1 iphys_opt_replay Optimizations
+5.2 QoR Suggestion Optimizations
+6. Command Comparison with Reference Run
+6.1 Reference:
+6.2 Incremental:
+7. Non Reuse Information
+
+1. Incremental Flow Summary
+---------------------------
+
++-----------------------+------------------+
+|    Flow Information   |       Value      |
++-----------------------+------------------+
+| Synthesis Flow        |          Default |
+| Auto Incremental      |               No |
+| Incremental Directive | RuntimeOptimized |
+| Target WNS            |              0.0 |
+| QoR Suggestions       |                0 |
++-----------------------+------------------+
+
+
+2. Reuse Summary
+----------------
+
++-------+------------------------------+------------------------------------+----------------------------+--------------------+---------+
+|  Type | Matched % (of Initial Total) | Initial Reuse % (of Initial Total) | Current Reuse % (of Total) | Fixed % (of Total) |  Total  |
++-------+------------------------------+------------------------------------+----------------------------+--------------------+---------+
+| Cells |                        99.88 |                              99.53 |                      99.41 |               0.01 |  284199 |
+| Nets  |                        99.69 |                              98.19 |                      97.85 |               0.00 |  198598 |
+| Pins  |                            - |                              98.88 |                      98.36 |                  - | 1276110 |
+| Ports |                       100.00 |                             100.00 |                     100.00 |             100.00 |      40 |
++-------+------------------------------+------------------------------------+----------------------------+--------------------+---------+
+
+
+3. Reference Checkpoint Information
+-----------------------------------
+
++----------------+-------------------------------------+
+| DCP Location:  | D:/p11_isolated/ref_0x63_routed.dcp |
++----------------+-------------------------------------+
+
+
++--------------------------------+----------------------------+
+|         DCP Information        |            Value           |
++--------------------------------+----------------------------+
+| Vivado Version                 |                     2025.2 |
+| DCP State                      |                 POST_ROUTE |
+| Recorded WNS                   |                      0.046 |
+| Recorded WHS                   |                      0.010 |
+| Reference Speed File Version   | PRODUCTION 1.29 05-01-2022 |
+| Incremental Speed File Version | PRODUCTION 1.29 05-01-2022 |
++--------------------------------+----------------------------+
+* Recorded WNS/WHS timing numbers are estimated timing numbers. They may vary slightly from sign-off timing numbers.
+
+
+4. Comparison with Reference Run
+--------------------------------
+
++-----------------+---------------------------+---------------------------+---------------------------+
+|                 |          WNS(ns)          |  Runtime(elapsed)(hh:mm)  |    Runtime(cpu)(hh:mm)    |
++-----------------+-------------+-------------+-------------+-------------+-------------+-------------+
+|      Stage      |  Reference  | Incremental |  Reference  | Incremental |  Reference  | Incremental |
++-----------------+-------------+-------------+-------------+-------------+-------------+-------------+
+| synth_design    |             |             |       00:06 |       00:07 |       00:06 |       00:07 |
+| opt_design      |             |             |     < 1 min |     < 1 min |     < 1 min |     < 1 min |
+| read_checkpoint |             |             |             |       00:28 |             |       00:32 |
+| place_design    |      -0.199 |      -0.578 |       00:13 |       00:05 |       00:37 |       00:17 |
+| phys_opt_design |       0.006 |             |       00:03 |             |       00:23 |             |
+| route_design    |       0.046 |             |       00:35 |             |       01:20 |             |
++-----------------+-------------+-------------+-------------+-------------+-------------+-------------+
+
+
+5. Optimization Comparison With Reference Run
+---------------------------------------------
+
+5.1 iphys_opt_replay Optimizations
+----------------------------------
+
++-------------------------+--------+------------+
+| iphys_opt_design replay | Reused | Not Reused |
++-------------------------+--------+------------+
+| critical_cell_opt       |      5 |          0 |
+| create_bufg             |      4 |          0 |
+| equ_drivers_opt         |    136 |         15 |
+| fanout_opt              |     14 |          0 |
++-------------------------+--------+------------+
+
+
+5.2 QoR Suggestion Optimizations
+--------------------------------
+
++-------------------------------------+-------+
+|           QoR Suggestions           | Value |
++-------------------------------------+-------+
+| QoR Suggestions (Recommended)       |     0 |
+|   Suggestions Included In Reference |     0 |
+|     Yet to apply                    |     0 |
+|     Applied                         |     0 |
+|     Failed to apply                 |     0 |
+|   New Suggestions (INCR_FRIENDLY=1) |     0 |
+|     Yet to apply                    |     0 |
+|     Applied                         |     0 |
+|     Failed to apply                 |     0 |
+| QoR Suggestions (Not Recommended)   |     0 |
+|   New Suggestions (INCR_FRIENDLY=0) |     0 |
+|     Yet to apply                    |     0 |
+|     Applied                         |     0 |
+|     Failed to apply                 |     0 |
+| Disabled New Suggestions            |     0 |
++-------------------------------------+-------+
+
+
+6. Command Comparison with Reference Run
+----------------------------------------
+
+6.1 Reference:
+--------------
+synth_design -directive performanceoptimized -no_lc -shreg 5 -resource_sharing off -fsm_extraction one_hot -define default::[not_specified] -verilog_define default::[not_specified] -vhdl_define default::[not_specified] -keep_equivalent_registers -top  wrapper_p4 -part  xcku5p-ffvb676-1-e 
+opt_design -directive Explore
+place_design -directive Explore
+phys_opt_design -directive Explore
+route_design -directive Explore  -tns_cleanup
+
+6.2 Incremental:
+----------------
+synth_design -directive performanceoptimized -no_lc -shreg 5 -resource_sharing off -fsm_extraction one_hot -define default::[not_specified] -verilog_define default::[not_specified] -vhdl_define default::[not_specified] -keep_equivalent_registers -top  wrapper_p4 -part  xcku5p-ffvb676-1-e 
+opt_design -directive Explore
+read_checkpoint -directive RuntimeOptimized  -incremental D:/p11_isolated/ref_0x63_routed.dcp
+place_design -directive Default
+
+7. Non Reuse Information
+------------------------
+
++------------------------------------------------------+------+
+|                         Type                         |   %  |
++------------------------------------------------------+------+
+| Non-Reused Cells                                     | 0.58 |
+|   New                                                | 0.07 |
+|   Discarded illegal placement due to netlist changes | 0.39 |
+|   Discarded to improve timing                        | 0.11 |
+| Partially reused nets                                | 1.45 |
+| Non-Reused nets                                      | 0.69 |
+| Non-Reused Ports                                     | 0.00 |
++------------------------------------------------------+------+
+
+

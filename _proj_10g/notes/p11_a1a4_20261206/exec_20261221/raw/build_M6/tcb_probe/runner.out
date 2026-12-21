@@ -1,0 +1,34 @@
+RUN_TCB_PROBE dcp=D:\p11_isolated\artifacts\build_M6_0x73_20261221_065918\wrapper_p4_postroute_physopt.dcp
+RUN_TCB_PROBE out=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\build_M6\tcb_probe
+RUN_TCB_PROBE log=D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\raw\build_M6\tcb_probe\tcb_fullset_probe.log
+RUN_TCB_PROBE timeout_s=2400.0
+RUN_TCB_PROBE cmd=cmd /c C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat -mode batch -source D:\repo\XCKU5PMini\udp_hls_10g\_proj_10g\notes\p11_a1a4_20261206\exec_20261221\tcb_fullset_probe.tcl -nojournal -nolog
+RUN_TCB_PROBE rc=0 wall_s=220.2 timed_out=0
+TCB_FULLSET_PROBE = START
+TCB_FULLSET_DCP = D:\p11_isolated\artifacts\build_M6_0x73_20261221_065918\wrapper_p4_postroute_physopt.dcp
+TCB_FULLSET_OPEN_CHECKPOINT = OK
+TCB_FULLSET_EXPECTED stack_base=2176 total_base=4352 basis=2stacks_16slots_7fields
+TCB_FULLSET_INSTANCE u_tcb present=1
+TCB_FULLSET_INSTANCE u_tcb2 present=1
+TCB_FULLSET_CENSUS u_tcb status=ok u_tcb/rcv_nxt_r_reg=512 u_tcb/rcv_wnd_r_reg=256 u_tcb/snd_nxt_r_reg=512 u_tcb/snd_una_r_reg=512 u_tcb/snd_wnd_r_reg=256 u_tcb/state_r_reg=64 u_tcb/win_inflight_reg=16 u_tcb/win_open_reg=1 u_tcb/win_wnd_eff_reg=16 u_tcb/wscale_r_reg=64
+TCB_FULLSET_CENSUS u_tcb2 status=ok u_tcb2/rcv_nxt_r_reg=512 u_tcb2/rcv_wnd_r_reg=256 u_tcb2/snd_nxt_r_reg=512 u_tcb2/snd_una_r_reg=512 u_tcb2/snd_wnd_r_reg=256 u_tcb2/state_r_reg=64 u_tcb2/win_open_reg=1 u_tcb2/wscale_r_reg=64
+TCB_FULLSET u_tcb CE n_pins=2176 setup_min=0.052000 setup_fail_endpoints=0 hold_min=0.248000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb D n_pins=2176 setup_min=0.124000 setup_fail_endpoints=0 hold_min=0.086000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb2 CE n_pins=2176 setup_min=0.047000 setup_fail_endpoints=0 hold_min=0.248000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET u_tcb2 D n_pins=2176 setup_min=0.061000 setup_fail_endpoints=0 hold_min=0.080000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=2176 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL CE n_pins=4352 setup_min=0.047000 setup_fail_endpoints=0 hold_min=0.248000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL D n_pins=4352 setup_min=0.061000 setup_fail_endpoints=0 hold_min=0.080000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=4352 delta_pins=0 na=0
+TCB_FULLSET_TOTAL ALL ALL n_pins=8704 setup_min=0.047000 setup_fail_endpoints=0 hold_min=0.080000 hold_fail_endpoints=0 setup_truncated=0 hold_truncated=0 expected_base=8704 delta_pins=0 na=0
+TCB_FULLSET_TCB_CE_MIN = 0.047000
+TCB_FULLSET_TCB_D_MIN = 0.061000
+TCB_FULLSET_TCB_MIN = 0.047000
+TCB_FULLSET_GLOBAL_WNS = 0.027000 src=u_mac_tx/cw_len_reg[0]/C dst=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/is_valid_ctrl_no_error_reg[1]/D lvl=16
+TCB_FULLSET_GLOBAL_HOLD_MIN = 0.007000
+TCB_FULLSET_DP_GROUP_WNS = 0.041000 src=u_app_ctrl2/init_wait_reg[4]/C dst=u_app_ctrl2/orph_cnt_reg[13][1]/CE lvl=19
+TCB_FULLSET_COVERAGE tcb_ce_min=0.047000 tcb_d_min=0.061000 global_wns=0.027000 diff_ce_minus_global=0.020000 tol=0.001 suspect=1 global_worst_is_tcb=0 global_wns_src=u_mac_tx/cw_len_reg[0]/C global_wns_dst=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/is_valid_ctrl_no_error_reg[1]/D global_wns_lvl=16 dp_group_wns=0.041000 dp_worst_is_tcb=0
+COVERAGE_GAP_SUSPECT = 1 tcb_ce_min=0.047000 global_wns=0.027000 diff=0.020000 tol=0.001 global_wns_src=u_mac_tx/cw_len_reg[0]/C global_wns_dst=u_pcs/inst/i_pcs64_top_1/i_pcs64_CORE/i_TX_TOP/i_TX_STRIPER/i_TX_ENCODER/is_valid_ctrl_no_error_reg[1]/D global_wns_lvl=16 global_worst_is_tcb=0
+COVERAGE_GAP_SUSPECT_DP = 1 tcb_ce_min=0.047000 dp_group_wns=0.041000 diff=0.006000 tol=0.001 dp_worst_is_tcb=0 dp_wns_src=u_app_ctrl2/init_wait_reg[4]/C dp_wns_dst=u_app_ctrl2/orph_cnt_reg[13][1]/CE
+TCB_FULLSET_NA_FLAG = 0
+TCB_FULLSET_VERDICT = COMPLETE
+TCB_FULLSET_DONE = 1
+EXIT=0
